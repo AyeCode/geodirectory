@@ -145,14 +145,34 @@ class GeoDir_Admin_Tools {
 				}
 
 				break;
-			case 'recount_terms' : // TODO
+			case 'recount_terms' :
 				$post_types = geodir_get_posttypes();
-				foreach ( $post_types as $post_type ) {
-					$cats = get_terms( $post_type . 'category', array( 'hide_empty' => false, 'fields' => 'id=>parent' ) );
-					geodir_term_recount( $cats, get_taxonomy( $post_type . 'category' ), $post_type, true, false );
-					$tags = get_terms( $post_type . '_tags', array( 'hide_empty' => false, 'fields' => 'id=>parent' ) );
-					geodir_term_recount( $tags, get_taxonomy( $post_type . '_tags' ), $post_type, true, false );
+
+				foreach ( (array) $post_types as $post_type ) {
+					$taxonomies = array( $post_type . 'category', $post_type . '_tags' );
+
+					foreach ( $taxonomies as $taxonomy ) {
+						$taxonomy_object = get_taxonomy( $taxonomy );
+
+						// Skip taxonomies that are not registered on this site.
+						if ( empty( $taxonomy_object ) ) {
+							continue;
+						}
+
+						$terms = get_terms( array(
+							'taxonomy'   => $taxonomy,
+							'hide_empty' => false,
+							'fields'     => 'id=>parent'
+						) );
+
+						if ( is_wp_error( $terms ) || empty( $terms ) ) {
+							continue;
+						}
+
+						geodir_term_recount( $terms, $taxonomy_object, $post_type, true, false );
+					}
 				}
+
 				$message = __( 'Terms successfully recounted', 'geodirectory' );
 				break;
 			case 'generate_keywords' :
