@@ -331,6 +331,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 
 = GeoDirectory v2.8.210 - TBD =
 * Guest add listing could assign the listing to another user when logged out posting is enabled - FIXED/SECURITY
+* Google Places API (New) support for address autocomplete search - CHANGED
 
 = GeoDirectory v2.8.209 - 2026-11-25 =
 * Review text could be parsed as shortcodes, allowing stored XSS - FIXED/SECURITY

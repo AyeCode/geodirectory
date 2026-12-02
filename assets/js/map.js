@@ -1566,18 +1566,31 @@ function gdMyGeoGetDirections(address) {
 function geodir_map_directions_init(map_canvas) {
     if (window.gdMaps == 'google') {
         try {
-            // Create the autocomplete object, restricting the search
-            // to geographical location types.
-            autocomplete = new google.maps.places.Autocomplete(
-                /** @type {HTMLInputElement} */
-                (document.getElementById(map_canvas + '_fromAddress')), {
+            var fromAddress = document.getElementById(map_canvas + '_fromAddress');
+            if (!fromAddress) {
+                return;
+            }
+            if (window.GeoDirPlaces) {
+                // Supports Places API (New) & Places API (Legacy).
+                autocomplete = GeoDirPlaces.autocomplete(fromAddress, {
                     types: ['geocode']
+                }, function() {
+                    geodirFindRoute(map_canvas);
                 });
-            // When the user selects an address from the dropdown,
-            // populate the address fields in the form.
-            google.maps.event.addListener(autocomplete, 'place_changed', function() {
-                geodirFindRoute(map_canvas);
-            });
+            } else {
+                // Create the autocomplete object, restricting the search
+                // to geographical location types.
+                autocomplete = new google.maps.places.Autocomplete(
+                    /** @type {HTMLInputElement} */
+                    (fromAddress), {
+                        types: ['geocode']
+                    });
+                // When the user selects an address from the dropdown,
+                // populate the address fields in the form.
+                google.maps.event.addListener(autocomplete, 'place_changed', function() {
+                    geodirFindRoute(map_canvas);
+                });
+            }
         } catch (e) {
             console.log(e.message);
         }

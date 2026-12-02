@@ -1720,3 +1720,398 @@ function gdGeoLocateMeError(err) {
     }
     alert(msg);
 }
+
+/**
+ * GeoDirectory Google Places autocomplete.
+ *
+ * Uses Places API (New) when it is available, otherwise Places API (Legacy).
+ * Results are returned in the legacy format so existing code keeps working.
+ *
+ * GeoDirPlaces.autocomplete( input, { types: ['geocode'], componentRestrictions: { country: 'us' } }, function( place ) {} );
+ * GeoDirPlaces.getPredictions( { input: 'Paris', types: ['geocode'] }, function( predictions, status ) {} );
+ *
+ * @since 2.8.210
+ */
+/* global google */
+(function (window, document) {
+	'use strict';
+
+	var FIELDS = ['id', 'formattedAddress', 'addressComponents', 'location', 'viewport', 'types'];
+
+	var useLegacy = false, switchToLegacy = [];
+
+	function hasNewApi() {
+		return !useLegacy && !!(window.google && google.maps && google.maps.places && google.maps.places.AutocompleteSuggestion);
+	}
+
+	// Places API (New) request rejected (e.g. "Permission denied on the service" when only the
+	// legacy Places API is enabled for the key): use Places API (Legacy) for the rest of the page.
+	function fallback(e, text) {
+		if (useLegacy || !(window.google && google.maps.places && google.maps.places.Autocomplete) || (e && e.name === 'MapsNetworkError')) {
+			return false;
+		}
+		useLegacy = true;
+		switchToLegacy.forEach(function (fn) {
+			fn();
+		});
+		if (text) {
+			legacyPredictions({ input: text }, null, e); // Check Places API (Legacy) works too.
+		}
+		return true;
+	}
+
+	// Places API (Legacy) predictions; warns if Places API (Legacy) is not available either.
+	function legacyPredictions(request, callback, e) {
+		new google.maps.places.AutocompleteService().getPlacePredictions(request, function (predictions, status) {
+			if (status === 'REQUEST_DENIED') {
+				warn(e);
+			}
+			if (callback) {
+				callback(predictions, status);
+			}
+		});
+	}
+
+	function attachLegacy(input, options, onPlace) {
+		var legacy = new google.maps.places.Autocomplete(input, options);
+		google.maps.event.addListener(legacy, 'place_changed', function () {
+			onPlace(legacy.getPlace());
+		});
+		return legacy;
+	}
+
+	// Legacy options (including properties added via hooks) => Places API (New) request.
+	function buildRequest(input, o, token) {
+		var req = { input: input }, cr;
+
+		o = o || {};
+		cr = o.componentRestrictions;
+
+		if (token) {
+			req.sessionToken = token;
+		}
+
+		// Same name in both APIs, or already in the Places API (New) format.
+		['locationBias', 'locationRestriction', 'origin', 'region', 'language', 'includedPrimaryTypes', 'includedRegionCodes', 'inputOffset'].forEach(function (k) {
+			if (o[k] !== undefined && o[k] !== null && o[k] !== '') {
+				req[k] = o[k];
+			}
+		});
+
+		// Legacy names.
+		if (o.types && o.types.length && !req.includedPrimaryTypes) {
+			req.includedPrimaryTypes = o.types;
+		}
+		if (cr && cr.country && !req.includedRegionCodes) {
+			req.includedRegionCodes = [].concat(cr.country).map(function (c) {
+				return String(c).toLowerCase();
+			});
+		}
+		if (o.bounds) {
+			req[o.strictBounds ? 'locationRestriction' : 'locationBias'] = o.bounds;
+		} else if (o.location && o.radius && !req.locationBias) {
+			req.locationBias = { center: o.location, radius: o.radius };
+		}
+		if (o.offset !== undefined && req.inputOffset === undefined) {
+			req.inputOffset = o.offset;
+		}
+
+		return req;
+	}
+
+	function fetchPredictions(req) {
+		var Suggestion = google.maps.places.AutocompleteSuggestion;
+
+		return Suggestion.fetchAutocompleteSuggestions(req).catch(function (e) {
+			if (!req.includedPrimaryTypes) {
+				throw e;
+			}
+			delete req.includedPrimaryTypes; // Retry without the type filter.
+			return Suggestion.fetchAutocompleteSuggestions(req);
+		}).then(function (res) {
+			return (res.suggestions || []).map(function (s) {
+				return s.placePrediction;
+			}).filter(Boolean);
+		});
+	}
+
+	// Place (new) => PlaceResult (legacy).
+	function toLegacyPlace(place) {
+		return {
+			place_id: place.id,
+			formatted_address: place.formattedAddress || '',
+			types: place.types || [],
+			geometry: place.location ? { location: place.location, viewport: place.viewport } : undefined,
+			address_components: (place.addressComponents || []).map(function (c) {
+				return { long_name: c.longText || '', short_name: c.shortText || c.longText || '', types: c.types || [] };
+			})
+		};
+	}
+
+	function warn(e) {
+		if (window.console) {
+			console.warn('GeoDirectory: Google Places API (New) request failed. Make sure "Places API (New)" is enabled for your API key.', e && e.message ? e.message : e);
+		}
+	}
+
+	// Google's legacy Autocomplete styles, so the Places API (New) dropdown looks the same.
+	function addCss() {
+		if (document.getElementById('geodir-pac-css')) {
+			return;
+		}
+		var img = 'https://maps.gstatic.com/mapfiles/api-3/images/', style = document.createElement('style');
+		style.id = 'geodir-pac-css';
+		style.textContent = '.pac-container{background-color:#fff;position:absolute!important;z-index:1000;border-radius:2px;border-top:1px solid #d9d9d9;font-family:Arial,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3);box-sizing:border-box;overflow:hidden}' +
+			'.pac-logo:after{content:"";padding:1px 1px 1px 0;height:18px;box-sizing:border-box;text-align:right;display:block;background-image:url(' + img + 'powered-by-google-on-white3.png);background-position:right;background-repeat:no-repeat;background-size:120px 14px}' +
+			'.hdpi.pac-logo:after{background-image:url(' + img + 'powered-by-google-on-white3_hdpi.png)}' +
+			'.pac-item{cursor:default;padding:0 4px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;line-height:30px;text-align:left;border-top:1px solid #e6e6e6;font-size:11px;color:#515151}' +
+			'.pac-item:hover{background-color:#fafafa}' +
+			'.pac-item-selected,.pac-item-selected:hover{background-color:#ebf2fe}' +
+			'.pac-matched{font-weight:700}' +
+			'.pac-item-query{font-size:13px;padding-right:3px;color:#000}' +
+			'.pac-icon{width:15px;height:20px;margin-right:7px;margin-top:6px;display:inline-block;vertical-align:top;background-image:url(' + img + 'autocomplete-icons.png);background-size:34px}' +
+			'.hdpi .pac-icon{background-image:url(' + img + 'autocomplete-icons_hdpi.png)}' +
+			'.pac-icon-marker{background-position:-1px -161px}' +
+			'.pac-item-selected .pac-icon-marker{background-position:-18px -161px}';
+		document.head.appendChild(style);
+	}
+
+	// Append text with the matched parts in bold, like the legacy dropdown.
+	function addText(el, ft) {
+		var text = ft.text, pos = 0;
+
+		(ft.matches || []).forEach(function (m) {
+			if (m.startOffset > pos) {
+				el.appendChild(document.createTextNode(text.slice(pos, m.startOffset)));
+			}
+			var b = document.createElement('span');
+			b.className = 'pac-matched';
+			b.textContent = text.slice(m.startOffset, m.endOffset);
+			el.appendChild(b);
+			pos = m.endOffset;
+		});
+		el.appendChild(document.createTextNode(text.slice(pos)));
+	}
+
+	/**
+	 * Address autocomplete. Calls callback( place ) with a legacy format PlaceResult.
+	 */
+	function autocomplete(input, options, callback) {
+		input = typeof input === 'string' ? document.getElementById(input) : input;
+
+		if (!input || !window.google || !google.maps || !google.maps.places) {
+			return null;
+		}
+
+		// Places API (Legacy).
+		if (!hasNewApi()) {
+			return attachLegacy(input, options, callback);
+		}
+
+		// Places API (New): same markup, look and keyboard/mouse behaviour as the legacy dropdown.
+		var list = document.createElement('div'), items = [], active = -1, token = null, timer, seq = 0, lastPlace, lastValue, typed = '';
+
+		addCss();
+		list.className = 'pac-container pac-logo geodir-pac-container' + (window.devicePixelRatio > 1 ? ' hdpi' : '');
+		list.style.display = 'none';
+		document.body.appendChild(list);
+		input.setAttribute('autocomplete', 'off');
+		input.classList.add('pac-target-input');
+
+		switchToLegacy.push(function () {
+			list.parentNode && list.parentNode.removeChild(list);
+			attachLegacy(input, options, function (place) {
+				callback(lastPlace = place);
+			});
+		});
+
+		function position() {
+			var r = input.getBoundingClientRect();
+			list.style.left = (r.left + window.pageXOffset) + 'px';
+			list.style.top = (r.bottom + window.pageYOffset) + 'px';
+			list.style.width = r.width + 'px';
+		}
+
+		function highlight(i) {
+			active = i;
+			for (var n = 0; n < list.children.length; n++) {
+				list.children[n].classList.toggle('pac-item-selected', n === i);
+			}
+		}
+
+		function hide() {
+			list.style.display = 'none';
+			highlight(-1);
+		}
+
+		// Arrow keys: highlight a suggestion and show its text in the input; past the ends, restore the typed text.
+		function move(step) {
+			var i = active + step;
+			if (i < -1) {
+				i = items.length - 1;
+			} else if (i >= items.length) {
+				i = -1;
+			}
+			highlight(i);
+			input.value = i < 0 ? typed : items[i].text.text;
+		}
+
+		function render(predictions) {
+			items = predictions;
+			list.innerHTML = '';
+
+			items.forEach(function (p, i) {
+				var item = document.createElement('div'), icon = document.createElement('span'), query = document.createElement('span');
+
+				item.className = 'pac-item';
+				icon.className = 'pac-icon pac-icon-marker';
+				query.className = 'pac-item-query';
+				addText(query, p.mainText || p.text);
+				item.appendChild(icon);
+				item.appendChild(query);
+				if (p.secondaryText) {
+					item.appendChild(document.createElement('span')).textContent = p.secondaryText.text;
+				}
+				item.addEventListener('mouseover', function () {
+					highlight(i);
+				});
+				item.addEventListener('mousedown', function (e) {
+					e.preventDefault(); // Keep focus in the input.
+					select(i);
+				});
+				list.appendChild(item);
+			});
+
+			if (!items.length || document.activeElement !== input) {
+				return hide();
+			}
+
+			highlight(-1);
+			position();
+			list.style.display = 'block';
+		}
+
+		function select(i) {
+			var p = items[i];
+			if (!p) {
+				return;
+			}
+
+			input.value = p.text.text;
+			hide();
+			seq++;
+			token = null; // fetchFields() ends the session.
+
+			p.toPlace().fetchFields({ fields: FIELDS }).then(function (res) {
+				lastPlace = toLegacyPlace(res.place);
+				setTimeout(function () {
+					callback(lastPlace);
+				}, 0);
+			}).catch(warn);
+		}
+
+		function search(delay) {
+			var value = input.value.trim(), n = ++seq;
+
+			typed = input.value;
+			clearTimeout(timer);
+			if (!value) {
+				return hide();
+			}
+
+			timer = setTimeout(function () {
+				token = token || new google.maps.places.AutocompleteSessionToken();
+				fetchPredictions(buildRequest(value, options, token)).then(function (predictions) {
+					if (n === seq) {
+						lastValue = value;
+						render(predictions);
+					}
+				}).catch(function (e) {
+					if (!useLegacy && !fallback(e, value)) {
+						warn(e);
+					}
+				});
+			}, delay);
+		}
+
+		input.addEventListener('input', function () {
+			if (useLegacy) {
+				return;
+			}
+			search(250);
+		});
+
+		// Show suggestions when a field with text gets focus.
+		input.addEventListener('focus', function () {
+			if (useLegacy) {
+				return;
+			}
+			if (items.length && input.value.trim() === lastValue) {
+				typed = input.value;
+				render(items); // Same text: reuse the suggestions, no new request.
+			} else {
+				search(0);
+			}
+		});
+
+		input.addEventListener('keydown', function (e) {
+			if (useLegacy || list.style.display !== 'block') {
+				return;
+			}
+			if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				move(e.key === 'ArrowDown' ? 1 : -1);
+			} else if (e.key === 'Enter' || e.key === 'Tab') {
+				if (active >= 0) {
+					if (e.key === 'Enter') {
+						e.preventDefault(); // Don't submit the form when choosing a suggestion.
+					}
+					select(active);
+				} else {
+					hide();
+				}
+			} else if (e.key === 'Escape') {
+				input.value = typed;
+				hide();
+			}
+		});
+
+		input.addEventListener('blur', hide);
+		window.addEventListener('resize', position);
+		window.addEventListener('scroll', position, true);
+
+		return {
+			getPlace: function () {
+				return lastPlace;
+			}
+		};
+	}
+
+	/**
+	 * Place predictions. Calls callback( predictions, status ) like AutocompleteService.getPlacePredictions().
+	 */
+	function getPredictions(request, callback) {
+		if (!hasNewApi()) {
+			return new google.maps.places.AutocompleteService().getPlacePredictions(request, callback);
+		}
+
+		fetchPredictions(buildRequest(request.input, request, request.sessionToken)).then(function (predictions) {
+			var out = predictions.map(function (p) {
+				return { description: p.text.text, place_id: p.placeId, types: p.types };
+			});
+			callback(out.length ? out : null, out.length ? 'OK' : 'ZERO_RESULTS');
+		}).catch(function (e) {
+			if (useLegacy || fallback(e)) {
+				legacyPredictions(request, callback, e);
+			} else {
+				warn(e);
+				callback(null, 'UNKNOWN_ERROR');
+			}
+		});
+	}
+
+	window.GeoDirPlaces = {
+		autocomplete: autocomplete,
+		getPredictions: getPredictions
+	};
+})(window, document);
