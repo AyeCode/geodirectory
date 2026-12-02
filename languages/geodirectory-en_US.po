@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GeoDirectory 2.8.209\n"
+"Project-Id-Version: GeoDirectory 2.8.210\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 20:25+0530\n"
-"PO-Revision-Date: 2026-11-25 20:25+0530\n"
+"POT-Creation-Date: 2026-12-02 18:29+0530\n"
+"PO-Revision-Date: 2026-12-02 18:32+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -940,7 +940,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:514
 #: includes/admin/settings/class-geodir-settings-general.php:557
 #: includes/admin/settings/class-geodir-settings-general.php:599
-#: includes/class-geodir-post-data.php:1757 includes/core-functions.php:373
+#: includes/class-geodir-post-data.php:1764 includes/core-functions.php:373
 #: includes/widgets/class-geodir-widget-add-listing.php:329
 #: includes/widgets/class-geodir-widget-az-search.php:45
 #: includes/widgets/class-geodir-widget-az-search.php:94
@@ -1698,7 +1698,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1190
 #: includes/admin/class-geodir-admin-dummy-data.php:1192
 #: includes/admin/class-geodir-admin-dummy-data.php:1201
-#: includes/class-geodir-post-data.php:1763
+#: includes/class-geodir-post-data.php:1770
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1034
 #: includes/widgets/class-geodir-widget-simple-archive.php:427 language.php:59
 #: language.php:179
@@ -1712,7 +1712,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1210
 #: includes/admin/class-geodir-admin-dummy-data.php:1212
 #: includes/admin/class-geodir-admin-dummy-data.php:1222
-#: includes/class-geodir-post-data.php:1760
+#: includes/class-geodir-post-data.php:1767
 #: includes/custom-fields/functions.php:677 includes/post-functions.php:2665
 msgid "Address"
 msgstr ""
@@ -11971,7 +11971,7 @@ msgstr ""
 
 #: includes/class-geodir-post-data.php:433
 #: includes/class-geodir-post-data.php:1483
-#: includes/class-geodir-post-data.php:1826
+#: includes/class-geodir-post-data.php:1833
 msgid "Invalid post!"
 msgstr ""
 
@@ -12054,50 +12054,62 @@ msgid "Could not delete the post revision."
 msgstr ""
 
 #: includes/class-geodir-post-data.php:1418
-#: includes/class-geodir-post-data.php:1745
+#: includes/class-geodir-post-data.php:1752
 msgid "You do not have the privileges to perform this action."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1652
+#: includes/class-geodir-post-data.php:1657
 msgid "User name must have atleast 3 characters."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1654
+#: includes/class-geodir-post-data.php:1659
 msgid "Invalid user email address."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1680
+#: includes/class-geodir-post-data.php:1668
+msgid ""
+"An account is already registered with this email address. Please log in to "
+"submit the listing."
+msgstr ""
+
+#: includes/class-geodir-post-data.php:1670
+msgid ""
+"An account is already registered with this username. Please log in to submit "
+"the listing."
+msgstr ""
+
+#: includes/class-geodir-post-data.php:1687
 msgid "Something wrong! Fail to register a new user."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1767
+#: includes/class-geodir-post-data.php:1774
 #, php-format
 msgid "%s is empty but is a mandatory field, please check and try again."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1881
+#: includes/class-geodir-post-data.php:1888
 #, php-format
 msgid "Update received, your changes are now live and can be viewed %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1884
+#: includes/class-geodir-post-data.php:1891
 msgid ""
 "Update received, your changes may need to be reviewed before going live."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1891
+#: includes/class-geodir-post-data.php:1898
 #, php-format
 msgid "Post received, your listing is now live and can be viewed %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1897
+#: includes/class-geodir-post-data.php:1904
 #, php-format
 msgid ""
 "Post received, your listing may need to be reviewed before going live, you "
 "can preview it %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:2019
+#: includes/class-geodir-post-data.php:2026
 msgid "Indicates mandatory fields"
 msgstr ""
 
