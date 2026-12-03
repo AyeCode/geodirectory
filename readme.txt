@@ -329,6 +329,9 @@ wp-rankings verification string: [https://wp-rankings.com/plugins/geodirectory](
 
 __WARNING: GDv2 is a significant update over GDv1 and may require manual work, such as adding widgets to sidebars to recreate your current layout. As always, we recommend trying this on a staging site first. [Learn more](https://wpgeodirectory.com/documentation/article/how-tos/upgrading-from-gdv1-to-gdv2/)__
 
+= GeoDirectory v2.8.211 - TBD =
+* Status > Tools term counts tool set WordPress term counts to 0 for unrelated terms & taxonomies, including nav menus - FIXED
+
 = GeoDirectory v2.8.210 - 2026-12-02 =
 * Guest add listing could assign the listing to another user when logged out posting is enabled - FIXED/SECURITY
 * Google Places API (New) support for address autocomplete search - CHANGED
