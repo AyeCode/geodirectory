@@ -682,24 +682,123 @@ function geodir_get_cat_schemas() {
 }
 
 /**
+ * Get the term taxonomy ids for the given term ids.
+ *
+ * @since 2.8.211
+ *
+ * @global object $wpdb WordPress Database object.
+ *
+ * @param array  $term_ids Array of term ids.
+ * @param string $taxonomy Taxonomy name.
+ * @return array Array of term_id => term_taxonomy_id.
+ */
+function geodir_get_term_taxonomy_ids( $term_ids, $taxonomy ) {
+	global $wpdb;
+
+	$term_ids = array_unique( array_filter( array_map( 'absint', (array) $term_ids ) ) );
+
+	if ( empty( $term_ids ) ) {
+		return array();
+	}
+
+	$results = $wpdb->get_results( $wpdb->prepare( "SELECT term_id, term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s AND term_id IN ( " . implode( ',', $term_ids ) . " )", $taxonomy ) );
+
+	$term_taxonomy_ids = array();
+
+	if ( ! empty( $results ) ) {
+		foreach ( $results as $row ) {
+			$term_taxonomy_ids[ (int) $row->term_id ] = (int) $row->term_taxonomy_id;
+		}
+	}
+
+	return $term_taxonomy_ids;
+}
+
+/**
+ * Get the term ids for the given term taxonomy ids.
+ *
+ * @since 2.8.211
+ *
+ * @global object $wpdb WordPress Database object.
+ *
+ * @param array  $term_taxonomy_ids Array of term taxonomy ids.
+ * @param string $taxonomy Taxonomy name.
+ * @return array Array of term_taxonomy_id => term_id.
+ */
+function geodir_get_term_ids_by_tt_ids( $term_taxonomy_ids, $taxonomy ) {
+	global $wpdb;
+
+	$term_taxonomy_ids = array_unique( array_filter( array_map( 'absint', (array) $term_taxonomy_ids ) ) );
+
+	if ( empty( $term_taxonomy_ids ) ) {
+		return array();
+	}
+
+	$results = $wpdb->get_results( $wpdb->prepare( "SELECT term_taxonomy_id, term_id FROM {$wpdb->term_taxonomy} WHERE taxonomy = %s AND term_taxonomy_id IN ( " . implode( ',', $term_taxonomy_ids ) . " )", $taxonomy ) );
+
+	$term_ids = array();
+
+	if ( ! empty( $results ) ) {
+		foreach ( $results as $row ) {
+			$term_ids[ (int) $row->term_taxonomy_id ] = (int) $row->term_id;
+		}
+	}
+
+	return $term_ids;
+}
+
+/**
  * Function for recounting product terms, ignoring hidden products.
  *
- * @param array $terms
- * @param string $taxonomy
- * @param bool $callback
- * @param bool $terms_are_term_taxonomy_ids
+ * @param array $terms Array of term taxonomy ids, or terms in id=>parent format when $terms_are_term_taxonomy_ids is false.
+ * @param object|string $taxonomy Taxonomy object or taxonomy name.
+ * @param string $post_type The GD post type to count published posts for.
+ * @param bool $callback Whether to also update the WordPress term counts.
+ * @param bool $terms_are_term_taxonomy_ids Whether $terms contains term taxonomy ids.
  */
 function geodir_term_recount( $terms, $taxonomy, $post_type, $callback = true, $terms_are_term_taxonomy_ids = true ) {
 	global $wpdb;
 
-	// Standard callback.
-	if ( $callback ) {
-		$id_parent_terms = $terms;
-		if ( ! $terms_are_term_taxonomy_ids ) {
-			// We passed in an array of TERMS in format id=>parent.
-			$id_parent_terms = array_filter( (array) array_keys( $terms ) );
-		}
-		_update_post_term_count( $id_parent_terms, $taxonomy );
+	if ( ! is_object( $taxonomy ) ) {
+		$taxonomy = get_taxonomy( $taxonomy );
+	}
+
+	// Bail if we don't have a valid taxonomy to count.
+	if ( empty( $taxonomy ) || is_wp_error( $taxonomy ) || empty( $taxonomy->name ) ) {
+		return;
+	}
+
+	/*
+	 * Resolve the input into both term ids and term taxonomy ids.
+	 *
+	 * These are two different identifiers and they only happen to be the same number
+	 * on sites where the terms & term_taxonomy tables have never drifted apart.
+	 */
+	if ( $terms_are_term_taxonomy_ids ) {
+		$term_taxonomy_ids = array_unique( array_filter( array_map( 'absint', array_values( (array) $terms ) ) ) );
+		$term_ids          = array_values( geodir_get_term_ids_by_tt_ids( $term_taxonomy_ids, $taxonomy->name ) );
+	} else {
+		// We passed in an array of TERMS in format id=>parent.
+		$term_ids          = array_unique( array_filter( array_map( 'absint', array_keys( (array) $terms ) ) ) );
+		$term_taxonomy_ids = array_values( geodir_get_term_taxonomy_ids( $term_ids, $taxonomy->name ) );
+	}
+
+	/*
+	 * Update the WordPress term counts.
+	 *
+	 * Core counts by term taxonomy id and not by term id, so the term ids must be
+	 * mapped first. Handing term ids straight to the core counting functions writes
+	 * each count onto whichever term_taxonomy row happens to carry that number, which
+	 * silently zeroes out the counts of unrelated terms and taxonomies (nav menus,
+	 * post categories, etc).
+	 */
+	if ( $callback && ! empty( $term_taxonomy_ids ) ) {
+		wp_update_term_count( $term_taxonomy_ids, $taxonomy->name );
+	}
+
+	// Exit if we have no terms to count.
+	if ( empty( $term_ids ) ) {
+		return;
 	}
 
 	$exclude_term_ids = array();
@@ -710,7 +809,7 @@ function geodir_term_recount( $terms, $taxonomy, $post_type, $callback = true, $
 		'where'  => "
 			WHERE 1=1
 			AND p.post_status = 'publish'
-			AND p.post_type = '{$post_type}'
+			AND p.post_type = '" . esc_sql( $post_type ) . "'
 		",
 	);
 
@@ -719,37 +818,18 @@ function geodir_term_recount( $terms, $taxonomy, $post_type, $callback = true, $
 		$query['where'] .= " AND exclude_join.object_id IS NULL";
 	}
 
-	// Pre-process term taxonomy ids.
-	if ( ! $terms_are_term_taxonomy_ids ) {
-		// We passed in an array of TERMS in format id=>parent.
-		$terms = array_filter( (array) array_keys( $terms ) );
-	} else {
-		// If we have term taxonomy IDs we need to get the term ID.
-		$term_taxonomy_ids = $terms;
-		$terms             = array();
-		foreach ( $term_taxonomy_ids as $term_taxonomy_id ) {
-			$term    = get_term_by( 'term_taxonomy_id', $term_taxonomy_id, $taxonomy->name );
-			$terms[] = $term->term_id;
-		}
-	}
-
-	// Exit if we have no terms to count.
-	if ( empty( $terms ) ) {
-		return;
-	}
-
 	// Ancestors need counting.
 	if ( is_taxonomy_hierarchical( $taxonomy->name ) ) {
-		foreach ( $terms as $term_id ) {
-			$terms = array_merge( $terms, get_ancestors( $term_id, $taxonomy->name ) );
+		foreach ( $term_ids as $term_id ) {
+			$term_ids = array_merge( $term_ids, get_ancestors( $term_id, $taxonomy->name ) );
 		}
 	}
 
 	// Unique terms only.
-	$terms = array_unique( $terms );
+	$term_ids = array_unique( array_filter( array_map( 'absint', $term_ids ) ) );
 
 	// Count the terms.
-	foreach ( $terms as $term_id ) {
+	foreach ( $term_ids as $term_id ) {
 		$terms_to_count = array( absint( $term_id ) );
 
 		if ( is_taxonomy_hierarchical( $taxonomy->name ) ) {
@@ -761,7 +841,7 @@ function geodir_term_recount( $terms, $taxonomy, $post_type, $callback = true, $
 
 		// Generate term query
 		$term_query          = $query;
-		$term_query['join'] .= " INNER JOIN ( SELECT object_id FROM {$wpdb->term_relationships} INNER JOIN {$wpdb->term_taxonomy} using( term_taxonomy_id ) WHERE term_id IN ( " . implode( ',', array_map( 'absint', $terms_to_count ) ) . " ) ) AS include_join ON include_join.object_id = p.ID";
+		$term_query['join'] .= " INNER JOIN ( SELECT object_id FROM {$wpdb->term_relationships} INNER JOIN {$wpdb->term_taxonomy} using( term_taxonomy_id ) WHERE taxonomy = '" . esc_sql( $taxonomy->name ) . "' AND term_id IN ( " . implode( ',', array_map( 'absint', $terms_to_count ) ) . " ) ) AS include_join ON include_join.object_id = p.ID";
 
 		// Get the count
 		$count = $wpdb->get_var( implode( ' ', $term_query ) );
