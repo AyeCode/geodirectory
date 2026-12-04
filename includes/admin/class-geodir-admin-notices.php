@@ -62,7 +62,7 @@ class GeoDir_Admin_Notices {
 	 * @since 2.1.0.10
 	 */
 	public static function set_admin_notices() {
-		$page = ! empty( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
+		$page    = ! empty( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
 		$section = ! empty( $_GET['section'] ) ? sanitize_text_field( $_GET['section'] ) : '';
 
 		/**
@@ -77,6 +77,95 @@ class GeoDir_Admin_Notices {
 		// Show notice for Fast AJAX mu-plugin file.
 		if ( $page == 'gd-settings' && $section != 'developer' && geodir_get_option( 'fast_ajax' ) && ! file_exists( geodir_fast_ajax_plugin_file() ) ) {
 			echo '<div class="notice notice-warning is-dismissible"><p class="my-2">' . wp_sprintf( __( 'GeoDirectory Fast AJAX must-use plugin(mu-plugin) is missing. %1$sFast AJAX%2$s f will not work properly.', 'geodirectory' ), '<a href="' . esc_url( admin_url( 'admin.php?page=gd-settings&tab=general&section=developer#mainform' ) ) . '">', '</a>' ) . '</p></div>';
+		}
+
+		// Show notice when WPML is active but GeoDirectory Multilingual is not.
+		self::wpml_multilingual_notice();
+	}
+
+	/**
+	 * Check whether the notice for missing GeoDirectory Multilingual add-on should be shown.
+	 *
+	 * @since 2.8.211
+	 *
+	 * @return bool True to show notice.
+	 */
+	public static function show_wpml_multilingual_notice() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$show = ( defined( 'ICL_SITEPRESS_VERSION' ) || class_exists( 'SitePress' ) ) // WPML Multilingual active.
+			&& ! ( defined( 'GEODIR_MULTILINGUAL_VERSION' ) || class_exists( 'GeoDir_Multilingual' ) ) // GeoDirectory Multilingual not active.
+			&& ! geodir_get_option( 'dismiss_wpml_notice' );
+
+		/**
+		 * Filter whether to show the GeoDirectory Multilingual add-on notice when WPML is active.
+		 *
+		 * @since 2.8.211
+		 *
+		 * @param bool $show True to show notice.
+		 */
+		return (bool) apply_filters( 'geodir_show_wpml_multilingual_notice', $show );
+	}
+
+	/**
+	 * Show notice when WPML is active but GeoDirectory Multilingual add-on is not active.
+	 *
+	 * @since 2.8.211
+	 */
+	public static function wpml_multilingual_notice() {
+		if ( ! self::show_wpml_multilingual_notice() ) {
+			return;
+		}
+
+		$addon_url   = 'https://wpgeodirectory.com/downloads/wpml-multilingual/';
+		$dismiss_url = wp_nonce_url( add_query_arg( 'gd-hide-notice', 'wpml_multilingual' ), 'geodir_hide_notices_nonce', '_gd_notice_nonce' );
+		$ajax_url    = add_query_arg( array( 'action' => 'geodir_dismiss_wpml_multilingual_notice', '_gd_notice_nonce' => wp_create_nonce( 'geodir_hide_notices_nonce' ) ), admin_url( 'admin-ajax.php' ) );
+		?>
+		<div id="geodir-wpml-multilingual-notice" class="notice notice-info is-dismissible">
+			<p><?php echo wp_sprintf( __( '%1$sWPML Multilingual%2$s plugin is active. To translate listings, categories, custom fields, and other GeoDirectory content, please install and activate the %3$sGeoDirectory Multilingual%4$s add-on.', 'geodirectory' ), '<strong>', '</strong>', '<a href="' . esc_url( $addon_url ) . '" target="_blank" rel="noopener"><strong>', '</strong></a>' ); ?></p>
+			<p><a href="<?php echo esc_url( $addon_url ); ?>" class="button button-primary" target="_blank" rel="noopener"><?php esc_html_e( 'Get GeoDirectory Multilingual free', 'geodirectory' ); ?></a>&nbsp;&nbsp;<a href="<?php echo esc_url( $dismiss_url ); ?>" class="button button-secondary geodir-wpml-notice-dismiss"><?php esc_html_e( 'Dismiss', 'geodirectory' ); ?></a></p>
+		</div>
+		<?php
+		if ( ! has_action( 'admin_print_footer_scripts', array( __CLASS__, 'wpml_multilingual_notice_script' ) ) ) {
+			add_action( 'admin_print_footer_scripts', array( __CLASS__, 'wpml_multilingual_notice_script' ), 99 );
+		}
+	}
+
+	/**
+	 * Script for dismiss WPML Multilingual button.
+	 *
+	 * @since 2.8.211
+	 */
+	public static function wpml_multilingual_notice_script() {
+		$ajax_url = add_query_arg(
+			array(
+				'action'           => 'geodir_hide_wpml_multilingual_notice',
+				'_gd_notice_nonce' => wp_create_nonce( 'geodir_hide_notices_nonce' )
+			),
+			admin_url( 'admin-ajax.php' )
+		);
+
+		$script = "document.addEventListener('click', function(e) {
+	var el = e.target;
+	if (!el || !el.closest) { return; }
+	var isClose = el.closest('#geodir-wpml-multilingual-notice .notice-dismiss'), isDismiss = el.closest('#geodir-wpml-multilingual-notice .geodir-wpml-notice-dismiss');
+	if (!isClose && !isDismiss) { return; }
+	if (isDismiss) {
+		e.preventDefault();
+		var notice = el.closest('#geodir-wpml-multilingual-notice');
+		if (notice && notice.parentNode) { notice.parentNode.removeChild(notice); }
+	}
+	var xhr = new XMLHttpRequest();
+	xhr.open('GET', " . wp_json_encode( esc_url_raw( $ajax_url ) ) . ", true);
+	xhr.send();
+});";
+
+		if ( function_exists( 'wp_print_inline_script_tag' ) ) {
+			wp_print_inline_script_tag( $script, array( 'id' => 'geodir-wpml-multilingual-notice-js' ) );
+		} else {
+			echo '<script type="text/javascript" id="geodir-wpml-multilingual-notice-js">' . $script . '</script>';
 		}
 	}
 
@@ -253,21 +342,18 @@ class GeoDir_Admin_Notices {
 	 * Maybe show a notice to try AUI.
 	 */
 	public static function try_aui_notice() {
-		if(is_admin() && current_user_can( 'manage_options' )  && isset($_REQUEST['page']) && $_REQUEST['page']=='gd-settings' && !empty($_REQUEST['try-bootstrap']) ){
-			geodir_update_option('design_style','bootstrap');
-			self::remove_notice('try_aui');
+		if ( is_admin() && current_user_can( 'manage_options' )  && isset( $_REQUEST['page'] ) && $_REQUEST['page'] == 'gd-settings' && ! empty( $_REQUEST['try-bootstrap'] ) ) {
+			geodir_update_option('design_style', 'bootstrap' );
+			self::remove_notice( 'try_aui' );
 			?>
 			<div class="notice notice-success">
-				<p><strong>GeoDirectory - </strong><?php _e( 'Congratulations your site is now set to use the new Bootstrap styles!', 'geodirectory' ); ?></p>
+				<p><strong>GeoDirectory - </strong><?php esc_html_e( 'Congratulations your site is now set to use the new Bootstrap styles!', 'geodirectory' ); ?></p>
 			</div>
 			<?php
-		}elseif(geodir_get_option("design_style")!='bootstrap'){
+		} elseif ( geodir_get_option( "design_style" ) != 'bootstrap' ) {
 			include( 'views/html-notice-aui.php' );
 		}
-
 	}
-
-
 }
 
 GeoDir_Admin_Notices::init();
