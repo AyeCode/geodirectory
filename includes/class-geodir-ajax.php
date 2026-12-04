@@ -77,6 +77,7 @@ class GeoDir_AJAX {
 			'submit_report_post' => true,
 			'new_wp_template' => true,
 			'business_hours_post_meta' => true,
+			'hide_wpml_multilingual_notice' => false
 		);
 
 		foreach ( $ajax_events as $ajax_event => $nopriv ) {
@@ -1712,5 +1713,22 @@ class GeoDir_AJAX {
 		wp_send_json_success( $data );
 
 		wp_die();
+	}
+
+	/**
+	 * Hide wPML multilingual notice.
+	 *
+	 * @since 2.8.211
+	 */
+	public static function hide_wpml_multilingual_notice() {
+		check_ajax_referer( 'geodir_hide_notices_nonce', '_gd_notice_nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error();
+		}
+
+		geodir_update_option( 'dismiss_wpml_notice', 1 );
+
+		wp_send_json_success();
 	}
 }
