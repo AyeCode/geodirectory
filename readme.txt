@@ -331,6 +331,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 
 = GeoDirectory v2.8.211 - TBD =
 * Status > Tools term counts tool set WordPress term counts to 0 for unrelated terms & taxonomies, including nav menus - FIXED
+* Changing a listing's slug kept the old URL in the Yoast SEO canonical & og:url tags - FIXED
 * Show dismissible admin notice recommending GeoDirectory Multilingual when WPML is active - ADDED
 
 = GeoDirectory v2.8.210 - 2026-12-02 =
