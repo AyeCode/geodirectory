@@ -3,8 +3,8 @@ Contributors: stiofansisland, paoltaia, ayecode
 Donate link: https://wpgeodirectory.com
 Tags: business directory, listings, directory plugin, classifieds, directory
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 2.8.210
+Tested up to: 7.2
+Stable tag: 2.8.211
 Requires PHP: 5.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -329,12 +329,13 @@ wp-rankings verification string: [https://wp-rankings.com/plugins/geodirectory](
 
 __WARNING: GDv2 is a significant update over GDv1 and may require manual work, such as adding widgets to sidebars to recreate your current layout. As always, we recommend trying this on a staging site first. [Learn more](https://wpgeodirectory.com/documentation/article/how-tos/upgrading-from-gdv1-to-gdv2/)__
 
-= GeoDirectory v2.8.211 - TBD =
+= GeoDirectory v2.8.211 - 2026-12-09 =
 * Status > Tools term counts tool set WordPress term counts to 0 for unrelated terms & taxonomies, including nav menus - FIXED
 * Changing a listing's slug kept the old URL in the Yoast SEO canonical & og:url tags - FIXED
 * Show dismissible admin notice recommending GeoDirectory Multilingual when WPML is active - ADDED
 * Carousel data attributes in listing content could be used for stored XSS - FIXED/SECURITY
 * Update AUI 0.2.61 and AyeCode Connect Helper 1.0.6 - UPDATED
+* Comment author could be parsed as shortcodes, allowing stored XSS - FIXED/SECURITY
 
 = GeoDirectory v2.8.210 - 2026-12-02 =
 * Guest add listing could assign the listing to another user when logged out posting is enabled - FIXED/SECURITY

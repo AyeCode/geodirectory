@@ -197,6 +197,8 @@ class GeoDir_Widget_Post_Title extends WP_Super_Duper {
 		$title = get_the_title();
 		if ( empty( $title ) && $block_preview ) {
 			$title = "Demo title preview";
+		} else {
+			$title = geodir_neutralize_untrusted_content( $title );
 		}
 
 		$title = (string) apply_filters( 'geodir_widget_post_title', $title, $instance, $args, $content );

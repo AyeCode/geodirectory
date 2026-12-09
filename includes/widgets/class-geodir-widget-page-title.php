@@ -262,7 +262,11 @@ class GeoDir_Widget_Page_Title extends WP_Super_Duper {
 		}
 
 		$title = GeoDir_SEO::set_meta();
-		if(empty($title) && $block_preview ){$title = "Demo title preview";}
+		if ( empty( $title ) && $block_preview ) {
+			$title = "Demo title preview";
+		} else {
+			$title = geodir_neutralize_untrusted_content( $title );
+		}
 		$title = apply_filters( 'geodir_widget_page_title', $title, $instance, $args, $content );
 
 		// Tag

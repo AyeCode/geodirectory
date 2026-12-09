@@ -24,7 +24,9 @@ class GeoDir_Comments {
 
 		// Prevent review text from being parsed as shortcodes when the listing content is re-parsed.
 		add_filter( 'comment_text', array( __CLASS__, 'neutralize_comment_shortcodes' ), PHP_INT_MAX, 2 );
-		add_filter( 'get_comment_excerpt', array( __CLASS__, 'neutralize_comment_excerpt_shortcodes' ), PHP_INT_MAX, 3 );
+		add_filter( 'get_comment_excerpt', array( __CLASS__, 'neutralize_comment_untrusted_content' ), PHP_INT_MAX, 3 );
+		add_filter( 'get_comment_author', array( __CLASS__, 'neutralize_comment_untrusted_content' ), PHP_INT_MAX, 3 );
+		add_filter( 'get_comment_author_url', array( __CLASS__, 'neutralize_comment_untrusted_content' ), PHP_INT_MAX, 3 );
 
 		// replace comments template
 		add_filter( 'comments_template', array( __CLASS__, 'comments_template' ) ); // @todo, maybe we want to use the themes own template?
@@ -669,8 +671,10 @@ class GeoDir_Comments {
 	 * @param object|string $comment The comment object.
 	 * @return string The comment excerpt.
 	 */
-	public static function neutralize_comment_excerpt_shortcodes( $content, $comment_id = 0, $comment = '' ) {
-		if ( ! empty( $comment->comment_post_ID ) && geodir_is_gd_post_type( get_post_type( (int) $comment->comment_post_ID ) ) ) {
+	public static function neutralize_comment_untrusted_content( $content, $comment_id = 0, $comment = '' ) {
+		$comment_post_ID = ! empty( $comment->comment_post_ID ) ? (int) $comment->comment_post_ID : ( ! empty( $comment->post_id ) ? (int) $comment->post_id : 0 );
+
+		if ( ! empty( $comment_post_ID ) && geodir_is_gd_post_type( get_post_type( (int) $comment_post_ID ) ) ) {
 			$content = geodir_neutralize_untrusted_content( $content );
 		}
 

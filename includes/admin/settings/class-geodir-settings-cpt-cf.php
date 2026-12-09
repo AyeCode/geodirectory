@@ -2204,22 +2204,43 @@ if ( ! class_exists( 'GeoDir_Settings_Cpt_Cf', false ) ) :
 				case 'select':
 					$op_size = '500';
 
-					// only make the field as big as it needs to be.
-					if (isset($field->option_values) && $field->option_values && $field->field_type == 'select') {
-						$option_values_arr = explode(',', $field->option_values);
+					// Only make the field as big as it needs to be.
+					if ( isset( $field->option_values ) && $field->option_values && $field->field_type == 'select' ) {
+						$option_values = geodir_string_values_to_options( $field->option_values );
 
-						if (is_array($option_values_arr)) {
+						if ( is_array( $option_values ) ) {
 							$op_max = 0;
 
-							foreach ($option_values_arr as $op_val) {
-								if (strlen($op_val) && strlen($op_val) > $op_max) {
-									$op_max = strlen($op_val);
+							foreach ( $option_values as $option ) {
+								$length = isset( $option['value'] ) ? geodir_utf8_strlen( (string) $option['value'] ) : 0;
+
+								if ( $length > $op_max ) {
+									$op_max = $length;
 								}
 							}
 
-							if ($op_max) {
+							if ( $op_max ) {
 								$op_size = $op_max;
 							}
+						}
+
+						/**
+						 * Filters the length of a select field's database column.
+						 *
+						 * @since 2.8.211
+						 *
+						 * @param int|string $op_size The column length: the length of the longest option value.
+						 * @param object     $field   The custom field being saved.
+						 */
+						$op_size = apply_filters( "geodir_custom_field_option_column_length", $op_size, $field );
+					}
+
+					// Never shrink an existing column: listings may hold values longer than the current options.
+					if ( $exists && $field->data_type != 'TEXT' && $field->field_type != 'multiselect' ) {
+						$current_column = $wpdb->get_row( "SHOW COLUMNS FROM `{$table}` LIKE '" . esc_sql( $wpdb->esc_like( $field->htmlvar_name ) ) . "'" );
+
+						if ( ! empty( $current_column->Type ) && preg_match( '/^varchar\((\d+)\)/i', $current_column->Type, $current_matches ) && (int) $current_matches[1] > (int) $op_size ) {
+							$op_size = (int) $current_matches[1];
 						}
 					}
 
@@ -2228,6 +2249,7 @@ if ( ! class_exists( 'GeoDir_Settings_Cpt_Cf', false ) ) :
 						if ( $field->field_type == 'multiselect' ) {
 							$column_attr = "TEXT";
 						}
+
 						$column_attr .= " NULL ";
 					} else {
 						$column_attr .= "( $op_size ) NULL ";
@@ -2236,7 +2258,7 @@ if ( ! class_exists( 'GeoDir_Settings_Cpt_Cf', false ) ) :
 					// Update the field size to new max
 					if ( $exists ) {
 						$meta_field_add = "ALTER TABLE {$table} CHANGE `" . $field->htmlvar_name . "` `" . $field->htmlvar_name . "` {$column_attr}";
-						$alter_result = $wpdb->query( $meta_field_add );
+						$alter_result   = $wpdb->query( $meta_field_add );
 
 						if ( $alter_result === false ) {
 							if ( ! empty( $wpdb->last_error ) ) {

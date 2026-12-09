@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GeoDirectory 2.8.210\n"
+"Project-Id-Version: GeoDirectory 2.8.211\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 18:29+0530\n"
-"PO-Revision-Date: 2026-12-02 18:32+0530\n"
+"POT-Creation-Date: 2026-12-10 01:25+0530\n"
+"PO-Revision-Date: 2026-12-10 01:25+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -190,7 +190,7 @@ msgstr ""
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:852
 #: includes/admin/class-geodir-admin-dummy-data.php:1226
 #: includes/admin/class-geodir-admin-settings.php:1252
-#: includes/admin/class-geodir-admin-tools.php:956
+#: includes/admin/class-geodir-admin-tools.php:976
 #: includes/admin/settings/class-geodir-settings-general.php:845
 #: includes/api/class-geodir-rest-posts-controller.php:2199
 #: includes/class-geodir-location.php:365
@@ -205,7 +205,7 @@ msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:861
 #: includes/admin/class-geodir-admin-dummy-data.php:1225
-#: includes/admin/class-geodir-admin-tools.php:957
+#: includes/admin/class-geodir-admin-tools.php:977
 #: includes/admin/settings/class-geodir-settings-general.php:835
 #: includes/api/class-geodir-rest-posts-controller.php:2213
 #: includes/class-geodir-location.php:384
@@ -220,7 +220,7 @@ msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:870
 #: includes/admin/class-geodir-admin-dummy-data.php:1224
-#: includes/admin/class-geodir-admin-tools.php:958
+#: includes/admin/class-geodir-admin-tools.php:978
 #: includes/admin/settings/class-geodir-settings-general.php:825
 #: includes/api/class-geodir-rest-posts-controller.php:2227
 #: includes/class-geodir-location.php:404
@@ -234,7 +234,7 @@ msgid "Choose a city"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:880
-#: includes/admin/class-geodir-admin-tools.php:960
+#: includes/admin/class-geodir-admin-tools.php:980
 msgid "Neighbourhood"
 msgstr ""
 
@@ -1251,7 +1251,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-api-keys.php:156
 #: includes/admin/class-geodir-admin-api-keys.php:171
-#: includes/admin/class-geodir-admin-notices.php:147
+#: includes/admin/class-geodir-admin-notices.php:236
 #: includes/admin/class-geodir-admin-settings.php:81
 msgid "Action failed. Please refresh the page and retry."
 msgstr ""
@@ -1580,7 +1580,7 @@ msgstr ""
 #: includes/admin/dummy-data/job_board.php:566
 #: includes/admin/dummy-data/job_board.php:572
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:418
-#: includes/class-geodir-comments.php:99
+#: includes/class-geodir-comments.php:101
 #: includes/class-geodir-post-data.php:1002
 #: includes/class-geodir-post-data.php:1019
 #: includes/widgets/class-geodir-widget-ninja-forms.php:429 language.php:35
@@ -1600,8 +1600,8 @@ msgstr ""
 #: includes/admin/dummy-data/job_board.php:582
 #: includes/admin/dummy-data/job_board.php:583
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:620
-#: includes/class-geodir-comments.php:115
-#: includes/class-geodir-comments.php:117 language.php:56 language.php:129
+#: includes/class-geodir-comments.php:117
+#: includes/class-geodir-comments.php:119 language.php:56 language.php:129
 msgid "Website"
 msgstr ""
 
@@ -2300,11 +2300,30 @@ msgid ""
 "AJAX%2$s f will not work properly."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-notices.php:151
+#: includes/admin/class-geodir-admin-notices.php:127
+#, php-format
+msgid ""
+"%1$sWPML Multilingual%2$s plugin is active. To translate listings, "
+"categories, custom fields, and other GeoDirectory content, please install "
+"and activate the %3$sGeoDirectory Multilingual%4$s add-on."
+msgstr ""
+
+#: includes/admin/class-geodir-admin-notices.php:128
+msgid "Get GeoDirectory Multilingual free"
+msgstr ""
+
+#: includes/admin/class-geodir-admin-notices.php:128
+#: includes/admin/views/html-notice-beta.php:14
+#: includes/admin/views/html-notice-updated.php:14
+#: includes/core-functions.php:477
+msgid "Dismiss"
+msgstr ""
+
+#: includes/admin/class-geodir-admin-notices.php:240
 msgid "Cheating&#8217; huh?"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-notices.php:261
+#: includes/admin/class-geodir-admin-notices.php:350
 msgid "Congratulations your site is now set to use the new Bootstrap styles!"
 msgstr ""
 
@@ -2484,7 +2503,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-post-view.php:310
 #: includes/admin/views/html-keys-edit.php:12
-#: includes/class-geodir-ajax.php:1406 includes/user-functions.php:217
+#: includes/class-geodir-ajax.php:1407 includes/user-functions.php:217
 #, php-format
 msgid "%1$s (#%2$s &ndash; %3$s)"
 msgstr ""
@@ -2912,13 +2931,13 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-setup-wizard.php:519
 #: includes/admin/class-geodir-admin.php:257
-#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:37
+#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:96
 msgid "Please confirm you wish to connect your site?"
 msgstr ""
 
 #: includes/admin/class-geodir-admin-setup-wizard.php:520
 #: includes/admin/class-geodir-admin.php:258
-#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:38
+#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:97
 #, php-format
 msgid ""
 "<strong>Have a license?</strong> Forget about entering license keys or "
@@ -2927,25 +2946,26 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-setup-wizard.php:521
 #: includes/admin/class-geodir-admin.php:259
-#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:39
+#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:98
 msgid "Connect Site"
 msgstr ""
 
 #: includes/admin/class-geodir-admin-setup-wizard.php:522
 #: includes/admin/class-geodir-admin.php:260
-#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:40
+#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:99
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:375
 msgid "Connecting..."
 msgstr ""
 
 #: includes/admin/class-geodir-admin-setup-wizard.php:523
 #: includes/admin/class-geodir-admin.php:261
-#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:41
+#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:100
 msgid "This service will only work with a live domain, not a localhost."
 msgstr ""
 
 #: includes/admin/class-geodir-admin-setup-wizard.php:524
 #: includes/admin/class-geodir-admin.php:262
-#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:42
+#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:101
 msgid "Something went wrong, please refresh and try again."
 msgstr ""
 
@@ -3430,7 +3450,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-tools.php:80
 #: includes/admin/class-geodir-admin-tools.php:85
 #: includes/admin/class-geodir-admin-tools.php:90
-#: includes/admin/class-geodir-admin-tools.php:784
+#: includes/admin/class-geodir-admin-tools.php:804
 msgid "Run"
 msgstr ""
 
@@ -3527,8 +3547,8 @@ msgid "Search & Replace Custom Field Value"
 msgstr ""
 
 #: includes/admin/class-geodir-admin-tools.php:100
-#: includes/admin/class-geodir-admin-tools.php:895
-#: includes/admin/class-geodir-admin-tools.php:896
+#: includes/admin/class-geodir-admin-tools.php:915
+#: includes/admin/class-geodir-admin-tools.php:916
 msgid "Replace"
 msgstr ""
 
@@ -3561,93 +3581,93 @@ msgstr[1] ""
 msgid "No listing found with missing terms."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:156
+#: includes/admin/class-geodir-admin-tools.php:176
 msgid "Terms successfully recounted"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:162
+#: includes/admin/class-geodir-admin-tools.php:182
 #, php-format
 msgid "%d keyword generated."
 msgid_plural "%d keywords generated."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-geodir-admin-tools.php:164
+#: includes/admin/class-geodir-admin-tools.php:184
 msgid "No keyword generated."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:169
+#: includes/admin/class-geodir-admin-tools.php:189
 msgid "All missing GeoDirectory pages successfully installed"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:173
+#: includes/admin/class-geodir-admin-tools.php:193
 msgid "You do not have permission to run this tool."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:176
+#: includes/admin/class-geodir-admin-tools.php:196
 msgid "File successfully created: "
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:178
+#: includes/admin/class-geodir-admin-tools.php:198
 msgid "There was a problem creating the file, please check file permissions: "
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:184
+#: includes/admin/class-geodir-admin-tools.php:204
 msgid "Cache successfully cleared"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:186
+#: includes/admin/class-geodir-admin-tools.php:206
 msgid "There was a problem clearing the cache"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:192
+#: includes/admin/class-geodir-admin-tools.php:212
 #, php-format
 msgid "%d items has been successfully updated."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:194
+#: includes/admin/class-geodir-admin-tools.php:214
 msgid "No matching items found."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:201
+#: includes/admin/class-geodir-admin-tools.php:221
 msgid "Unused options data removed."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:213
+#: includes/admin/class-geodir-admin-tools.php:233
 #, php-format
 msgid "There was an error calling %s"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:215
+#: includes/admin/class-geodir-admin-tools.php:235
 msgid "Tool ran."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:219
+#: includes/admin/class-geodir-admin-tools.php:239
 msgid "There was an error calling this tool. There is no callback present."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:239
+#: includes/admin/class-geodir-admin-tools.php:259
 msgid ""
 "Version numbers cleared. Install/upgrade functions will run on next page "
 "load."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:783
+#: includes/admin/class-geodir-admin-tools.php:803
 msgid "Delete Unused Options Data"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:785
+#: includes/admin/class-geodir-admin-tools.php:805
 msgid ""
 "Remove unused GDv1 options data which are no longer required in GDv2. This "
 "minimizes options database table to load options data more faster."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:845
+#: includes/admin/class-geodir-admin-tools.php:865
 msgid "Select Post Type..."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:846
-#: includes/admin/class-geodir-admin-tools.php:847
+#: includes/admin/class-geodir-admin-tools.php:866
+#: includes/admin/class-geodir-admin-tools.php:867
 #: includes/admin/views/html-admin-settings-import-export-categories.php:211
 #: includes/admin/views/html-admin-settings-import-export-listings.php:197
 #: includes/admin/views/html-admin-settings-import-export-reviews.php:193
@@ -3657,21 +3677,21 @@ msgstr ""
 msgid "Post Type"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:861
+#: includes/admin/class-geodir-admin-tools.php:881
 msgid "Select Field..."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:862
-#: includes/admin/class-geodir-admin-tools.php:863
+#: includes/admin/class-geodir-admin-tools.php:882
+#: includes/admin/class-geodir-admin-tools.php:883
 msgid "Custom Field"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:878
+#: includes/admin/class-geodir-admin-tools.php:898
 msgid "Search Keyword"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:879
-#: includes/admin/class-geodir-admin-tools.php:880
+#: includes/admin/class-geodir-admin-tools.php:899
+#: includes/admin/class-geodir-admin-tools.php:900
 #: includes/admin/settings/class-geodir-settings-general.php:47 language.php:23
 #: templates/bootstrap/search-bar/button-search.php:23
 #: templates/bootstrap/search-bar/button-search.php:25
@@ -3679,11 +3699,11 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:894
+#: includes/admin/class-geodir-admin-tools.php:914
 msgid "Replace Keyword"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-tools.php:962
+#: includes/admin/class-geodir-admin-tools.php:982
 msgid "Zip"
 msgstr ""
 
@@ -5468,20 +5488,20 @@ msgid ""
 "save."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2245
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2267
 msgid "Column change failed, you may have too many columns."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2411
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2433
 msgid "Field update failed.x"
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2423
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2445
 #: includes/admin/settings/class-geodir-settings-cpt-sorting.php:700
 msgid "Field create failed."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2441
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2463
 msgid ""
 "Column creation failed, you may have too many columns or the default value "
 "does not match with field data type."
@@ -5854,7 +5874,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-cpt.php:473
 #: includes/admin/views/html-admin-page-status-report.php:581
 #: includes/admin/views/html-admin-settings-cpt-tab-item.php:22
-#: includes/class-geodir-comments.php:83
+#: includes/class-geodir-comments.php:85
 #: includes/class-geodir-post-data.php:988
 #: includes/class-geodir-post-data.php:1013 language.php:33 language.php:127
 msgid "Name"
@@ -8940,7 +8960,7 @@ msgid "Generate API key"
 msgstr ""
 
 #: includes/admin/views/html-keys-edit.php:127
-#: includes/class-geodir-ajax.php:1341
+#: includes/class-geodir-ajax.php:1342
 msgid "Revoke key"
 msgstr ""
 
@@ -8977,12 +8997,6 @@ msgstr ""
 
 #: includes/admin/views/html-notice-beta.php:12
 msgid "Not all GeoDirectory addons are supported yet."
-msgstr ""
-
-#: includes/admin/views/html-notice-beta.php:14
-#: includes/admin/views/html-notice-updated.php:14
-#: includes/core-functions.php:477
-msgid "Dismiss"
 msgstr ""
 
 #: includes/admin/views/html-notice-install.php:12
@@ -10516,7 +10530,7 @@ msgid "Closed"
 msgstr ""
 
 #: includes/business-hours-functions.php:698 includes/core-functions.php:330
-#: includes/custom-fields/output-functions.php:2781
+#: includes/custom-fields/output-functions.php:2785
 msgid "Open now"
 msgstr ""
 
@@ -10545,73 +10559,73 @@ msgstr ""
 msgid "Today"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:182
+#: includes/class-geodir-ajax.php:183
 msgid "Select Your Location"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:209
+#: includes/class-geodir-ajax.php:210
 msgid ""
 "Auto location detection failed, please manually set your location below by "
 "dragging the map / marker."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:239 includes/core-functions.php:347
+#: includes/class-geodir-ajax.php:240 includes/core-functions.php:347
 #: language.php:78
 #: vendor/ayecode/wp-deactivation-survey/wp-deactivation-survey.php:64
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:3909
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:241 includes/class-geodir-ajax.php:246
+#: includes/class-geodir-ajax.php:242 includes/class-geodir-ajax.php:247
 msgid "Please drag the marker or the map to set the position."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:241 includes/class-geodir-ajax.php:246
+#: includes/class-geodir-ajax.php:242 includes/class-geodir-ajax.php:247
 msgid "Set my location"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:267
+#: includes/class-geodir-ajax.php:268
 msgid "No tab_id provided."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:447
+#: includes/class-geodir-ajax.php:448
 msgid "Your recently viewed listings will show here."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:474 includes/class-geodir-ajax.php:1209
-#: includes/class-geodir-ajax.php:1242
+#: includes/class-geodir-ajax.php:475 includes/class-geodir-ajax.php:1210
+#: includes/class-geodir-ajax.php:1243
 msgid "No tabs provided."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:503 includes/class-geodir-ajax.php:532
+#: includes/class-geodir-ajax.php:504 includes/class-geodir-ajax.php:533
 msgid "No tab_type provided."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:560
+#: includes/class-geodir-ajax.php:561
 msgid "Invalid request."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:568 includes/class-geodir-ajax.php:1584
-#: includes/class-geodir-ajax.php:1588 includes/class-geodir-ajax.php:1633
+#: includes/class-geodir-ajax.php:569 includes/class-geodir-ajax.php:1585
+#: includes/class-geodir-ajax.php:1589 includes/class-geodir-ajax.php:1634
 #: includes/class-geodir-report-post.php:425
 msgid "Invalid post."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:739
+#: includes/class-geodir-ajax.php:740
 msgid "No post_id provided."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:750
+#: includes/class-geodir-ajax.php:751
 msgid "You have successfully deleted the Listing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:870
+#: includes/class-geodir-ajax.php:871
 #: includes/class-geodir-frontend-scripts.php:905
 #: includes/post-functions.php:491 language.php:85
 msgid "Unfavorite"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:875
+#: includes/class-geodir-ajax.php:876
 #: includes/class-geodir-frontend-scripts.php:903
 #: includes/post-functions.php:471
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1033
@@ -10619,49 +10633,49 @@ msgstr ""
 msgid "Favorite"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:882 includes/class-geodir-ajax.php:885
+#: includes/class-geodir-ajax.php:883 includes/class-geodir-ajax.php:886
 msgid "Action failed."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:994
+#: includes/class-geodir-ajax.php:995
 msgid "Invalid post type"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1275
+#: includes/class-geodir-ajax.php:1276
 msgid "Description is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1278
+#: includes/class-geodir-ajax.php:1279
 msgid "User is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1281
+#: includes/class-geodir-ajax.php:1282
 msgid "Permissions is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1310
+#: includes/class-geodir-ajax.php:1311
 msgid "API Key updated successfully."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1340
+#: includes/class-geodir-ajax.php:1341
 msgid ""
 "API Key generated successfully. Make sure to copy your new keys now as the "
 "secret key will be hidden once you leave this page."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1414
+#: includes/class-geodir-ajax.php:1415
 #, php-format
 msgctxt "Display Name (#ID)"
 msgid "%1$s (#%2$s)"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1626
+#: includes/class-geodir-ajax.php:1627
 #: includes/widgets/class-geodir-widget-report-post.php:52
 #: includes/widgets/class-geodir-widget-report-post.php:258
 msgid "Report Post"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1642
+#: includes/class-geodir-ajax.php:1643
 #: includes/class-geodir-report-post.php:429
 msgid "You can' report this post."
 msgstr ""
@@ -11006,85 +11020,85 @@ msgstr ""
 msgid "Adds a select input to set a sale status of the listing."
 msgstr ""
 
-#: includes/class-geodir-comments.php:70
+#: includes/class-geodir-comments.php:72
 msgid "Enter your review comments here (required)..."
 msgstr ""
 
-#: includes/class-geodir-comments.php:72 includes/core-functions.php:281
+#: includes/class-geodir-comments.php:74 includes/core-functions.php:281
 #: includes/core-functions.php:327 templates/reviews.php:115
 msgid "Review text"
 msgstr ""
 
-#: includes/class-geodir-comments.php:85
+#: includes/class-geodir-comments.php:87
 msgid "Name (required)"
 msgstr ""
 
-#: includes/class-geodir-comments.php:101
+#: includes/class-geodir-comments.php:103
 msgid "Email (required)"
 msgstr ""
 
-#: includes/class-geodir-comments.php:133
+#: includes/class-geodir-comments.php:135
 msgid ""
 "Save my name, email, and website in this browser for the next time I comment."
 msgstr ""
 
-#: includes/class-geodir-comments.php:147
+#: includes/class-geodir-comments.php:149
 msgid "Your email address will not be published."
 msgstr ""
 
-#: includes/class-geodir-comments.php:151 includes/core-functions.php:324
+#: includes/class-geodir-comments.php:153 includes/core-functions.php:324
 #: templates/reviews.php:113
 msgid "Leave a Review"
 msgstr ""
 
-#: includes/class-geodir-comments.php:155 includes/core-functions.php:280
+#: includes/class-geodir-comments.php:157 includes/core-functions.php:280
 #: includes/core-functions.php:322 templates/reviews.php:114
 msgid "Post Review"
 msgstr ""
 
-#: includes/class-geodir-comments.php:720
+#: includes/class-geodir-comments.php:724
 msgid "Pingback:"
 msgstr ""
 
-#: includes/class-geodir-comments.php:720
+#: includes/class-geodir-comments.php:724
 msgid "(Edit)"
 msgstr ""
 
-#: includes/class-geodir-comments.php:908
+#: includes/class-geodir-comments.php:912
 #, php-format
 msgid "%d star rating"
 msgstr ""
 
-#: includes/class-geodir-comments.php:911
+#: includes/class-geodir-comments.php:915
 msgid "No rating yet!"
 msgstr ""
 
-#: includes/class-geodir-comments.php:965
-#: includes/class-geodir-comments.php:992
+#: includes/class-geodir-comments.php:969
+#: includes/class-geodir-comments.php:996
 msgid "Select a rating"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1025
+#: includes/class-geodir-comments.php:1029
 msgid "Terrible"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1026
+#: includes/class-geodir-comments.php:1030
 msgid "Poor"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1027
+#: includes/class-geodir-comments.php:1031
 msgid "Average"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1028
+#: includes/class-geodir-comments.php:1032
 msgid "Very Good"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1029
+#: includes/class-geodir-comments.php:1033
 msgid "Excellent"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1367
+#: includes/class-geodir-comments.php:1371
 #, php-format
 msgid "%d review"
 msgid_plural "%d reviews"
@@ -11946,7 +11960,7 @@ msgstr ""
 
 #: includes/class-geodir-notifications.php:51
 #: includes/class-geodir-notifications.php:62
-#: includes/template-functions.php:906
+#: includes/template-functions.php:907
 msgid "business"
 msgstr ""
 
@@ -13290,8 +13304,9 @@ msgstr ""
 
 #: includes/core-functions.php:345
 #: includes/widgets/class-geodir-widget-author-actions.php:255 language.php:132
-#: templates/bootstrap/reviews/item-clean.php:110
-#: templates/bootstrap/reviews/item.php:99 templates/legacy/reviews/item.php:59
+#: templates/bootstrap/reviews/item-clean.php:112
+#: templates/bootstrap/reviews/item.php:101
+#: templates/legacy/reviews/item.php:59
 msgid "Edit"
 msgstr ""
 
@@ -13813,7 +13828,7 @@ msgid "View on Map"
 msgstr ""
 
 #: includes/custom-fields/output-filter-functions.php:815
-#: includes/widgets/class-geodir-widget-post-title.php:215
+#: includes/widgets/class-geodir-widget-post-title.php:217
 #, php-format
 msgctxt "listing title hover"
 msgid "View: %s"
@@ -13823,17 +13838,17 @@ msgstr ""
 msgid "Some demo text."
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:1978
+#: includes/custom-fields/output-functions.php:1980
 #: includes/widgets/class-geodir-widget-post-content.php:160
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:359
 msgid "Read more..."
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:2681
+#: includes/custom-fields/output-functions.php:2685
 msgid "View on map"
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:2840
+#: includes/custom-fields/output-functions.php:2844
 msgid "Expand opening hours"
 msgstr ""
 
@@ -15286,21 +15301,21 @@ msgstr ""
 msgid "&nbsp;&ndash; Page %s"
 msgstr ""
 
-#: includes/template-functions.php:1233
+#: includes/template-functions.php:1234
 msgid "Default Template"
 msgstr ""
 
-#: includes/template-functions.php:1234
+#: includes/template-functions.php:1235
 msgid "Page ID"
 msgstr ""
 
-#: includes/template-functions.php:1239
+#: includes/template-functions.php:1240
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5350
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5442
 msgid "Template Part"
 msgstr ""
 
-#: includes/template-functions.php:1244
+#: includes/template-functions.php:1245
 #: includes/widgets/class-geodir-widget-simple-archive.php:210
 #: includes/widgets/class-geodir-widget-simple-archive.php:216
 #: includes/widgets/class-geodir-widget-simple-archive.php:226
@@ -15308,12 +15323,12 @@ msgstr ""
 msgid "Elementor Skin"
 msgstr ""
 
-#: includes/template-functions.php:1268
+#: includes/template-functions.php:1269
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3225
 msgid "Select Page..."
 msgstr ""
 
-#: includes/template-functions.php:1346
+#: includes/template-functions.php:1347
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3304
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5351
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5443
@@ -20538,8 +20553,8 @@ msgstr ""
 msgid "Add Comment"
 msgstr ""
 
-#: language.php:131 templates/bootstrap/reviews/item-clean.php:123
-#: templates/bootstrap/reviews/item.php:106
+#: language.php:131 templates/bootstrap/reviews/item-clean.php:125
+#: templates/bootstrap/reviews/item.php:108
 #: templates/legacy/reviews/item.php:63
 msgid "Reply"
 msgstr ""
@@ -22112,13 +22127,13 @@ msgstr ""
 msgid "Reviews are closed."
 msgstr ""
 
-#: templates/bootstrap/reviews/item-clean.php:46
-#: templates/bootstrap/reviews/item.php:44
+#: templates/bootstrap/reviews/item-clean.php:48
+#: templates/bootstrap/reviews/item.php:46
 #, php-format
 msgid "%s Avatar"
 msgstr ""
 
-#: templates/bootstrap/reviews/item.php:77 templates/legacy/reviews/item.php:50
+#: templates/bootstrap/reviews/item.php:79 templates/legacy/reviews/item.php:50
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
@@ -22161,8 +22176,58 @@ msgstr ""
 msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
 msgstr ""
 
-#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:36
+#: vendor/ayecode/ayecode-connect-helper/ayecode-connect-helper.php:95
 msgid "Thanks for choosing an AyeCode Product!"
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:283
+msgid "Major update:"
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:284
+msgid ""
+"version 3 changes the data on your site and cannot be undone. Take a full "
+"backup before you update."
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:287
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:355
+msgid "Open the version 3 upgrade screen"
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:310
+msgid ""
+"Version 3 is never installed automatically. Your auto-update setting applies "
+"again once this site is on version 3."
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:352
+msgid "Version 3 is available"
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:353
+msgid ""
+"Version 3 is a major update. It changes the data on your site and cannot be "
+"undone, so take a full backup first. Your plugins will not be updated to "
+"version 3 automatically."
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:365
+msgid "I have a backup of this site"
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:369
+msgid "Update all to version 3"
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:374
+msgid ""
+"Want to stay on version 2? Install AyeCode Connect to keep getting version 2 "
+"security fixes for 12 months."
+msgstr ""
+
+#: vendor/ayecode/ayecode-connect-helper/class-ayecode-update-guard.php:375
+msgid "Install AyeCode Connect"
 msgstr ""
 
 #: vendor/ayecode/wp-ayecode-ui/includes/ayecode-ui-settings.php:370

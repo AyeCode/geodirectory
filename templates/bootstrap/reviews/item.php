@@ -40,8 +40,10 @@ global $post, $aui_bs5;
 			 */
 			$avatar_size = apply_filters( 'geodir_comment_avatar_size', 44 );
 
+			$comment_author = get_comment_author( $comment );
+
 			/* translators: %s: Author name. */
-			$alt = wp_sprintf( __( '%s Avatar', 'geodirectory' ), $comment->comment_author );
+			$alt = wp_sprintf( __( '%s Avatar', 'geodirectory' ), $comment_author );
 			?>
 				<?php if ( $avatar_size != 0  ): ?>
 					<?php if(!empty($comment->user_id)){ ?><a href="<?php echo get_author_posts_url($comment->user_id); ?>" class="media-object <?php echo ( $aui_bs5 ? 'float-start' : 'float-left' ); ?>" style="min-width:<?php echo (int) $avatar_size; ?>px"><?php }?>
@@ -51,7 +53,7 @@ global $post, $aui_bs5;
 				<span class="media-heading pl-2 ps-2 mr-auto me-auto h4 m-0 align-items-center d-flex flex-wrap justify-content-center h5">
 					<?php
 					if(!empty($comment->user_id)){ echo "<a href='".get_author_posts_url($comment->user_id)."' class='text-reset' style='min-width:90px'>"; } else { echo "<span class='text-reset' style='min-width:90px'>"; }
-					echo get_comment_author($comment->comment_ID);
+					echo esc_html( $comment_author );
 					if(!empty($comment->user_id)){ echo "</a>"; } else { echo '</span>'; }
 					if ( ! empty( $comment->user_id ) && ! empty( $comment->comment_post_ID ) && ( (int) $comment->user_id == (int) get_post_field( 'post_author', (int) $comment->comment_post_ID ) ) ) {
 						echo ' <span class="ml-2 ms-2 h6 m-0 fs-sm"><span class="badge ' . ( $aui_bs5 ? 'bg-primary' : 'badge-primary' ) . '">'. GeoDir_Comments::get_listing_owner_label( get_post_type( (int) $comment->comment_post_ID ) ) . '</span></span>';

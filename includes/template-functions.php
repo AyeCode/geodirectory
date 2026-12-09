@@ -525,6 +525,7 @@ function geodir_page_title( $echo = true ) {
 		$page_title = get_the_title();
 	}
 
+	$page_title = geodir_neutralize_untrusted_content( $page_title );
 	$page_title = apply_filters( 'geodir_page_title', $page_title );
 
 	if ( $echo ) {

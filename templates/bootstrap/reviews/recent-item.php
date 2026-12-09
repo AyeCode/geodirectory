@@ -28,7 +28,7 @@ global $aui_bs5;
 			</span>
 			<strong class="geodir_reviewer_author h5">
 				<?php echo ( ! empty( $comment->user_id ) ? '<a href="' . get_author_posts_url( $comment->user_id ) . '">' : '' ); ?>
-				<?php echo esc_attr( $comment->comment_author ); ?>
+				<?php echo esc_html( get_comment_author( $comment ) ); ?>
 				<?php echo ( ! empty( $comment->user_id ) ? '</a>' : '' ); ?>
 
 				<small class="text-muted font-weight-normal d-block h6 mb-0 fs-xs">

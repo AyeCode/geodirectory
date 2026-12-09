@@ -12,7 +12,7 @@
  *
  * @see        https://wpgeodirectory.com/documentation/article/how-tos/customizing-templates/
  * @package    GeoDirectory\Templates
- * @version    2.8.186
+ * @version    2.8.211
  *
  * Variables.
  *
@@ -42,8 +42,10 @@ global $post, $aui_bs5;
 				 */
 				$avatar_size = apply_filters( 'geodir_comment_avatar_size', 44 );
 
+				$comment_author = get_comment_author( $comment );
+
 				/* translators: %s: Author name. */
-				$alt = wp_sprintf( __( '%s Avatar', 'geodirectory' ), $comment->comment_author );
+				$alt = wp_sprintf( __( '%s Avatar', 'geodirectory' ), $comment_author );
 				?>
 				<?php if ( $avatar_size != 0 ) : ?>
 					<?php
@@ -62,7 +64,7 @@ global $post, $aui_bs5;
 						if ( ! empty( $comment->user_id ) ) {
 							echo "<a href='" . get_author_posts_url( $comment->user_id ) . "' class='text-reset' >";
 						}
-						echo get_comment_author( $comment->comment_ID );
+						echo esc_html( $comment_author );
 						if ( ! empty( $comment->user_id ) ) {
 							echo '</a>';
 						}
