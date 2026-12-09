@@ -825,9 +825,9 @@ class GeoDir_Post_Data {
 
 				// Neutralize dangerous protocols in embed data-* attributes (eg: data-embed-url="javascript:..."),
 				// AUI popover-html triggers that render their content as unsanitized HTML,
-				// and lightbox (lity) targets/options that are parsed as HTML.
+				// lightbox (lity) targets/options that are parsed as HTML and carousel attributes that are concatenated into HTML.
 				if ( is_string( $data['post_content'] ) && $data['post_content'] !== '' ) {
-					$data['post_content'] = wp_slash( geodir_kses_safe_lity_attributes( geodir_kses_safe_aui_attributes( geodir_kses_safe_embed_attributes( wp_unslash( $data['post_content'] ) ) ) ) );
+					$data['post_content'] = wp_slash( geodir_kses_safe_carousel_attributes( geodir_kses_safe_lity_attributes( geodir_kses_safe_aui_attributes( geodir_kses_safe_embed_attributes( wp_unslash( $data['post_content'] ) ) ) ) ) );
 				}
 			}
 		} else if ( ! empty( self::$post_temp ) && $data['post_type'] == 'revision' && isset( $data['post_parent'] ) && $data['post_parent'] == self::$post_temp['ID'] ) {

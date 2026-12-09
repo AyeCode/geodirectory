@@ -333,6 +333,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 * Status > Tools term counts tool set WordPress term counts to 0 for unrelated terms & taxonomies, including nav menus - FIXED
 * Changing a listing's slug kept the old URL in the Yoast SEO canonical & og:url tags - FIXED
 * Show dismissible admin notice recommending GeoDirectory Multilingual when WPML is active - ADDED
+* Carousel data attributes in listing content could be used for stored XSS - FIXED/SECURITY
 
 = GeoDirectory v2.8.210 - 2026-12-02 =
 * Guest add listing could assign the listing to another user when logged out posting is enabled - FIXED/SECURITY
