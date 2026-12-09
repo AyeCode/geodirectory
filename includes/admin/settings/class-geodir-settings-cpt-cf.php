@@ -2227,7 +2227,7 @@ if ( ! class_exists( 'GeoDir_Settings_Cpt_Cf', false ) ) :
 						/**
 						 * Filters the length of a select field's database column.
 						 *
-						 * @since 2.8.212
+						 * @since 2.8.211
 						 *
 						 * @param int|string $op_size The column length: the length of the longest option, or 500 when it has no options.
 						 * @param object     $field   The custom field being saved.
