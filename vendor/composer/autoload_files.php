@@ -6,6 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
+    'a6ae77d1be40549ab95aa1febb165d01' => $vendorDir . '/ayecode/ayecode-connect-helper/ayecode-connect-helper.php',
     'e8d544c98e79f913e13eae1306ab635e' => $vendorDir . '/ayecode/wp-ayecode-ui/ayecode-ui-loader.php',
     '942e926b62933a5c0292cfd46ab28c95' => $vendorDir . '/ayecode/wp-country-database/wp-country-database.php',
     '24583d3588ebda5228dd453cfaa070da' => $vendorDir . '/ayecode/wp-font-awesome-settings/wp-font-awesome-settings.php',

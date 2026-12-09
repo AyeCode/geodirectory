@@ -3,7 +3,7 @@
         'name' => 'ayecode/geodirectory',
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
-        'reference' => '914c2f6f00cc829c31fe2a4823723f60965155c4',
+        'reference' => '0a4e066714761b2bc16cfc035ec262fa99cdf354',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'ayecode/ayecode-connect-helper' => array(
-            'pretty_version' => '1.0.5',
-            'version' => '1.0.5.0',
-            'reference' => 'e778b5e3a3b8e7550ef8e82ed45550b593af683d',
+            'pretty_version' => '1.0.6',
+            'version' => '1.0.6.0',
+            'reference' => 'ecab55bf4fd0acb5dfc31e33fd12f03674a096f3',
             'type' => 'library',
             'install_path' => __DIR__ . '/../ayecode/ayecode-connect-helper',
             'aliases' => array(),
@@ -22,7 +22,7 @@
         'ayecode/geodirectory' => array(
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
-            'reference' => '914c2f6f00cc829c31fe2a4823723f60965155c4',
+            'reference' => '0a4e066714761b2bc16cfc035ec262fa99cdf354',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
