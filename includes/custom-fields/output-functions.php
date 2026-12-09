@@ -458,7 +458,7 @@ function geodir_cf_phone($html,$location,$cf,$p='',$output=''){
                 $field_icon = '';
             }
 
-            $raw_value = stripslashes( $gd_post->{$cf['htmlvar_name']} );
+            $raw_value = geodir_neutralize_untrusted_content( stripslashes( $gd_post->{$cf['htmlvar_name']} ) );
             // A phone number never needs markup, so escape it on output.
             $value = '<a href="tel:' . esc_attr( preg_replace('/[^0-9+]/', '', $gd_post->{$cf['htmlvar_name']}) ) . '">' . esc_html( $raw_value ) . '</a>';
 
@@ -863,6 +863,8 @@ function geodir_cf_text( $html, $location, $cf, $p = '', $output = '' ) {
 					}
 				}
 			}
+
+			$value = geodir_neutralize_untrusted_content( $value );
 
 			if ( $cf['htmlvar_name'] == 'service_distance' && ! empty( $value ) ) {
 				$value = geodir_show_distance( $value );
@@ -2631,6 +2633,8 @@ function geodir_cf_address( $html, $location, $cf, $p = '', $output = '' ) {
 			if ( $plain_value == '' ) {
 				return $html;
 			}
+
+			$address_fields = geodir_neutralize_untrusted_content( $address_fields );
 
 			// Database / Stripped value.
 			if ( ! empty( $output ) && ( isset( $output['raw'] ) || isset( $output['strip'] ) ) ) {

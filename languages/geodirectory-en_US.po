@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoDirectory 2.8.211\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 21:12+0530\n"
-"PO-Revision-Date: 2026-12-09 21:12+0530\n"
+"POT-Creation-Date: 2026-12-10 00:26+0530\n"
+"PO-Revision-Date: 2026-12-10 00:26+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -1580,7 +1580,7 @@ msgstr ""
 #: includes/admin/dummy-data/job_board.php:566
 #: includes/admin/dummy-data/job_board.php:572
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:418
-#: includes/class-geodir-comments.php:99
+#: includes/class-geodir-comments.php:101
 #: includes/class-geodir-post-data.php:1002
 #: includes/class-geodir-post-data.php:1019
 #: includes/widgets/class-geodir-widget-ninja-forms.php:429 language.php:35
@@ -1600,8 +1600,8 @@ msgstr ""
 #: includes/admin/dummy-data/job_board.php:582
 #: includes/admin/dummy-data/job_board.php:583
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:620
-#: includes/class-geodir-comments.php:115
-#: includes/class-geodir-comments.php:117 language.php:56 language.php:129
+#: includes/class-geodir-comments.php:117
+#: includes/class-geodir-comments.php:119 language.php:56 language.php:129
 msgid "Website"
 msgstr ""
 
@@ -5488,20 +5488,20 @@ msgid ""
 "save."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2258
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2267
 msgid "Column change failed, you may have too many columns."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2424
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2433
 msgid "Field update failed.x"
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2436
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2445
 #: includes/admin/settings/class-geodir-settings-cpt-sorting.php:700
 msgid "Field create failed."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2454
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2463
 msgid ""
 "Column creation failed, you may have too many columns or the default value "
 "does not match with field data type."
@@ -5874,7 +5874,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-cpt.php:473
 #: includes/admin/views/html-admin-page-status-report.php:581
 #: includes/admin/views/html-admin-settings-cpt-tab-item.php:22
-#: includes/class-geodir-comments.php:83
+#: includes/class-geodir-comments.php:85
 #: includes/class-geodir-post-data.php:988
 #: includes/class-geodir-post-data.php:1013 language.php:33 language.php:127
 msgid "Name"
@@ -10530,7 +10530,7 @@ msgid "Closed"
 msgstr ""
 
 #: includes/business-hours-functions.php:698 includes/core-functions.php:330
-#: includes/custom-fields/output-functions.php:2781
+#: includes/custom-fields/output-functions.php:2785
 msgid "Open now"
 msgstr ""
 
@@ -11020,85 +11020,85 @@ msgstr ""
 msgid "Adds a select input to set a sale status of the listing."
 msgstr ""
 
-#: includes/class-geodir-comments.php:70
+#: includes/class-geodir-comments.php:72
 msgid "Enter your review comments here (required)..."
 msgstr ""
 
-#: includes/class-geodir-comments.php:72 includes/core-functions.php:281
+#: includes/class-geodir-comments.php:74 includes/core-functions.php:281
 #: includes/core-functions.php:327 templates/reviews.php:115
 msgid "Review text"
 msgstr ""
 
-#: includes/class-geodir-comments.php:85
+#: includes/class-geodir-comments.php:87
 msgid "Name (required)"
 msgstr ""
 
-#: includes/class-geodir-comments.php:101
+#: includes/class-geodir-comments.php:103
 msgid "Email (required)"
 msgstr ""
 
-#: includes/class-geodir-comments.php:133
+#: includes/class-geodir-comments.php:135
 msgid ""
 "Save my name, email, and website in this browser for the next time I comment."
 msgstr ""
 
-#: includes/class-geodir-comments.php:147
+#: includes/class-geodir-comments.php:149
 msgid "Your email address will not be published."
 msgstr ""
 
-#: includes/class-geodir-comments.php:151 includes/core-functions.php:324
+#: includes/class-geodir-comments.php:153 includes/core-functions.php:324
 #: templates/reviews.php:113
 msgid "Leave a Review"
 msgstr ""
 
-#: includes/class-geodir-comments.php:155 includes/core-functions.php:280
+#: includes/class-geodir-comments.php:157 includes/core-functions.php:280
 #: includes/core-functions.php:322 templates/reviews.php:114
 msgid "Post Review"
 msgstr ""
 
-#: includes/class-geodir-comments.php:720
+#: includes/class-geodir-comments.php:724
 msgid "Pingback:"
 msgstr ""
 
-#: includes/class-geodir-comments.php:720
+#: includes/class-geodir-comments.php:724
 msgid "(Edit)"
 msgstr ""
 
-#: includes/class-geodir-comments.php:908
+#: includes/class-geodir-comments.php:912
 #, php-format
 msgid "%d star rating"
 msgstr ""
 
-#: includes/class-geodir-comments.php:911
+#: includes/class-geodir-comments.php:915
 msgid "No rating yet!"
 msgstr ""
 
-#: includes/class-geodir-comments.php:965
-#: includes/class-geodir-comments.php:992
+#: includes/class-geodir-comments.php:969
+#: includes/class-geodir-comments.php:996
 msgid "Select a rating"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1025
+#: includes/class-geodir-comments.php:1029
 msgid "Terrible"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1026
+#: includes/class-geodir-comments.php:1030
 msgid "Poor"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1027
+#: includes/class-geodir-comments.php:1031
 msgid "Average"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1028
+#: includes/class-geodir-comments.php:1032
 msgid "Very Good"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1029
+#: includes/class-geodir-comments.php:1033
 msgid "Excellent"
 msgstr ""
 
-#: includes/class-geodir-comments.php:1367
+#: includes/class-geodir-comments.php:1371
 #, php-format
 msgid "%d review"
 msgid_plural "%d reviews"
@@ -13304,8 +13304,9 @@ msgstr ""
 
 #: includes/core-functions.php:345
 #: includes/widgets/class-geodir-widget-author-actions.php:255 language.php:132
-#: templates/bootstrap/reviews/item-clean.php:110
-#: templates/bootstrap/reviews/item.php:99 templates/legacy/reviews/item.php:59
+#: templates/bootstrap/reviews/item-clean.php:112
+#: templates/bootstrap/reviews/item.php:101
+#: templates/legacy/reviews/item.php:59
 msgid "Edit"
 msgstr ""
 
@@ -13827,7 +13828,7 @@ msgid "View on Map"
 msgstr ""
 
 #: includes/custom-fields/output-filter-functions.php:815
-#: includes/widgets/class-geodir-widget-post-title.php:215
+#: includes/widgets/class-geodir-widget-post-title.php:217
 #, php-format
 msgctxt "listing title hover"
 msgid "View: %s"
@@ -13837,17 +13838,17 @@ msgstr ""
 msgid "Some demo text."
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:1978
+#: includes/custom-fields/output-functions.php:1980
 #: includes/widgets/class-geodir-widget-post-content.php:160
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:359
 msgid "Read more..."
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:2681
+#: includes/custom-fields/output-functions.php:2685
 msgid "View on map"
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:2840
+#: includes/custom-fields/output-functions.php:2844
 msgid "Expand opening hours"
 msgstr ""
 
@@ -20552,8 +20553,8 @@ msgstr ""
 msgid "Add Comment"
 msgstr ""
 
-#: language.php:131 templates/bootstrap/reviews/item-clean.php:123
-#: templates/bootstrap/reviews/item.php:106
+#: language.php:131 templates/bootstrap/reviews/item-clean.php:125
+#: templates/bootstrap/reviews/item.php:108
 #: templates/legacy/reviews/item.php:63
 msgid "Reply"
 msgstr ""
@@ -22126,13 +22127,13 @@ msgstr ""
 msgid "Reviews are closed."
 msgstr ""
 
-#: templates/bootstrap/reviews/item-clean.php:46
-#: templates/bootstrap/reviews/item.php:44
+#: templates/bootstrap/reviews/item-clean.php:48
+#: templates/bootstrap/reviews/item.php:46
 #, php-format
 msgid "%s Avatar"
 msgstr ""
 
-#: templates/bootstrap/reviews/item.php:77 templates/legacy/reviews/item.php:50
+#: templates/bootstrap/reviews/item.php:79 templates/legacy/reviews/item.php:50
 msgid "Your comment is awaiting moderation."
 msgstr ""
 

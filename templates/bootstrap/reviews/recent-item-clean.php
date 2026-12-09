@@ -12,7 +12,7 @@
  *
  * @see        https://wpgeodirectory.com/documentation/article/how-tos/customizing-templates/
  * @package    GeoDirectory
- * @version    2.8.209
+ * @version    2.8.211
  *
  * Variables.
  *
@@ -54,7 +54,7 @@ $comment_excerpt = geodir_utf8_substr( $comment_content, 0, 150 ) . '&#8230;';
 				if ( $comment->user_id ) {
 					echo '<a href="' . esc_url_raw( get_author_posts_url( $comment->user_id ) ) . '" class="link-dark">';
 				}
-				echo esc_attr( $comment->comment_author );
+				echo esc_html( get_comment_author( $comment ) );
 				if ( $comment->user_id ) {
 					echo '</a>';
 				}

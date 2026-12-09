@@ -37,7 +37,7 @@ function geodir_predefined_custom_field_output_twitter_feed($html,$location,$cf)
 			return esc_html( strip_tags( $x_username ) );
 		}
 
-		$value = '<a class="twitter-timeline" data-height="600" data-dnt="true" href="' . esc_url( 'https://x.com/' . $x_username ) . '">' . wp_sprintf( __( 'Tweets by %s', 'geodirectory' ), esc_html( $x_username ) ) . '</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>';
+		$value = '<a class="twitter-timeline" data-height="600" data-dnt="true" href="' . esc_url( 'https://x.com/' . $x_username ) . '">' . wp_sprintf( __( 'Tweets by %s', 'geodirectory' ), geodir_neutralize_untrusted_content( esc_html( $x_username ) ) ) . '</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>';
 
 		// Stripped value.
 		if ( ! empty( $output ) && isset( $output['strip'] ) ) {
@@ -326,7 +326,7 @@ function geodir_cf_custom( $html, $location, $cf, $p = '', $output = '', $the_po
 			$address_fields = geodir_post_meta_address_fields( $gd_post->post_type );
 
 			if ( ! empty( $value ) && ! empty( $address_fields ) && isset( $address_fields[ $htmlvar_name ] ) ) {
-				$value = geodir_post_address( geodir_clean( $value ), $htmlvar_name, $gd_post );
+				$value = geodir_post_address( geodir_neutralize_untrusted_content( geodir_clean( $value ) ), $htmlvar_name, $gd_post );
 			}
 		}
 

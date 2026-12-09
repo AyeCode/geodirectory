@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			echo '<a href="' . get_author_posts_url( $comment->user_id ) . '">';
 		}
 		?>
-		<span class="geodir_reviewer_author"><?php echo esc_attr( $comment->comment_author ); ?></span>
+		<span class="geodir_reviewer_author"><?php echo esc_html( get_comment_author( $comment ) ); ?></span>
 		<?php
 		if ( $comment->user_id ) {
 			echo '</a>';

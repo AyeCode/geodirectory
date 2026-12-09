@@ -335,6 +335,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 * Show dismissible admin notice recommending GeoDirectory Multilingual when WPML is active - ADDED
 * Carousel data attributes in listing content could be used for stored XSS - FIXED/SECURITY
 * Update AUI 0.2.61 and AyeCode Connect Helper 1.0.6 - UPDATED
+* Comment author could be parsed as shortcodes, allowing stored XSS - FIXED/SECURITY
 
 = GeoDirectory v2.8.210 - 2026-12-02 =
 * Guest add listing could assign the listing to another user when logged out posting is enabled - FIXED/SECURITY
