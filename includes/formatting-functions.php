@@ -530,6 +530,7 @@ function geodir_sanitize_html_field( $str, $allowed_html = NULL ) {
 	$filtered = geodir_kses_safe_embed_attributes( $filtered ); // Neutralize dangerous protocols in embed data-* attributes.
 	$filtered = geodir_kses_safe_aui_attributes( $filtered ); // Neutralize AUI popover-html triggers (rendered unsanitized).
 	$filtered = geodir_kses_safe_lity_attributes( $filtered ); // Neutralize lightbox targets/options that are parsed as HTML.
+	$filtered = geodir_kses_safe_carousel_attributes( $filtered ); // Neutralize carousel attributes that are concatenated into HTML.
 
 	/**
 	 * Filter a sanitized html field string.
@@ -613,14 +614,25 @@ function geodir_kses_safe_embed_attributes( $str ) {
  * @return string Content with unsafe AUI toggle values neutralized.
  */
 function geodir_kses_safe_aui_attributes( $str ) {
-	if ( ! is_string( $str ) || $str === '' || stripos( $str, 'toggle' ) === false ) {
+	if ( ! is_string( $str ) || $str === '' || ( stripos( $str, 'toggle' ) === false && stripos( $str, 'data-rule-oninvalid' ) === false ) ) {
 		return $str;
+	}
+
+	$filtered = $str;
+
+	// AUI conditional fields copy data-rule-oninvalid into an inline oninvalid event handler: never allow it in user content.
+	if ( stripos( $filtered, 'data-rule-oninvalid' ) !== false ) {
+		$_filtered = preg_replace( '#(?<![\w\-])(data-rule-oninvalid)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i', '$1=""', $filtered );
+
+		if ( null !== $_filtered ) {
+			$filtered = $_filtered;
+		}
 	}
 
 	// data-toggle / data-bs-toggle with a double quoted, single quoted or unquoted value.
 	$pattern = '#(?<![\w\-])(data-(?:bs-)?toggle)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i';
 
-	$filtered = preg_replace_callback( $pattern, function( $matches ) {
+	$_filtered = stripos( $filtered, 'toggle' ) === false ? $filtered : preg_replace_callback( $pattern, function( $matches ) {
 		$value = $matches[2];
 		$quote = ( $value[0] === '"' || $value[0] === "'" ) ? $value[0] : '';
 
@@ -636,10 +648,10 @@ function geodir_kses_safe_aui_attributes( $str ) {
 		$quote = $quote ? $quote : '"';
 
 		return $matches[1] . '=' . $quote . 'popover' . $quote;
-	}, $str );
+	}, $filtered );
 
-	if ( null === $filtered ) {
-		$filtered = $str;
+	if ( null !== $_filtered ) {
+		$filtered = $_filtered;
 	}
 
 	/**
@@ -723,6 +735,56 @@ function geodir_kses_safe_lity_attributes( $str ) {
 	 * @param string $str      Original content.
 	 */
 	return apply_filters( 'geodir_kses_safe_lity_attributes', $filtered, $str );
+}
+
+/**
+ * Neutralize AyeCode UI carousel attributes in user supplied content.
+ *
+ * The multiple items carousel script reads data-limit_show and data-cols_show
+ * from any .carousel-multiple-items element and concatenates the values into
+ * HTML, so a crafted value allows script execution from otherwise kses safe content.
+ * These attributes only ever need a positive integer.
+ *
+ * @since 2.8.211
+ *
+ * @param string $str HTML content.
+ * @return string Content with carousel attribute values forced to integers.
+ */
+function geodir_kses_safe_carousel_attributes( $str ) {
+	if ( ! is_string( $str ) || $str === '' || ( stripos( $str, 'data-limit_show' ) === false && stripos( $str, 'data-cols_show' ) === false ) ) {
+		return $str;
+	}
+
+	// data-limit_show / data-cols_show with a double quoted, single quoted or unquoted value.
+	$pattern = '#(?<![\w\-])(data-(?:limit_show|cols_show))\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i';
+
+	$filtered = preg_replace_callback( $pattern, function( $matches ) {
+		$value = $matches[2];
+		$quote = ( $value[0] === '"' || $value[0] === "'" ) ? $value[0] : '';
+
+		if ( $quote ) {
+			$value = substr( $value, 1, -1 );
+		}
+
+		$value = trim( html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		$value = preg_match( '/^\d+$/', $value ) && absint( $value ) > 0 ? (string) absint( $value ) : '';
+
+		return $matches[1] . '="' . $value . '"';
+	}, $str );
+
+	if ( null === $filtered ) {
+		$filtered = $str;
+	}
+
+	/**
+	 * Filter the content after unsafe carousel attributes are neutralized.
+	 *
+	 * @since 2.8.211
+	 *
+	 * @param string $filtered Filtered content.
+	 * @param string $str      Original content.
+	 */
+	return apply_filters( 'geodir_kses_safe_carousel_attributes', $filtered, $str );
 }
 
 /**
