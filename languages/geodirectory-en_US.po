@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoDirectory 2.8.211\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 00:26+0530\n"
-"PO-Revision-Date: 2026-12-10 00:26+0530\n"
+"POT-Creation-Date: 2026-12-10 01:25+0530\n"
+"PO-Revision-Date: 2026-12-10 01:25+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -11960,7 +11960,7 @@ msgstr ""
 
 #: includes/class-geodir-notifications.php:51
 #: includes/class-geodir-notifications.php:62
-#: includes/template-functions.php:906
+#: includes/template-functions.php:907
 msgid "business"
 msgstr ""
 
@@ -15301,21 +15301,21 @@ msgstr ""
 msgid "&nbsp;&ndash; Page %s"
 msgstr ""
 
-#: includes/template-functions.php:1233
+#: includes/template-functions.php:1234
 msgid "Default Template"
 msgstr ""
 
-#: includes/template-functions.php:1234
+#: includes/template-functions.php:1235
 msgid "Page ID"
 msgstr ""
 
-#: includes/template-functions.php:1239
+#: includes/template-functions.php:1240
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5350
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5442
 msgid "Template Part"
 msgstr ""
 
-#: includes/template-functions.php:1244
+#: includes/template-functions.php:1245
 #: includes/widgets/class-geodir-widget-simple-archive.php:210
 #: includes/widgets/class-geodir-widget-simple-archive.php:216
 #: includes/widgets/class-geodir-widget-simple-archive.php:226
@@ -15323,12 +15323,12 @@ msgstr ""
 msgid "Elementor Skin"
 msgstr ""
 
-#: includes/template-functions.php:1268
+#: includes/template-functions.php:1269
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3225
 msgid "Select Page..."
 msgstr ""
 
-#: includes/template-functions.php:1346
+#: includes/template-functions.php:1347
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3304
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5351
 #: vendor/ayecode/wp-super-duper/wp-super-duper.php:5443
