@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: GeoDirectory 2.8.211\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:36+0530\n"
-"PO-Revision-Date: 2026-12-09 18:36+0530\n"
+"POT-Creation-Date: 2026-12-09 21:12+0530\n"
+"PO-Revision-Date: 2026-12-09 21:12+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -5488,20 +5488,20 @@ msgid ""
 "save."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2245
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2258
 msgid "Column change failed, you may have too many columns."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2411
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2424
 msgid "Field update failed.x"
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2423
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2436
 #: includes/admin/settings/class-geodir-settings-cpt-sorting.php:700
 msgid "Field create failed."
 msgstr ""
 
-#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2441
+#: includes/admin/settings/class-geodir-settings-cpt-cf.php:2454
 msgid ""
 "Column creation failed, you may have too many columns or the default value "
 "does not match with field data type."
