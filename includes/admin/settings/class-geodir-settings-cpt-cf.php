@@ -2229,10 +2229,19 @@ if ( ! class_exists( 'GeoDir_Settings_Cpt_Cf', false ) ) :
 						 *
 						 * @since 2.8.211
 						 *
-						 * @param int|string $op_size The column length: the length of the longest option, or 500 when it has no options.
+						 * @param int|string $op_size The column length: the length of the longest option value.
 						 * @param object     $field   The custom field being saved.
 						 */
 						$op_size = apply_filters( "geodir_custom_field_option_column_length", $op_size, $field );
+					}
+
+					// Never shrink an existing column: listings may hold values longer than the current options.
+					if ( $exists && $field->data_type != 'TEXT' && $field->field_type != 'multiselect' ) {
+						$current_column = $wpdb->get_row( "SHOW COLUMNS FROM `{$table}` LIKE '" . esc_sql( $wpdb->esc_like( $field->htmlvar_name ) ) . "'" );
+
+						if ( ! empty( $current_column->Type ) && preg_match( '/^varchar\((\d+)\)/i', $current_column->Type, $current_matches ) && (int) $current_matches[1] > (int) $op_size ) {
+							$op_size = (int) $current_matches[1];
+						}
 					}
 
 					if ( $field->data_type == 'TEXT' || $field->field_type == 'multiselect' ) {
