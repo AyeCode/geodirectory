@@ -65,17 +65,50 @@ class GeoDir_Block_Theme {
 	public static function on_init() {
 		// For FSE iframe
 		if ( geodir_design_style() ) {
-			wp_register_style('geodir-fse', geodir_plugin_url() . '/assets/css/admin.css', array( 'font-awesome', 'ayecode-ui' ), GEODIRECTORY_VERSION );
+			wp_register_style( 'geodir-fse', geodir_plugin_url() . '/assets/css/admin.css', array(), GEODIRECTORY_VERSION );
 		} else {
-			wp_register_style('geodir-fse', geodir_plugin_url() . '/assets/css/block_editor.css', array( 'wp-edit-blocks', 'font-awesome' ), GEODIRECTORY_VERSION );
+			wp_register_style( 'geodir-fse', geodir_plugin_url() . '/assets/css/block_editor.css', array( 'wp-edit-blocks' ), GEODIRECTORY_VERSION );
 		}
 
 		register_block_type(
 			'geodirectory/fse-styles',
 			array(
-				'editor_style' => 'geodir-fse'
+				'editor_style_handles' => array( 'geodir-fse' )
 			)
 		);
+
+		// Optional dependencies are registered late (or not at all), so attach them only when available.
+		add_action( 'enqueue_block_assets', array( __CLASS__, 'set_fse_style_deps' ), 9999 );
+		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'set_fse_style_deps' ), 9999 );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'set_fse_style_deps' ), 9999 );
+	}
+
+	/**
+	 * Set FSE style optional dependencies which are registered at the time of enqueue.
+	 *
+	 * Font Awesome & AyeCode UI styles are registered on enqueue hooks and depending
+	 * on settings may not be registered at all. WP 6.9.1+ throws a notice & skips the
+	 * style when it has unregistered dependencies.
+	 *
+	 * @since 2.8.212
+	 */
+	public static function set_fse_style_deps() {
+		$wp_styles = wp_styles();
+
+		if ( empty( $wp_styles->registered['geodir-fse'] ) ) {
+			return;
+		}
+
+		$deps = geodir_design_style() ? array( 'font-awesome', 'ayecode-ui' ) : array( 'wp-edit-blocks', 'font-awesome' );
+
+		$_deps = array();
+		foreach ( $deps as $dep ) {
+			if ( isset( $wp_styles->registered[ $dep ] ) ) {
+				$_deps[] = $dep;
+			}
+		}
+
+		$wp_styles->registered['geodir-fse']->deps = $_deps;
 	}
 
 	/*
