@@ -2168,7 +2168,7 @@ function geodir_init_listings_carousel(el, index) {
         }
         // Controls
         if ($el.data('with-indicators')) {
-            var winW = parseFloat(jQuery(window).outerWidth()), mN, i_mb = geodirSanitizeHtmlClass($el.attr('data-' + bsDash + 'indicators-class'));
+            var winW = parseFloat(jQuery(window).outerWidth()), mN, i_mb = geodirSanitizeHtmlClasses($el.attr('data-' + bsDash + 'indicators-class'));
             if (winW > 0 && winW <= 576) {
                 mN = 'n2';
                 $carousel.parent().addClass('px-3');
