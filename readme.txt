@@ -333,6 +333,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 * WP 6.9.1 notice: handle "geodir-fse" was enqueued with dependencies that are not registered - FIXED
 * Search term could be parsed as shortcodes, allowing unauthenticated arbitrary shortcode execution - FIXED/SECURITY
 * Guest add listing failed with "An account is already registered with this email address" error - FIXED
+* Carousel indicators class data attribute could inject HTML into carousel controls - FIXED/SECURITY
 
 = GeoDirectory v2.8.211 - 2026-12-09 =
 * Status > Tools term counts tool set WordPress term counts to 0 for unrelated terms & taxonomies, including nav menus - FIXED

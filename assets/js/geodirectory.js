@@ -459,10 +459,11 @@ jQuery(window).on("load", function() {
             tabNoRun = false;
             return;
         }
+        var rawTab = tab.find('a').attr("data-tab");
+        urlHash = typeof rawTab === 'undefined' ? rawTab : geodirSanitizeTabHash(rawTab);
         var activeTab = tab.closest('dl').find('dd.geodir-tab-active'),
-            contentLocation = tab.find('a').attr("data-tab") + 'Tab',
+            contentLocation = urlHash ? document.getElementById(urlHash.substring(1) + 'Tab') : null,
             scrollTo;
-        urlHash = tab.find('a').attr("data-tab");
 
         if (jQuery(tab).hasClass("geodir-tab-active")) {} else {
             if (typeof urlHash === 'undefined') {
@@ -470,7 +471,7 @@ jQuery(window).on("load", function() {
                     tab = jQuery('*[data-tab="#reviews"]').parent();
                     tabNoRun = true;
                 }
-            } else {
+            } else if (urlHash) {
                 if (history.pushState) {
                     //history.pushState(null, null, urlHash);
                     history.replaceState(null, null, urlHash); // wont make the browser back button go back to prev has value
@@ -493,8 +494,11 @@ jQuery(window).on("load", function() {
 
         if (urlHash == '#post_map' && window.gdMaps) {
             window.setTimeout(function() {
-                var map_canvas = jQuery('.geodir-map-canvas', jQuery('#post_mapTab')).data('map-canvas');
-                var options = map_canvas ? eval(map_canvas) : {};
+                var map_canvas = jQuery('.geodir-map-canvas', jQuery('#post_mapTab')).attr('data-map-canvas');
+                if (!(typeof map_canvas === 'string' && /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(map_canvas))) {
+                    return;
+                }
+                var options = typeof window[map_canvas] === 'object' && window[map_canvas] ? window[map_canvas] : {};
                 jQuery("#" + map_canvas).goMap(options);
                 var center = jQuery.goMap.map.getCenter();
                 if (window.gdMaps == 'osm') {
@@ -991,29 +995,29 @@ function gd_fav_save(post_id) {
                 var action_text = (data.data && data.data.action_text) ? data.data.action_text : '';
                 if (ajax_action == 'remove') {
                     jQuery('.favorite_property_' + post_id + ' a').each(function(index) {
-                        $color_value = jQuery(this).data("color-off");
-                        $icon_value = jQuery(this).data("icon");
+                        $color_value = geodirSanitizeCssColor(jQuery(this).attr("data-color-off"));
+                        $icon_value = geodirSanitizeHtmlClasses(jQuery(this).attr("data-icon"));
                         $style = $color_value ? "style='color:" + $color_value + "'" : "";
-                        $icon = $icon_value ? $icon_value : geodir_params.icon_fav;
+                        $icon = geodirSanitizeHtmlClasses($icon_value ? $icon_value : geodir_params.icon_fav);
                         jQuery(this)
                             .removeClass('geodir-removetofav-icon')
                             .addClass('geodir-addtofav-icon')
                             .attr("title", geodir_params.text_add_fav)
-                            .html('<i ' + $style + ' class="' + $icon + '"></i> <span class="geodir-fav-text">' + ' ' + (action_text ? action_text : geodir_params.text_fav) + '</span>');
+                            .html('<i ' + $style + ' class="' + $icon + '"></i> <span class="geodir-fav-text">' + ' ' + geodirEscHtml(action_text ? action_text : geodir_params.text_fav) + '</span>');
                     });
 
                 } else {
 
                     jQuery('.favorite_property_' + post_id + ' a').each(function(index) {
-                        $color_value = jQuery(this).data("color-on");
-                        $icon_value = jQuery(this).data("icon");
+                        $color_value = geodirSanitizeCssColor(jQuery(this).attr("data-color-on"));
+                        $icon_value = geodirSanitizeHtmlClasses(jQuery(this).attr("data-icon"));
                         $style = $color_value ? "style='color:" + $color_value + "'" : "";
-                        $icon = $icon_value ? $icon_value : geodir_params.icon_fav;
+                        $icon = geodirSanitizeHtmlClasses($icon_value ? $icon_value : geodir_params.icon_fav);
                         jQuery(this)
                             .removeClass('geodir-addtofav-icon')
                             .addClass('geodir-removetofav-icon')
                             .attr("title", geodir_params.text_remove_fav)
-                            .html('<i ' + $style + ' class="' + $icon + '"></i> <span class="geodir-fav-text">' + ' ' + (action_text ? action_text : geodir_params.text_unfav) + '</span>');
+                            .html('<i ' + $style + ' class="' + $icon + '"></i> <span class="geodir-fav-text">' + ' ' + geodirEscHtml(action_text ? action_text : geodir_params.text_unfav) + '</span>');
                     });
 
                 }
@@ -1985,4 +1989,229 @@ function geodir_init_listings_carousel(el, index) {
 function geodirEscHtml(str) {
     var map = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;', '/':'&#x2F;', '`':'&#x60;', '=':'&#x3D;' };
     return String(str == null ? '' : str).replace(/[&<>"'`=\/]/g, function(s){ return map[s]; });
+}
+
+/**
+ * Sanitize a tab hash read from the markup (e.g. data-tab="#post_profile").
+ *
+ * @since 2.8.212
+ *
+ * @param {string} hash The raw hash.
+ * @return {string} The hash or "" when it is not a simple #id (letters, digits, "_", "-").
+ */
+function geodirSanitizeTabHash(hash) {
+    if (typeof hash !== 'string') {
+        return '';
+    }
+
+    hash = hash.trim();
+
+    return /^#[A-Za-z0-9_\-\u00A0-\uFFFF]+$/.test(hash) ? hash : '';
+}
+/**
+ * Escape a string for safe use as an HTML attribute value.
+ *
+ * Escapes &, ", ', < and >. An & that already starts an entity (&amp;, &#039;, &#x2F;)
+ * is left as it is, so values are not escaped twice.
+ * Based on escapeAttribute() from @wordpress/escape-html, with ' also escaped.
+ *
+ * @since 2.8.212
+ *
+ * @param {*} value The raw value. null/undefined become "", others are cast to string.
+ * @return {string} The escaped attribute value.
+ */
+function geodirEscAttr( value ) {
+	return String( value == null ? '' : value )
+		.replace( /&(?!([a-z0-9]+|#[0-9]+|#x[a-f0-9]+);)/gi, '&amp;' ) // & not already part of an entity
+		.replace( /"/g, '&quot;' )
+		.replace( /'/g, '&#039;' )
+		.replace( /</g, '&lt;' )
+		.replace( />/g, '&gt;' );
+}
+
+/**
+ * Sanitize a single HTML class name.
+ *
+ * JavaScript version of WordPress sanitize_html_class(): strips percent-encoded
+ * octets, then removes every character except A-Z, a-z, 0-9, _ and -.
+ *
+ * @since 2.8.212
+ *
+ * @param {*}      cls      The class name to sanitize. null/undefined become "".
+ * @param {string} fallback Optional. Class name to sanitize and return when the result is empty.
+ * @return {string} The sanitized class name, or the sanitized fallback.
+ */
+function geodirSanitizeHtmlClass( cls, fallback ) {
+	var sanitized = String( cls == null ? '' : cls )
+		.replace( /%[a-fA-F0-9][a-fA-F0-9]/g, '' ) // Strip percent-encoded octets.
+		.replace( /[^A-Za-z0-9_-]/g, '' );        // Keep only A-Z, a-z, 0-9, _ and -.
+
+	return ( sanitized === '' && fallback ) ? geodirSanitizeHtmlClass( fallback ) : sanitized;
+}
+
+/**
+ * Sanitize a list of HTML class names.
+ *
+ * @since 2.8.212
+ *
+ * @param {string|string[]} classes Space-separated class names, or an array of class names.
+ * @return {string} The sanitized class names, separated by single spaces.
+ */
+function geodirSanitizeHtmlClasses( classes ) {
+	if ( ! Array.isArray( classes ) ) {
+		classes = String( classes == null ? '' : classes ).split( /\s+/ );
+	}
+
+	return classes.map( function( c ) {
+		return geodirSanitizeHtmlClass( c );
+	} ).filter( Boolean ).join( ' ' );
+}
+
+/**
+ * Sanitizes and validates a URL for safe use in an HTML attribute or a DOM property.
+ *
+ * @param {string} url - The URL to sanitize.
+ * @param {Object} [options] - Configuration options.
+ * @param {boolean} [options.allowRelative=false] - Allow same-origin relative URLs.
+ * @param {string} [options.baseOrigin=''] - Base URL for relative URLs when there is no window (SSR).
+ * @param {string[]|null} [options.allowedDomains=null] - Exact hostnames to allow (e.g. 'www.youtube.com').
+ *        null = no allowlist, [] = block all. A non-array, or any entry that is not a valid
+ *        hostname string, blocks all URLs.
+ * @returns {string} The sanitized URL, or fallback.
+ */
+function geodirSanitizeUrl(url, options) {
+    const FALLBACK_URL = ''; // '' OR 'about:blank'
+    const {
+		fallback = FALLBACK_URL,
+		allowRelative = false,
+		baseOrigin = '',
+		allowedDomains = null
+	  } = options || {};
+
+    if (typeof url !== 'string' || url.trim() === '') {
+        return fallback;
+    }
+
+    // Validate and normalize the allowlist up front (fail closed if malformed).
+    // Entries are normalized by the same parser as the URL (case, trailing spaces, IDN -> punycode).
+    let allowedHosts = null;
+
+    if (allowedDomains !== null) {
+        if (!Array.isArray(allowedDomains)) {
+            return fallback;
+        }
+
+        allowedHosts = [];
+
+        for (const domain of allowedDomains) {
+            if (typeof domain !== 'string' || domain.trim() === '') {
+                return fallback;
+            }
+
+            try {
+                allowedHosts.push(new URL('https://' + domain.trim()).hostname);
+            } catch (e) {
+                return fallback;
+            }
+        }
+    }
+
+    // Resolve the base used for relative URLs.
+    let currentOrigin = 'http://localhost';
+    let currentHref = 'http://localhost/';
+
+    if (typeof window !== 'undefined') {
+        currentOrigin = window.location.origin;
+        currentHref = window.location.href;
+    } else if (baseOrigin) {
+        try {
+            const normalizedBase = new URL(baseOrigin);
+            currentOrigin = normalizedBase.origin;
+            currentHref = normalizedBase.href;
+        } catch (e) {
+            return fallback;
+        }
+    }
+
+    // Parse with the native WHATWG URL parser (the same parser the browser uses to load the URL).
+    let parsed;
+    let isRelative = false;
+
+    try {
+        parsed = new URL(url);
+    } catch (e) {
+        if (!allowRelative) {
+            return fallback;
+        }
+
+        // On the server, never resolve relative URLs against the localhost placeholder.
+        if (typeof window === 'undefined' && !baseOrigin) {
+            return fallback;
+        }
+
+        try {
+            parsed = new URL(url, currentHref);
+            isRelative = true;
+        } catch (e2) {
+            return fallback;
+        }
+    }
+
+    // Only http and https.
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return fallback;
+    }
+
+    // Hostnames are not percent-encoded by the parser, so allow only real hostname characters
+    // (IDNs are already punycode here) or a bracketed IPv6 address. Blocks quotes, "=", "&", etc.
+    if (!/^(?:[a-z0-9_-]+\.)*[a-z0-9_-]+\.?$|^\[[0-9a-f:.]+\]$/.test(parsed.hostname)) {
+        return fallback;
+    }
+
+    // Relative URLs must stay on the current origin (blocks //evil.com, /\evil.com).
+    if (isRelative && parsed.origin !== currentOrigin) {
+        return fallback;
+    }
+
+    // No credentials (blocks https://google.com@evil.com).
+    if (parsed.username || parsed.password) {
+        return fallback;
+    }
+
+    // Exact hostname allowlist.
+    if (allowedHosts !== null && !allowedHosts.includes(parsed.hostname)) {
+        return fallback;
+    }
+
+    // The parser encodes " < > and spaces but not ' in the path, so encode quotes for any attribute quoting style.
+    return parsed.href.replace(/'/g, '%27').replace(/"/g, '%22');
+}
+
+/**
+ * Sanitize a CSS colour value (hex, rgb(), hsl(), named colours, transparent, var()).
+ *
+ * @since 2.8.212
+ *
+ * @param {*}      color    The colour to sanitize.
+ * @param {string} fallback Optional. Colour to use when `color` is not valid. It is sanitized the same way.
+ * @return {string} The sanitized colour, the sanitized fallback, or "".
+ */
+function geodirSanitizeCssColor( color, fallback ) {
+	var cleaned = String( color == null ? '' : color )
+		.replace( /\/\*[\s\S]*?(\*\/|$)/g, '' ) // Strip CSS comments (including unclosed ones).
+		.trim();
+
+	if (
+		cleaned !== '' &&
+		! /[;{}<>\\"'`]|url\s*\(|expression\s*\(/i.test( cleaned ) &&
+		typeof window !== 'undefined' &&
+		window.CSS &&
+		typeof window.CSS.supports === 'function' &&
+		window.CSS.supports( 'color', cleaned )
+	) {
+		return cleaned;
+	}
+
+	// Sanitize the fallback the same way, without a fallback of its own.
+	return fallback !== undefined ? geodirSanitizeCssColor( fallback ) : '';
 }
