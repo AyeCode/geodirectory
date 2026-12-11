@@ -1184,8 +1184,8 @@ function geodir_search_form_search_input( $instance ) {
 	}
 
 	if ( isset( $_REQUEST['s'] ) && is_scalar( $_REQUEST['s'] ) && trim( $_REQUEST['s'] ) != '' ) {
-		$search_term = stripslashes_deep( $_REQUEST['s'] );
-		$search_term = str_replace( array( "%E2%80%99", "’" ), array( "%27", "'" ), $search_term ); // apple suck
+		$search_term = str_replace( array( "%E2%80%99", "’" ), array( "%27", "'" ), wp_unslash( $_REQUEST['s'] ) ); // apple suck
+		$search_term = geodir_neutralize_untrusted_content( $search_term );
 	} else {
 		$search_term = '';
 	}
@@ -1207,8 +1207,8 @@ function geodir_search_form_search_input( $instance ) {
 
 	$args = array(
 		'default_search_for_text' => $default_search_for_text,
-		'search_term' => $search_term,
-		'input_wrap_class' => $input_wrap_class
+		'search_term'             => $search_term,
+		'input_wrap_class'        => $input_wrap_class
 	);
 
 	$template = $design_style ? $design_style . "/search-bar/input-search.php" : "legacy/search/input-search.php";
@@ -1231,8 +1231,8 @@ function geodir_search_form_near_input() {
 		$default_near_text = geodir_get_search_default_near_text();
 	}
 
-	if ( isset( $_REQUEST['snear'] ) && $_REQUEST['snear'] != '' ) {
-		$near = stripslashes_deep( $_REQUEST['snear'] );
+	if ( isset( $_REQUEST['snear'] ) && is_scalar( $_REQUEST['snear'] ) && trim( $_REQUEST['snear'] ) != '' ) {
+		$near = geodir_neutralize_untrusted_content( wp_unslash( $_REQUEST['snear'] ) );
 	} else {
 		$near = '';
 	}
@@ -1288,10 +1288,10 @@ function geodir_search_form_near_input() {
 	add_action( 'wp_print_footer_scripts', array( 'GeoDir_Maps', 'check_map_script' ), 99999 );
 
 	$args = array(
-		'near_class' => $near_class,
+		'near_class'        => $near_class,
 		'default_near_text' => $default_near_text,
-		'near' => $near,
-		'near_input_extra' => $near_input_extra,
+		'near'              => $near,
+		'near_input_extra'  => $near_input_extra,
 	);
 
 	$template = $design_style ? $design_style . "/search-bar/input-near.php" : "legacy/search/input-near.php";
