@@ -1009,8 +1009,8 @@ function gd_fav_save(post_id) {
                 } else {
 
                     jQuery('.favorite_property_' + post_id + ' a').each(function(index) {
-                        $color_value = geodirSanitizeCssColor(jQuery(this).data("color-on"));
-                        $icon_value = geodirSanitizeHtmlClasses(jQuery(this).data("icon"));
+                        $color_value = geodirSanitizeCssColor(jQuery(this).attr("data-color-on"));
+                        $icon_value = geodirSanitizeHtmlClasses(jQuery(this).attr("data-icon"));
                         $style = $color_value ? "style='color:" + $color_value + "'" : "";
                         $icon = geodirSanitizeHtmlClasses($icon_value ? $icon_value : geodir_params.icon_fav);
                         jQuery(this)
