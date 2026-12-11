@@ -1658,15 +1658,24 @@ class GeoDir_Post_Data {
 			} elseif ( ! is_email( $user_email ) ) {
 				$error = new WP_Error( 'geodir_invalid_user_email', __( 'Invalid user email address.', 'geodirectory' ) );
 			} else {
-				$user_id_from_username = username_exists( $user_name );
-				$user_id_from_email = email_exists( $user_email );
-				$post_author = 0;
+				$user_id_from_username = (int) username_exists( $user_name );
+				$user_id_from_email    = (int) email_exists( $user_email );
+				$post_author           = 0;
+
+				// The account registered for this guest post on an earlier (auto) save, if any.
+				$post_id       = ! empty( $post_data['ID'] ) ? absint( $post_data['ID'] ) : 0;
+				$guest_user_id = $post_id && self::guest_owns_post( $post_id ) ? absint( get_post_meta( $post_id, '_gd_logged_out_post_user', true ) ) : 0;
 
 				// A logged out visitor can not prove they own an existing account, so the listing must
 				// not be attributed to that account (or consume its listing quota). Ask them to log in.
+				// The only exception is the account that was registered for this same guest post.
 				if ( $user_id_from_email ) { // user exists from email
-					$error = new WP_Error( 'geodir_user_email_exists', __( 'An account is already registered with this email address. Please log in to submit the listing.', 'geodirectory' ) );
-				} elseif ( $user_id_from_username ) { // user exists from username
+					if ( $guest_user_id && $user_id_from_email === $guest_user_id ) {
+						$post_author = $guest_user_id;
+					} else {
+						$error = new WP_Error( 'geodir_user_email_exists', __( 'An account is already registered with this email address. Please log in to submit the listing.', 'geodirectory' ) );
+					}
+				} elseif ( $user_id_from_username && $user_id_from_username !== $guest_user_id ) { // user exists from username
 					$error = new WP_Error( 'geodir_username_exists', __( 'An account is already registered with this username. Please log in to submit the listing.', 'geodirectory' ) );
 				} else { // register new user
 					$user_name = geodir_generate_unique_username( $user_name );
@@ -1681,6 +1690,12 @@ class GeoDir_Post_Data {
 						$error = $user_id;
 					} elseif ( $user_id ) {
 						$post_author = $user_id;
+
+						// Remember the account registered for this guest post, so later saves of the same post can use it.
+						if ( $post_id ) {
+							update_post_meta( $post_id, '_gd_logged_out_post_user', $user_id );
+						}
+
 						update_user_option( $user_id, 'default_password_nag', true, true ); //Set up the Password change nag.
 						do_action( 'register_new_user', $user_id ); // fire the new set registration action so the standard notifications are sent.
 					} else {
