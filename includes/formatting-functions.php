@@ -745,18 +745,23 @@ function geodir_kses_safe_lity_attributes( $str ) {
  * HTML, so a crafted value allows script execution from otherwise kses safe content.
  * These attributes only ever need a positive integer.
  *
+ * The listings carousel script reads data-indicators-class / data-bs-indicators-class
+ * from any .geodir-posts-carousel element and concatenates the value into the HTML
+ * of the carousel controls. That value only ever needs CSS class names.
+ *
  * @since 2.8.211
+ * @since 2.8.212 Sanitize data-indicators-class & data-bs-indicators-class.
  *
  * @param string $str HTML content.
- * @return string Content with carousel attribute values forced to integers.
+ * @return string Content with carousel attribute values forced to integers / class names.
  */
 function geodir_kses_safe_carousel_attributes( $str ) {
-	if ( ! is_string( $str ) || $str === '' || ( stripos( $str, 'data-limit_show' ) === false && stripos( $str, 'data-cols_show' ) === false ) ) {
+	if ( ! is_string( $str ) || $str === '' || ( stripos( $str, 'data-limit_show' ) === false && stripos( $str, 'data-cols_show' ) === false && stripos( $str, 'indicators-class' ) === false ) ) {
 		return $str;
 	}
 
-	// data-limit_show / data-cols_show with a double quoted, single quoted or unquoted value.
-	$pattern = '#(?<![\w\-])(data-(?:limit_show|cols_show))\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i';
+	// data-limit_show / data-cols_show / data-(bs-)indicators-class with a double quoted, single quoted or unquoted value.
+	$pattern = '#(?<![\w\-])(data-(?:limit_show|cols_show|(?:bs-)?indicators-class))\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)#i';
 
 	$filtered = preg_replace_callback( $pattern, function( $matches ) {
 		$value = $matches[2];
@@ -767,9 +772,15 @@ function geodir_kses_safe_carousel_attributes( $str ) {
 		}
 
 		$value = trim( html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
-		$value = preg_match( '/^\d+$/', $value ) && absint( $value ) > 0 ? (string) absint( $value ) : '';
 
-		return $matches[1] . '="' . $value . '"';
+		if ( substr( strtolower( $matches[1] ), -16 ) === 'indicators-class' ) {
+			// Class names only (eg: "mb-3 d-none d-md-block").
+			$value = $value !== '' ? (string) geodir_sanitize_html_class( preg_split( '/\s+/', $value ) ) : '';
+		} else {
+			$value = preg_match( '/^\d+$/', $value ) && absint( $value ) > 0 ? (string) absint( $value ) : '';
+		}
+
+		return $matches[1] . '="' . esc_attr( $value ) . '"';
 	}, $str );
 
 	if ( null === $filtered ) {
