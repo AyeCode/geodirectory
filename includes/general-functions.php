@@ -735,38 +735,58 @@ function geodir_get_between_latlon( $lat, $lon, $dist = '', $unit = '' ) {
 		}
 	}
 
-	$dist = geodir_sanitize_float( $dist ) > 0 ? geodir_sanitize_float( $dist ) : 5;
+	$dist = geodir_sanitize_float( $dist );
+	if ( $dist <= 0 ) {
+		$dist = 5;
+	}
 
 	// Convert distance to miles
 	if ( $unit != 'miles' ) {
 		$dist = $dist * 0.6213711922;
 	}
 
-	// sanatize just in case
-	$lat = filter_var( $lat, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION );
-	$lon = filter_var( $lon, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION );
+	// Sanitize the coordinates. geodir_sanitize_latlon() parses the float and clamps it to a
+	// valid range (-90..90 / -180..180), returning null for non-numeric input. This avoids the
+	// fatal TypeError that arithmetic on a non-numeric/empty value triggers on PHP 8+.
+	$lat = geodir_sanitize_latlon( $lat, 'lat', null );
+	$lon = geodir_sanitize_latlon( $lon, 'lon', null );
 
-	$lat1 = $lat - ( $dist / 69 );
-	$lat2 = $lat + ( $dist / 69 );
-	$lon1 = $lon - ( $dist / abs( cos( deg2rad( $lat ) ) * 69 ) );
-	$lon2 = $lon + ( $dist / abs( cos( deg2rad( $lat ) ) * 69 ) );
+	$empty = array(
+		'lat1' => '',
+		'lat2' => '',
+		'lon1' => '',
+		'lon2' => '',
+	);
 
-	$rlat1 = min( $lat1, $lat2 );
-	$rlat2 = max( $lat1, $lat2 );
-	$rlon1 = min( $lon1, $lon2 );
-	$rlon2 = max( $lon1, $lon2 );
+	// Invalid coordinates: return empty bounds so no bogus geo filter is applied.
+	if ( $lat === null || $lon === null ) {
+		return $empty;
+	}
 
-	if ( ! is_numeric( $rlat1 ) ) {
-		$rlat1 = '';
+	$lat_delta = $dist / 69;
+	$lat1      = $lat - $lat_delta;
+	$lat2      = $lat + $lat_delta;
+
+	$cos = cos( deg2rad( $lat ) );
+
+	if ( abs( $cos ) < 1e-9 ) {
+		$lon1 = -180.0;
+		$lon2 = 180.0;
+	} else {
+		$lon_delta = $dist / abs( $cos * 69 );
+		$lon1      = $lon - $lon_delta;
+		$lon2      = $lon + $lon_delta;
 	}
-	if ( ! is_numeric( $rlat2 ) ) {
-		$rlat2 = '';
-	}
-	if ( ! is_numeric( $rlon1 ) ) {
-		$rlon1 = '';
-	}
-	if ( ! is_numeric( $rlon2 ) ) {
-		$rlon2 = '';
+
+	// Order the bounds and clamp them to valid geographic ranges.
+	$rlat1 = max( -90.0, min( $lat1, $lat2 ) );
+	$rlat2 = min( 90.0, max( $lat1, $lat2 ) );
+	$rlon1 = max( -180.0, min( $lon1, $lon2 ) );
+	$rlon2 = min( 180.0, max( $lon1, $lon2 ) );
+
+	// is_finite() (unlike is_numeric()) catches INF/NAN; fall back to empty bounds if anything slipped through.
+	if ( ! is_finite( $rlat1 ) || ! is_finite( $rlat2 ) || ! is_finite( $rlon1 ) || ! is_finite( $rlon2 ) ) {
+		return $empty;
 	}
 
 	return array(
@@ -776,8 +796,6 @@ function geodir_get_between_latlon( $lat, $lon, $dist = '', $unit = '' ) {
 		'lon2' => $rlon2,
 	);
 }
-
-
 
 /**
  * Calculate the great circle distance between two points identified by longitude and latitude.
