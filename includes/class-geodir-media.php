@@ -1021,6 +1021,9 @@ class GeoDir_Media {
 			$result = $wpdb->query( $wpdb->prepare( "DELETE FROM " . GEODIR_ATTACHMENT_TABLE . " WHERE id = %d AND post_id = %d", $id, $post_id ) );
 
 			if ( $result ) {
+				// Clear post attachment cache after the record is removed.
+				self::clear_attachment_cache( ( ! empty( $attachment->post_id ) ? (int) $attachment->post_id : (int) $post_id ), $id );
+
 				/**
 				 * @since 2.0.0.75
 				 */
@@ -1327,6 +1330,19 @@ class GeoDir_Media {
 			$result = $wpdb->query($wpdb->prepare("DELETE FROM " . GEODIR_ATTACHMENT_TABLE . " WHERE post_id = %d AND type = %s", $post_id,$field));
 		}
 
+		if ( $result ) {
+			// Clear post attachment cache.
+			self::clear_attachment_cache( $post_id );
+
+			if ( ! empty( $files ) ) {
+				foreach ( $files as $file ) {
+					if ( ! empty( $file->ID ) ) {
+						self::clear_attachment_cache( $post_id, (int) $file->ID );
+					}
+				}
+			}
+		}
+
 		return $result;
 	}
 
@@ -1393,6 +1409,12 @@ class GeoDir_Media {
 					'%d'
 				)
 			);
+
+			if ( $result ) {
+				// Clear attachment cache for the parent post & the revision.
+				self::clear_attachment_cache( $post_id );
+				self::clear_attachment_cache( $revision_id );
+			}
 		}
 	}
 

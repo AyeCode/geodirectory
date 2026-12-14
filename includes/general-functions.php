@@ -3021,29 +3021,65 @@ function geodir_locale_cache_key() {
  * @return bool True on success, false on failure.
  */
 function geodir_cache_set( $key, $data, $group = '', $expire = 0 ) {
-	$key = geodir_cache_prefix() . $key;
-
-	if ( ! ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_group' ) ) ) {
-		$groups = wp_cache_get( 'geodir_cache_groups' );
-
-		if ( ! is_array( $groups ) ) {
-			$groups = array();
-		}
-
-		$_group = ! empty( $group ) ? $group : 'geodir_no_group';
-
-		if ( empty( $groups[ $_group ] ) ) {
-			$groups[ $_group ] = array();
-		}
-
-		if ( ! in_array( $key , $groups[ $_group ] ) ) {
-			$groups[ $_group ][] = $key ;
-
-			wp_cache_set( 'geodir_cache_groups', $groups );
-		}
-	}
+	$key = geodir_cache_group_key( $key, $group );
 
 	return wp_cache_set( $key, $data, $group, $expire );
+}
+
+/**
+ * Checks whether the active object cache can flush a single group natively.
+ *
+ * @since 2.8.212
+ *
+ * @return bool True if wp_cache_flush_group() is supported.
+ */
+function geodir_cache_supports_flush_group() {
+	return function_exists( 'wp_cache_supports' ) && function_exists( 'wp_cache_flush_group' ) && wp_cache_supports( 'flush_group' );
+}
+
+/**
+ * Gets the current version salt for a cache group.
+ *
+ * Used when the object cache cannot flush a group natively (e.g. LiteSpeed
+ * Memcached/Redis etc).
+ *
+ * @since 2.8.212
+ *
+ * @param string $group Cache group.
+ * @param bool   $reset Optional. Whether to generate a new salt. Default false.
+ * @return string Cache group salt.
+ */
+function geodir_cache_group_salt( $group, $reset = false ) {
+	$salt_key = 'geodir_cache_salt:' . ( ! empty( $group ) ? $group : 'geodir_no_group' );
+
+	$salt = $reset ? false : wp_cache_get( $salt_key, 'geodir_cache_salts' );
+
+	if ( ! $salt ) {
+		$salt = substr( md5( microtime() . mt_rand() ), 0, 12 );
+
+		wp_cache_set( $salt_key, $salt, 'geodir_cache_salts' );
+	}
+
+	return $salt;
+}
+
+/**
+ * Builds the full cache key for a key in a group.
+ *
+ * @since 2.8.212
+ *
+ * @param int|string $key   Cache key.
+ * @param string     $group Optional. Cache group. Default empty.
+ * @return string Full cache key.
+ */
+function geodir_cache_group_key( $key, $group = '' ) {
+	$key = geodir_cache_prefix() . $key;
+
+	if ( ! geodir_cache_supports_flush_group() ) {
+		$key .= ':' . geodir_cache_group_salt( $group );
+	}
+
+	return $key;
 }
 
 /**
@@ -3060,7 +3096,7 @@ function geodir_cache_set( $key, $data, $group = '', $expire = 0 ) {
  * @return mixed|false The cache contents on success, false on failure to retrieve contents.
  */
 function geodir_cache_get( $key, $group = '', $force = false, &$found = null ) {
-	$key = geodir_cache_prefix() . $key;
+	$key = geodir_cache_group_key( $key, $group );
 
 	return wp_cache_get( $key, $group, $force, $found );
 }
@@ -3075,7 +3111,7 @@ function geodir_cache_get( $key, $group = '', $force = false, &$found = null ) {
  * @return bool True on successful removal, false on failure.
  */
 function geodir_cache_delete( $key, $group = '' ) {
-	$key = geodir_cache_prefix() . $key;
+	$key = geodir_cache_group_key( $key, $group );
 
 	return wp_cache_delete( $key, $group );
 }
@@ -3092,28 +3128,31 @@ function geodir_cache_flush() {
 }
 
 /**
- * Removes all cache items in a group, if the object cache implementation supports it.
+ * Removes all cache items in a group.
+ *
+ * Uses the native group flush when the object cache supports it, otherwise
+ * invalidates the group by changing its cache salt.
  *
  * @since 2.3.5
+ * @since 2.8.212 Uses a group salt instead of a shared key registry when flush_group is not supported.
  *
  * @param string $group Name of group to remove from cache.
  * @return bool True if group was flushed, false otherwise.
  */
 function geodir_cache_flush_group( $group ) {
-	if ( function_exists( 'wp_cache_supports' ) && wp_cache_supports( 'flush_group' ) ) {
+	if ( geodir_cache_supports_flush_group() ) {
 		return wp_cache_flush_group( $group );
-	} else {
-		$groups = wp_cache_get( 'geodir_cache_groups' );
-		$_group = ! empty( $group ) ? $group : 'geodir_no_group';
-
-		if ( ! empty( $groups ) && is_array( $groups ) && ! empty( $groups[ $_group ] ) && is_array( $groups[ $_group ] ) ) {
-			foreach ( $groups[ $_group ] as $cache_key ) {
-				if ( $cache_key ) {
-					wp_cache_delete( $cache_key, $group );
-				}
-			}
-		}
 	}
+
+	// Object cache can't flush a group, so invalidate it by changing the group salt.
+	geodir_cache_group_salt( $group, true );
+
+	// Remove the legacy (pre 2.8.212) key registry, it is no longer used.
+	if ( wp_cache_get( 'geodir_cache_groups' ) !== false ) {
+		wp_cache_delete( 'geodir_cache_groups' );
+	}
+
+	return true;
 }
 
 /**

@@ -372,6 +372,9 @@ class GeoDir_Post_Data {
 					}
 				}
 			}
+
+			// Clear the post attachment cache once all files are saved.
+			GeoDir_Media::clear_attachment_cache( $post_id );
 		}
 
 		return $featured_image;
