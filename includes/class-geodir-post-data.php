@@ -1537,7 +1537,84 @@ class GeoDir_Post_Data {
 			unset( $post_data['package_id'] );
 		}
 
+		// Custom fields marked "For admin use only" must never be set from the request by non-admins.
+		$post_type = self::get_save_post_type( $post_data );
+
+		if ( $post_type ) {
+			$field_keys = self::get_admin_use_field_keys( $post_type, $post_data );
+
+			foreach ( $field_keys as $field_key ) {
+				unset( $post_data[ $field_key ] );
+			}
+		}
+
 		return $post_data;
+	}
+
+	/**
+	 * Get the post type a save request is saved against.
+	 *
+	 * @since 2.8.212
+	 *
+	 * @param array $post_data Request data.
+	 * @return string Post type or empty.
+	 */
+	public static function get_save_post_type( $post_data ) {
+		$post_id = ! empty( $post_data['post_parent'] ) ? absint( $post_data['post_parent'] ) : ( ! empty( $post_data['ID'] ) ? absint( $post_data['ID'] ) : 0 );
+
+		if ( $post_id ) {
+			$post_type = get_post_type( $post_id );
+
+			if ( $post_type === 'revision' ) {
+				$parent_id = wp_get_post_parent_id( $post_id );
+				$post_type = $parent_id ? get_post_type( $parent_id ) : '';
+			}
+
+			return $post_type && geodir_is_gd_post_type( $post_type ) ? $post_type : '';
+		}
+
+		if ( ! empty( $post_data['post_type'] ) && is_scalar( $post_data['post_type'] ) ) {
+			$post_type = sanitize_key( $post_data['post_type'] );
+
+			if ( geodir_is_gd_post_type( $post_type ) ) {
+				return $post_type;
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Get the htmlvar names of the "For admin use only" custom fields of a post type.
+	 *
+	 * @since 2.8.212
+	 *
+	 * @param string $post_type Post type.
+	 * @param array  $post_data Optional. Request data.
+	 * @return array
+	 */
+	public static function get_admin_use_field_keys( $post_type, $post_data = array() ) {
+		$field_keys    = array();
+		$custom_fields = $post_type ? GeoDir_Settings_Cpt_Cf::get_cpt_custom_fields( $post_type ) : array();
+
+		if ( ! empty( $custom_fields ) ) {
+			foreach ( $custom_fields as $field ) {
+				if ( ! empty( $field->for_admin_use ) && ! empty( $field->htmlvar_name ) ) {
+					$field_keys[] = $field->htmlvar_name;
+				}
+			}
+		}
+
+		/**
+		 * Filter the keys of admin use only fields stripped from a non-admin save request.
+		 *
+		 * @since 2.8.196
+		 *
+		 * @param array  $field_keys Field keys.
+		 * @param string $post_type  Post type.
+		 * @param array  $post_data  Request data.
+		 */
+		return apply_filters( 'geodir_save_post_admin_use_field_keys', array_unique( $field_keys ), $post_type, $post_data );
 	}
 
 	/**

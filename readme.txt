@@ -335,6 +335,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 * Guest add listing failed with "An account is already registered with this email address" error - FIXED
 * Carousel indicators class data attribute could inject HTML into carousel controls - FIXED/SECURITY
 * Listing images changes not showing until object cache purged - FIXED
+* Prevent listing owner updating admin use only custom fields via frontend save - FIXED
 
 = GeoDirectory v2.8.211 - 2026-12-09 =
 * Status > Tools term counts tool set WordPress term counts to 0 for unrelated terms & taxonomies, including nav menus - FIXED
