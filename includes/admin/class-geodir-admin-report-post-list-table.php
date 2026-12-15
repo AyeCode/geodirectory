@@ -110,7 +110,7 @@ class GeoDir_Admin_Report_Post_List_Table extends WP_List_Table {
 		$search  = ( isset( $_REQUEST['s'] ) ) ? sanitize_text_field( $_REQUEST['s'] ) : '';
 		$user_id = ( isset( $_REQUEST['user_id'] ) ) ? absint( $_REQUEST['user_id'] ) : '';
 		$orderby = ( isset( $_REQUEST['orderby'] ) && in_array( $_REQUEST['orderby'], $allowed_orderby, true ) ) ? sanitize_sql_orderby( $_REQUEST['orderby'] ) : 'report_date';
-		$order   = ( isset( $_REQUEST['order'] ) && 'ASC' === $_REQUEST['order'] ) ? 'ASC' : 'DESC';
+		$order   = ( isset( $_REQUEST['order'] ) && is_string( $_REQUEST['order'] ) && 'ASC' === strtoupper( $_REQUEST['order'] ) ) ? 'ASC' : 'DESC';
 
 		$reports_per_page = $this->get_per_page( $status );
 
@@ -184,8 +184,8 @@ class GeoDir_Admin_Report_Post_List_Table extends WP_List_Table {
 		$total_items = $wpdb->get_var( "SELECT COUNT(*) {$commmon_sql}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $common_sql uses prepare above.
 
 
-		$_orderby = ! empty( $orderby ) ? "ORDER BY {$orderby} {$order}" : '';
-		$_orderby = sanitize_sql_orderby( $_orderby ) ? sanitize_sql_orderby( $_orderby ) : 'ORDER BY report_date DESC';
+		$_orderby = ! empty( $orderby ) ? sanitize_sql_orderby( "{$orderby} {$order}" ) : false;
+		$_orderby = $_orderby ? 'ORDER BY ' . $_orderby : 'ORDER BY report_date DESC';
 
 		$_limit = $wpdb->prepare( 'LIMIT %d, %d', array( $args['offset'], $args['number'] ) );
 
@@ -837,7 +837,7 @@ class GeoDir_Admin_Report_Post_List_Table extends WP_List_Table {
 
 		$value = esc_html( $item->reason );
 		if ( ! empty( $item->message ) ) {
-			$value .= '<br><a href="javascipt:void(0)" class="geodir-report-view">' . __( 'View Message', 'geodirectory' ) . '</a><div style="display:none"><div class="lity-show" id="geodir-view-report-post-' . $item->id . '" style="white-space:pre-wrap;"><strong class="gd-settings-title ">' . __( 'Message:', 'geodirectory' ) . '</strong><br><hr>' . esc_html( $item->message ) . '</div></div>';
+			$value .= '<br><a href="javascript:void(0)" class="geodir-report-view">' . __( 'View Message', 'geodirectory' ) . '</a><div style="display:none"><div class="lity-show" id="geodir-view-report-post-' . $item->id . '" style="white-space:pre-wrap;"><strong class="gd-settings-title ">' . __( 'Message:', 'geodirectory' ) . '</strong><br><hr>' . esc_html( $item->message ) . '</div></div>';
 		}
 
 		return $value;

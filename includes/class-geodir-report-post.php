@@ -517,7 +517,7 @@ if ( isset( $_REQUEST['resolved'] ) || isset( $_REQUEST['rejected'] ) || isset( 
 	}
 
 	public static function has_reported( $request, $post_id ) {
-		return apply_filters( 'geodir_user_has_reported', $data, $request, $gd_post );
+		return apply_filters( 'geodir_user_has_reported', false, $request, $post_id );
 	}
 
 	public static function save( $data, $wp_error = false ) {

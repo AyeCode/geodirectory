@@ -693,6 +693,9 @@ class GeoDir_SEO {
 			$search_term = esc_attr( $_REQUEST['s'] );
 			$search_term = str_replace( array( "%E2%80%99", "’" ), array( "%27", "'" ), $search_term ); // apple suck
 			$search_term = trim( stripslashes( $search_term ) );
+
+			// Visitor input: encode square brackets.
+			$search_term = geodir_neutralize_untrusted_content( $search_term );
 		}
 
 		// %%search_term%%
@@ -710,12 +713,15 @@ class GeoDir_SEO {
 		$search_near_term = '';
 		$search_near = '';
 		if ( isset( $_REQUEST['snear'] ) || isset( $_REQUEST['near'] ) ) {
-			$search_near_term = esc_attr( $_REQUEST['snear'] );
+			$search_near_term = isset( $_REQUEST['snear'] ) && is_scalar( $_REQUEST['snear'] ) ? esc_attr( $_REQUEST['snear'] ) : '';
 			if ( empty( $search_near_term ) && ! empty( $_REQUEST['near'] ) && $_REQUEST['near'] == 'me' ) {
 				$search_near_term = __( 'My Location', 'geodirectory' );
 			}
 			$search_near_term = str_replace( array( "%E2%80%99", "’" ), array( "%27", "'" ), $search_near_term ); // apple suck
 			$search_near_term = trim( stripslashes( $search_near_term ) );
+
+			// Encode square brackets so it can never be parsed as a shortcode.
+			$search_near_term = geodir_neutralize_untrusted_content( $search_near_term );
 
 			if ( $search_near_term != '' ) {
 				$search_near = wp_sprintf( __( 'near %s', 'geodirectory' ), $search_near_term );
