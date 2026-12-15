@@ -614,7 +614,7 @@ class GeoDir_REST_Authentication {
 	public function is_localhost() {
 		$localhost = false;
 
-		$host              = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
+		$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 		$localhost_domains = array(
 			'localhost',
 			'localhost.localdomain',

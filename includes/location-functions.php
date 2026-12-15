@@ -786,8 +786,8 @@ function geodir_get_timezone_by_lat_lon( $latitude, $longitude, $timestamp = 0 )
 
 	$data      = array();
 	$error     = '';
-	$latitude  = ! empty( $latitude ) ? geodir_sanitize_latlon( $latitude, 'lat') : '';
-	$longitude = ! empty( $longitude ) ? geodir_sanitize_latlon( $longitude ) : '';
+	$latitude  = ! empty( $latitude ) ? geodir_sanitize_latlon( $latitude, 'lat', '' ) : '';
+	$longitude = ! empty( $longitude ) ? geodir_sanitize_latlon( $longitude, 'lng', '' ) : '';
 
 	if ( ! empty( $latitude ) && ! empty( $longitude ) ) {
 		$api_url  = 'https://maps.googleapis.com/maps/api/timezone/json';
