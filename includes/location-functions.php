@@ -649,13 +649,13 @@ add_filter('geodir_location_slug_check', 'geodir_location_slug_check');
  * @return mixed|void
  */
 function geodir_geo_by_ip( $ip = '' ) {
-	$geo = array();
+	$geo  = array();
+	$data = geodir_ip_api_data( $ip );
 
-    $data = geodir_ip_api_data( $ip );
-    if ( ! empty( $data ) && ! empty( $data['lat'] ) && ! empty( $data['lon'] ) ) {
-        $geo['latitude'] = $data['lat'];
-        $geo['longitude'] = $data['lon'];
-    }
+	if ( ! empty( $data ) && ! empty( $data['lat'] ) && ! empty( $data['lon'] ) ) {
+		$geo['latitude']  = $data['lat'];
+		$geo['longitude'] = $data['lon'];
+	}
 
 	return apply_filters( 'geodir_geo_by_ip', $geo, $ip );
 }
@@ -676,30 +676,36 @@ function geodir_geoplugin_data( $ip = '' ) {
 		$ip = geodir_get_ip();
 	}
 
-	if ( empty( $ip ) ) {
+	// Only a valid IP address can be used in the remote request.
+	if ( empty( $ip ) || ! is_string( $ip ) || ! filter_var( $ip, FILTER_VALIDATE_IP ) ) {
 		return NULL;
 	}
 
-    $geoplugin_data = array();
+	$geoplugin_data = array();
 
-    // check transient cache
-    $cache = get_transient( 'geodir_ip_location_'.$ip );
-    if($cache === false){
+	// Check transient cache.
+	$cache = get_transient( 'geodir_geo_ip_location_' . $ip );
 
-        $url = 'http://www.geoplugin.net/php.gp?ip=' . $ip;
-        if(ini_get('allow_url_fopen')){
-            $response = file_get_contents( $url );
-            if ( ! empty( $response ) ) {
-                $geoplugin_data = maybe_unserialize( $response );
-            }
-        }
-    }else{
-        $geoplugin_data = $cache;
-    }
+	if ( $cache === false ) {
+		// Use the JSON endpoint.
+		$url      = 'http://www.geoplugin.net/json.gp?ip=' . rawurlencode( $ip );
+		$response = wp_remote_get( $url, array( 'timeout' => 5 ) );
 
-    $geoplugin_data  = apply_filters( 'geodir_geoplugin_data', $geoplugin_data, $ip );
+		if ( ! is_wp_error( $response ) && 200 === (int) wp_remote_retrieve_response_code( $response ) ) {
+			$data = json_decode( wp_remote_retrieve_body( $response ), true );
 
-    set_transient( 'geodir_ip_location_'.$ip, $geoplugin_data, 24 * HOUR_IN_SECONDS ); // cache ip location for 24 hours
+			if ( ! empty( $data ) && is_array( $data ) ) {
+				$geoplugin_data = $data;
+			}
+		}
+	} else {
+		$geoplugin_data = $cache;
+	}
+
+	$geoplugin_data  = apply_filters( 'geodir_geoplugin_data', $geoplugin_data, $ip );
+
+	// Cache ip location for 24 hours.
+	set_transient( 'geodir_geo_ip_location_' . $ip, $geoplugin_data, 24 * HOUR_IN_SECONDS );
 
 	return $geoplugin_data;
 }
@@ -778,14 +784,16 @@ function geodir_ip_api_data( $ip = '' ) {
 function geodir_get_timezone_by_lat_lon( $latitude, $longitude, $timestamp = 0 ) {
 	global $wp_version;
 
-	$data = array();
-	$error = '';
+	$data      = array();
+	$error     = '';
+	$latitude  = ! empty( $latitude ) ? geodir_sanitize_latlon( $latitude, 'lat', '' ) : '';
+	$longitude = ! empty( $longitude ) ? geodir_sanitize_latlon( $longitude, 'lng', '' ) : '';
 
 	if ( ! empty( $latitude ) && ! empty( $longitude ) ) {
-		$api_url = 'https://maps.googleapis.com/maps/api/timezone/json';
-		$api_url .= '?key=' . GeoDir_Maps::google_geocode_api_key();
+		$api_url  = 'https://maps.googleapis.com/maps/api/timezone/json';
+		$api_url .= '?key=' . rawurlencode( GeoDir_Maps::google_geocode_api_key() );
 		$api_url .= '&timestamp=' . ( absint( $timestamp ) > 0 ? absint( $timestamp ) : current_time( 'timestamp' ) );
-		$api_url .= '&location=' . $latitude . ',' . $longitude;
+		$api_url .= '&location=' . rawurlencode( $latitude . ',' . $longitude );
 
 		$args = array(
 			'timeout'     => 5,
@@ -794,7 +802,7 @@ function geodir_get_timezone_by_lat_lon( $latitude, $longitude, $timestamp = 0 )
 			'user-agent'  => 'WordPress/' . $wp_version . '; ' . home_url(),
 			'blocking'    => true,
 			'decompress'  => true,
-			'sslverify'   => false,
+			'sslverify'   => false
 		);
 
 		$response = wp_remote_get( $api_url , $args );
@@ -802,13 +810,13 @@ function geodir_get_timezone_by_lat_lon( $latitude, $longitude, $timestamp = 0 )
 		if ( ! is_wp_error( $response ) ) {
 			$body = (array) json_decode( wp_remote_retrieve_body( $response ) );
 
-			if ( ! empty( $body ) && $body['status'] == 'OK' ) {
+			if ( ! empty( $body ) && isset( $body['status'] ) && $body['status'] == 'OK' ) {
 				if ( isset( $body['timeZoneId'] ) && $body['timeZoneId'] == 'Asia/Calcutta' ) {
 					$body['timeZoneId'] = 'Asia/Kolkata';
 				}
 				$data = $body;
-			} elseif ( ! empty( $body ) && ! empty( $body['errorMessage'] ) ) {
-				$error = __( $body['errorMessage'], 'geodirectory' );
+			} elseif ( ! empty( $body ) && ! empty( $body['errorMessage'] ) && is_scalar( $body['errorMessage'] ) ) {
+				$error = sanitize_text_field( $body['errorMessage'] );
 			}
 		} else {
 			if ( current_user_can( 'manage_options' ) ) {

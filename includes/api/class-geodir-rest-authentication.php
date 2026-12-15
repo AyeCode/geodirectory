@@ -154,7 +154,7 @@ class GeoDir_REST_Authentication {
 		}
 
 		// Stop if don't have any key.
-		if ( ! $consumer_key || ! $consumer_secret ) {
+		if ( ! $consumer_key || ! $consumer_secret || ! is_string( $consumer_key ) || ! is_string( $consumer_secret ) ) {
 			return false;
 		}
 
@@ -268,7 +268,7 @@ class GeoDir_REST_Authentication {
 
 		// Check for required OAuth parameters.
 		foreach ( $param_names as $param_name ) {
-			if ( empty( $params[ $param_name ] ) ) {
+			if ( empty( $params[ $param_name ] ) || ! is_scalar( $params[ $param_name ] ) ) {
 				$errors[] = $param_name;
 			} else {
 				$have_one = true;
@@ -614,7 +614,7 @@ class GeoDir_REST_Authentication {
 	public function is_localhost() {
 		$localhost = false;
 
-		$host              = isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '';
+		$host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
 		$localhost_domains = array(
 			'localhost',
 			'localhost.localdomain',

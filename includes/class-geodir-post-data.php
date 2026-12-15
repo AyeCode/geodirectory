@@ -2501,7 +2501,8 @@ class GeoDir_Post_Data {
 		 */
 		$schema = apply_filters( 'geodir_details_schema', $schema, $post );
 
-		echo '<script type="application/ld+json">' . json_encode( $schema ) . '</script>';
+		// JSON_HEX_TAG encodes < and > so listing data can never close or alter the script element.
+		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . '</script>';
 
 		$facebook_og = '';
 

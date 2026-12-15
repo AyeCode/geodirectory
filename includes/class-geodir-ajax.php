@@ -1037,7 +1037,7 @@ class GeoDir_AJAX {
 	 */
 	public static function save_custom_sort_field(){
 		// security
-		check_ajax_referer( 'custom_fields_'.sanitize_text_field($_POST['field_id']), 'security' );
+		check_ajax_referer( 'custom_fields_' . ( isset( $_POST['field_id'] ) && is_scalar( $_POST['field_id'] ) ? sanitize_text_field( $_POST['field_id'] ) : '' ), 'security' );
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( -1 );
 		}
@@ -1068,7 +1068,7 @@ class GeoDir_AJAX {
 	 */
 	public static function delete_custom_sort_field(){
 		// security
-		$field_id = absint($_REQUEST['field_id']);
+		$field_id = isset( $_REQUEST['field_id'] ) ? absint( $_REQUEST['field_id'] ) : 0;
 		check_ajax_referer( 'custom_fields_'.$field_id, 'security' );
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( -1 );
@@ -1095,7 +1095,7 @@ class GeoDir_AJAX {
 	 */
 	public static function auto_save_custom_field() {
 		// Security
-		check_ajax_referer( 'custom_fields_' . sanitize_text_field( $_POST['field_id'] ), 'security' );
+		check_ajax_referer( 'custom_fields_' . ( isset( $_POST['field_id'] ) && is_scalar( $_POST['field_id'] ) ? sanitize_text_field( $_POST['field_id'] ) : '' ), 'security' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( -1 );
@@ -1129,7 +1129,8 @@ class GeoDir_AJAX {
 	 */
 	public static function save_custom_field(){
 		// security
-		check_ajax_referer( 'custom_fields_'.sanitize_text_field($_POST['field_id']), 'security' );
+		check_ajax_referer( 'custom_fields_' . ( isset( $_POST['field_id'] ) && is_scalar( $_POST['field_id'] ) ? sanitize_text_field( $_POST['field_id'] ) : '' ), 'security' );
+
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( -1 );
 		}
@@ -1170,7 +1171,7 @@ class GeoDir_AJAX {
 	 */
 	public static function delete_custom_field(){
 		// security
-		$field_id = absint($_REQUEST['field_id']);
+		$field_id = isset( $_REQUEST['field_id'] ) ? absint( $_REQUEST['field_id'] ) : 0;
 		check_ajax_referer( 'custom_fields_'.$field_id, 'security' );
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( -1 );
@@ -1437,9 +1438,16 @@ class GeoDir_AJAX {
 			return $results;
 		}
 
+		// Users who can't list users must not be able to look up users by email or website (email enumeration).
+		if ( current_user_can( 'list_users' ) ) {
+			$search_columns = array( 'user_login', 'user_url', 'user_email', 'user_nicename', 'display_name' );
+		} else {
+			$search_columns = array( 'user_login', 'user_nicename', 'display_name' );
+		}
+
 		$main_query = new WP_User_Query( apply_filters( 'geodir_user_search_users', array(
 			'search'         => '*' . esc_attr( $term ) . '*',
-			'search_columns' => array( 'user_login', 'user_url', 'user_email', 'user_nicename', 'display_name' ),
+			'search_columns' => $search_columns,
 			'fields'         => 'ID',
 			'number'         => $limit,
 		), $term, $limit, 'main_query' ) );

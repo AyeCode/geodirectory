@@ -1179,15 +1179,19 @@ class GeoDir_Elementor {
 	 * In some cases we need to hijack the Elementor AJAX to return our own values.
 	 */
 	public static function maybe_hijack_ajax() {
-		if ( ! empty( $_POST['actions'] ) ) {
+		if ( ! empty( $_POST['actions'] ) && is_string( $_POST['actions'] ) ) {
 			$actions = json_decode( stripslashes( $_POST['actions'] ), true );
 			if ( empty( $actions ) ) {
 				// json_decode fails sometimes when request parameters are encoded.
 				$actions = json_decode( stripslashes( html_entity_decode( $_POST['actions'] ) ), true );
 			}
 
-			if ( ! empty( $actions ) ) {
+			if ( ! empty( $actions ) && is_array( $actions ) ) {
 				foreach ( $actions as $key => $action ) {
+					if ( ! is_array( $action ) ) {
+						continue;
+					}
+
 					if ( ! empty( $action['action'] ) && $action['action'] == 'get_template_data' && substr( $key, 0, 8 ) === "ayecode-" ) {
 						self::handle_template_ajax_request( $key );
 					}elseif( ! empty( $action['action'] ) && $action['action'] == 'get_library_data' && !empty($action['data']['sync']) ){

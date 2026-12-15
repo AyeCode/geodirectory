@@ -614,7 +614,7 @@ class GeoDir_REST_Markers_Controller extends WP_REST_Controller {
 			$single_post = 0;
 
 			if ( ! empty( $request['post'] ) ) {
-				$_single_post = is_array( $request['post'] ) ? $request['post'] : array_filter( array_map( explode( ',', $request['post'] ) ) );
+				$_single_post = is_array( $request['post'] ) ? array_values( $request['post'] ) : array_values( array_filter( array_map( 'absint', explode( ',', (string) $request['post'] ) ) ) );
 
 				if ( is_array( $_single_post ) && count( $_single_post ) == 1 && (int) $_single_post[0] > 0 ) {
 					$single_post = (int) $_single_post[0];
