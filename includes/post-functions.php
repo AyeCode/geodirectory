@@ -1358,6 +1358,9 @@ function geodir_get_post_badge( $post_id ='', $args = array() ) {
 				 */
 				$match_value = apply_filters( 'geodir_post_badge_match_value', $match_value, $match_field, $args, $find_post, $field );
 
+				// Neutralize shortcodes
+				$match_value = geodir_neutralize_untrusted_content( $match_value );
+
 				// badge text
 				if ( empty( $badge ) && empty( $args['icon_class'] ) ) {
 					if ( isset( $field['frontend_title'] ) ) {

@@ -1662,7 +1662,7 @@ function geodir_cf_file( $html, $location, $cf, $p = '', $output = '' ) {
 
                     $ext_path = '_' . $html_var . '_';
                     if ( $title ) {
-                        $_filename = $title;
+                        $_filename = geodir_neutralize_untrusted_content( $title );
                     } else {
                         $_filename = explode( $ext_path, $filename );
                         $_filename = $_filename[count( $_filename ) - 1];
@@ -1731,7 +1731,7 @@ function geodir_cf_file( $html, $location, $cf, $p = '', $output = '' ) {
                         $outout_item .= '<span class="geodir-cf-file-name text-break clearfix"><i aria-hidden="true" class="fa fa-file-video"></i> ' . $_filename . '</span>';
                         $outout_item .= do_shortcode( wp_embed_handler_video( array(), array(), $url, array() ) );
                     } else {
-                        $outout_item .= '<a class="gd-meta-file" href="' . $url . '" target="_blank" data-lity title="' . esc_attr( $title ) . '"><i aria-hidden="true" class="fa fa-file"></i> ' . $_filename . '</a>';
+                        $outout_item .= '<a class="gd-meta-file" href="' . $url . '" target="_blank" data-lity title="' . geodir_neutralize_untrusted_content( esc_attr( $title ) ) . '"><i aria-hidden="true" class="fa fa-file"></i> ' . $_filename . '</a>';
                     }
                     $outout_item = '<div class="geodir-custom-field-file clearfix geodir-cf-file-' . $file_ext . ' geodir-cf-type-' . $file_type . $wrap_class . '"> ' . $outout_item . '</div>';
 
@@ -1913,6 +1913,9 @@ function geodir_cf_textarea( $html, $location, $cf, $p = '', $output = '' ) {
             if ( $output == '' || isset( $output['value'] ) ) {
                 $value = $is_protected ? '' : stripslashes( $gd_post->{$html_var} );
 
+                $html_editor = apply_filters( 'geodir_custom_field_allow_html_editor', ! empty( $extra_fields['html_editor'] ), $cf );
+                $allow_tags  = apply_filters( 'geodir_custom_field_textarea_allow_tags', ( $html_editor || $embed ), $cf );
+
                 if ( $value ) {
                     if ( $html_var == 'post_content' && ! empty( $gd_post->post_author ) && user_can( (int) $gd_post->post_author, 'unfiltered_html' ) ) {
                         // Author is allowed to save unfiltered HTML (WordPress capability), so keep content as saved.
@@ -1920,6 +1923,10 @@ function geodir_cf_textarea( $html, $location, $cf, $p = '', $output = '' ) {
                     } else {
                         $allowed_html = geodir_custom_field_kses_allowed_html( $cf, $value, $gd_post );
                         $value        = geodir_sanitize_html_field( $value, $allowed_html );
+
+                        if ( ! $allow_tags ) {
+                            $value = geodir_neutralize_untrusted_content( $value );
+                        }
                     }
                 }
 

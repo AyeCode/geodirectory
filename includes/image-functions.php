@@ -107,9 +107,9 @@ function geodir_get_image_tag( $image, $size = 'medium',$align = '', $classes = 
 
 	$id       = isset($image->ID) ? esc_attr( $image->ID ) : 0;
 	$_title   = isset( $image->title ) && $image->title ? wp_strip_all_tags( stripslashes_deep( $image->title ) ) : '';
-	$title    = $_title ? 'title="' . esc_attr( geodir_esc_js_attrs( $_title ) ) . '" ' : '';
+	$title    = $_title ? 'title="' . geodir_neutralize_untrusted_content( esc_attr( geodir_esc_js_attrs( $_title ) ) ) . '" ' : '';
 	$_caption = ! empty( $image->caption ) ? wp_strip_all_tags( stripslashes_deep( $image->caption ) ) : '';
-	$caption  = $_caption ? ' data-caption="' . esc_attr( geodir_esc_js_attrs( $_caption ) ) . '" ' : '';
+	$caption  = $_caption ? ' data-caption="' . geodir_neutralize_untrusted_content( esc_attr( geodir_esc_js_attrs( $_caption ) ) ) . '" ' : '';
 
 	if ( $_title ) {
 		$alt = $_title;
@@ -121,7 +121,7 @@ function geodir_get_image_tag( $image, $size = 'medium',$align = '', $classes = 
 	}
 
 	if ( $alt ) {
-		$alt = esc_attr( geodir_esc_js_attrs( $alt ) );
+		$alt = geodir_neutralize_untrusted_content( esc_attr( geodir_esc_js_attrs( $alt ) ) );
 	}
 
 	$class = 'align' . esc_attr($align) .' size-' . esc_attr($size) . ' geodir-image-' . $id .' ' . $classes;
