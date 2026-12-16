@@ -86,6 +86,25 @@ function geodir_encode_shortcode_brackets( $content ) {
 }
 
 /**
+ * Decode square brackets encoded by geodir_encode_shortcode_brackets().
+ *
+ * For output that is never parsed for shortcodes (e.g. REST API JSON), so it
+ * returns the text as entered.
+ *
+ * @since 2.8.212
+ *
+ * @param string $content The content.
+ * @return string The content with square brackets decoded.
+ */
+function geodir_decode_shortcode_brackets( $content ) {
+	if ( ! is_string( $content ) || $content === '' || strpos( $content, '&#' ) === false ) {
+		return $content;
+	}
+
+	return preg_replace( array( '/&#(?:[xX]0*5[bB]|0*91);/', '/&#(?:[xX]0*5[dD]|0*93);/' ), array( '[', ']' ), $content );
+}
+
+/**
  * Sanitize the address HTML built from the address template.
  *
  * @since 2.8.209
