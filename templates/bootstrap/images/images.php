@@ -242,8 +242,8 @@ if ( empty( $the_post ) && ! empty( $current_post ) ) {
 			if ( $title || $caption ) {
 				?>
 				<div class="carousel-caption d-none d-md-block p-0 m-0 py-1 w-100 rounded-bottom<?php echo ( $type == 'gallery' ? ' sr-only visually-hidden' : '' ); ?>" style="bottom:0;left:0;background:#00000060">
-					<h5 class="m-0 p-0 h6 font-weight-bold fw-bold text-white"><?php echo esc_html( $title );?></h5>
-					<p class="m-0 p-0 h6 text-white"><?php echo esc_textarea( $caption );?></p>
+					<h5 class="m-0 p-0 h6 font-weight-bold fw-bold text-white"><?php echo geodir_neutralize_untrusted_content( esc_html( $title ) );?></h5>
+					<p class="m-0 p-0 h6 text-white"><?php echo geodir_neutralize_untrusted_content( esc_html( $caption ) );?></p>
 				</div>
 				<?php
 			}

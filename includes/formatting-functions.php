@@ -86,6 +86,25 @@ function geodir_encode_shortcode_brackets( $content ) {
 }
 
 /**
+ * Decode square brackets encoded by geodir_encode_shortcode_brackets().
+ *
+ * For output that is never parsed for shortcodes (e.g. REST API JSON), so it
+ * returns the text as entered.
+ *
+ * @since 2.8.212
+ *
+ * @param string $content The content.
+ * @return string The content with square brackets decoded.
+ */
+function geodir_decode_shortcode_brackets( $content ) {
+	if ( ! is_string( $content ) || $content === '' || strpos( $content, '&#' ) === false ) {
+		return $content;
+	}
+
+	return preg_replace( array( '/&#(?:[xX]0*5[bB]|0*91);/', '/&#(?:[xX]0*5[dD]|0*93);/' ), array( '[', ']' ), $content );
+}
+
+/**
  * Sanitize the address HTML built from the address template.
  *
  * @since 2.8.209
@@ -836,32 +855,26 @@ function geodir_sanitize_textarea_field( $str ) {
 }
 
 /**
- * Strip shortcodes/blocks from content.
+ * Check whether a user is allowed to use shortcodes in a listing field.
  *
+ * @since 2.8.212
  *
- * @since 2.8.120
- *
- * @param string $content Content to sanitize.
- * @return string Sanitized Content.
+ * @param int    $user_id User ID.
+ * @param string $field   Optional. Field key. Default 'post_content'.
+ * @return bool True if allowed.
  */
-function geodir_strip_shortcodes( $content ) {
-	if ( empty( $content ) ) {
-		return $content;
-	}
+function geodir_user_can_use_shortcodes( $user_id, $field = 'post_content' ) {
+	$user_id = absint( $user_id );
+	$can_use = false;
 
-	if ( ! ( str_contains( $content, '[' ) && str_contains( $content, ']' ) ) ) {
-		return $content;
-	}
+	if ( $user_id ) {
+		if ( user_can( $user_id, 'manage_options' ) ) {
+			$can_use = true;
+		} else if ( $field === 'post_content' ) {
+			$user  = get_userdata( $user_id );
+			$roles = ! empty( $user->roles ) && is_array( $user->roles ) ? $user->roles : array();
 
-	$strip = true;
-
-	if ( is_user_logged_in() ) {
-		if ( current_user_can( 'manage_options' ) ) {
-			$strip = false;
-		} else {
-			$roles = wp_get_current_user()->roles;
-
-			if ( ! empty( $roles ) && is_array( $roles ) ) {
+			if ( ! empty( $roles ) ) {
 				$allowed_roles = geodir_get_option( 'shortcodes_allowed_roles', array( 'administrator' ) );
 
 				if ( empty( $allowed_roles ) || ! is_array( $allowed_roles ) ) {
@@ -872,7 +885,7 @@ function geodir_strip_shortcodes( $content ) {
 
 				foreach ( $roles as $role ) {
 					if ( in_array( $role, $allowed_roles ) ) {
-						$strip = false;
+						$can_use = true;
 						break;
 					}
 				}
@@ -880,7 +893,61 @@ function geodir_strip_shortcodes( $content ) {
 		}
 	}
 
+	/**
+	 * Filters whether a user is allowed to use shortcodes in listing content.
+	 *
+	 * @since 2.8.212
+	 *
+	 * @param bool   $can_use True if allowed.
+	 * @param int    $user_id User ID.
+	 * @param string $field   Field key.
+	 */
+	return (bool) apply_filters( 'geodir_user_can_use_shortcodes', $can_use, $user_id, $field );
+}
+
+/**
+ * Strip shortcodes/blocks from content.
+ *
+ * Shortcodes are kept when the current user is allowed to use them in the field
+ * (see geodir_user_can_use_shortcodes()).
+ *
+ * @since 2.8.120
+ * @since 2.8.212 Added the $field parameter.
+ *
+ * @param string $content Content to sanitize.
+ * @param string $field   Optional. Field key. Default 'post_content'.
+ * @return string Sanitized Content.
+ */
+function geodir_strip_shortcodes( $content, $field = 'post_content' ) {
+	if ( empty( $content ) ) {
+		return $content;
+	}
+
+	if ( ! ( str_contains( $content, '[' ) && str_contains( $content, ']' ) ) ) {
+		return $content;
+	}
+
+	// Administrators in any field, "Allow shortcodes in description to" roles in the description only.
+	$strip = ! ( is_user_logged_in() && geodir_user_can_use_shortcodes( get_current_user_id(), $field ) );
+
 	if ( $strip ) {
+		// A backslash inside a tag name ([embe\d], [gd_post_badg\e ...]) hides the shortcode here, but the value
+		// is unslashed later (on save and on output), turning it back into a working shortcode. When removing the
+		// backslashes reveals a shortcode, remove them so it is stripped below.
+		if ( strpos( $content, '\\' ) !== false ) {
+			$unescaped = preg_replace_callback(
+				'/\[\/?[^\[\]\s\/]*\\\\[^\[\]\s\/]*/',
+				function( $match ) {
+					return str_replace( '\\', '', $match[0] );
+				},
+				$content
+			);
+
+			if ( is_string( $unescaped ) && $unescaped !== $content && strip_shortcodes( $unescaped ) !== $unescaped ) {
+				$content = $unescaped;
+			}
+		}
+
 		// strip_shortcodes() makes a single pass, so a nested shortcode such as
 		// [gd_dynamic_conten[gd_tags]t ...] rebuilds a working shortcode once the
 		// inner one is removed. Keep stripping until the content stops changing.

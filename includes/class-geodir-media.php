@@ -457,8 +457,8 @@ class GeoDir_Media {
 			'post_id' => $post_id,
 			'date_gmt' => gmdate( 'Y-m-d H:i:s' ),
 			'user_id' => get_current_user_id(),
-			'title' => stripslashes_deep( $title ),
-			'caption' => stripslashes_deep( $caption ),
+			'title' => geodir_neutralize_untrusted_content( wp_unslash( $title ) ),
+			'caption' => geodir_neutralize_untrusted_content( wp_unslash( $caption ) ),
 			'file' => $file,
 			'mime_type' => $file_type,
 			'menu_order' => $order,
@@ -509,29 +509,28 @@ class GeoDir_Media {
 		return $file_info;
 	}
 
-    /**
-     * Insert the image info to the DB and return the attachment ID.
-     *
-     * @since 2.0.0
-     *
-     * @param int $post_id Post ID.
-     * @param string $type Type.
-     * @param string $file_string Optional. File string. Default null.
-     * @return int|string
-     */
-	public static function update_texts($post_id,$type,$file_string='') {
+	/**
+	 * Insert the image info to the DB and return the attachment ID.
+	 *
+	 * @since 2.0.0
+	 *
+	 * @param int $post_id Post ID.
+	 * @param string $type Type.
+	 * @param string $file_string Optional. File string. Default null.
+	 * @return int|string
+	 */
+	public static function update_texts( $post_id, $type, $file_string = '' ) {
 		global $wpdb;
 
 		$return = '';
-		if(!empty($file_string)){
 
+		if ( ! empty( $file_string ) ) {
 			if ( strpos( $file_string, '|' ) !== false ) {
 				$image_info = explode( "|", $file_string );
-			}else {
+			} else {
 				$image_info[0] = $file_string;
 			}
 
-			//print_r($image_info);//exit;
 			/*
 			 * $image_info[0] = image_url;
 			 * $image_info[1] = image_id;
@@ -539,25 +538,25 @@ class GeoDir_Media {
 			 * $image_info[3] = image_caption;
 			 */
 			$image_id      = ! empty( $image_info[1] ) ? absint( $image_info[1] ) : '';
-			$image_title   = ! empty( $image_info[2] ) ? sanitize_text_field( $image_info[2] ) : '';
-			$image_caption = ! empty( $image_info[3] ) ? sanitize_text_field( $image_info[3] ) : '';
-			// insert into the DB
+			$image_title   = isset( $image_info[2] ) ? geodir_neutralize_untrusted_content( sanitize_text_field( wp_unslash( (string) $image_info[2] ) ) ) : '';
+			$image_caption = isset( $image_info[3] ) ? geodir_neutralize_untrusted_content( sanitize_text_field( wp_unslash( (string) $image_info[3] ) ) ) : '';
+
+			// Insert into the DB
 			$result = $wpdb->update(
 				GEODIR_ATTACHMENT_TABLE,
 				array(
-					'title' => stripslashes_deep( $image_title ),
-					'caption' => stripslashes_deep( $image_caption ),
+					'title'   => $image_title,
+					'caption' => $image_caption,
 				),
 				array('ID' => $image_id,'type'=>$type,'post_id'=>$post_id),
 				array(
 					'%s',
-					'%s',
+					'%s'
 				)
 			);
 
 			$return = $image_id;
-		}else{// delete
-			//delete_attachment($id, $post_id){
+		} else {
 		}
 
 		return $return;
@@ -597,6 +596,9 @@ class GeoDir_Media {
 			return new WP_Error( 'image_update', __( "Invalid attachment, image update failed.", "geodirectory" ) );
 		}
 
+		$file_title   = geodir_neutralize_untrusted_content( wp_unslash( (string) $file_title ) );
+		$file_caption = geodir_neutralize_untrusted_content( wp_unslash( (string) $file_caption ) );
+
 		// If menu order is 0 then its featured and we need to set the post thumbnail
 		if ( $order === 0 && $field == 'post_images' && ! wp_is_post_revision( absint( $post_id ) ) ) {
 			// Get the path to the upload directory.
@@ -613,8 +615,8 @@ class GeoDir_Media {
 				$attachment = array(
 					'guid'           => $file_url,
 					'post_mime_type' => $file['type'],
-					'post_title'     => stripslashes_deep( $file_title ),
-					'post_content'   => stripslashes_deep( $file_caption ),
+					'post_title'     => $file_title,
+					'post_content'   => $file_caption,
 					'post_status'    => 'inherit'
 				);
 				$attachment_id = wp_insert_attachment( $attachment, $filename, $post_id );
@@ -633,7 +635,7 @@ class GeoDir_Media {
 				if ( $post_thumbnail_id ) {
 					$wpdb->update(
 						$wpdb->posts,
-						array( 'post_title' => stripslashes( $file_title ), 'post_excerpt' => stripslashes( $file_caption ), 'post_content' => stripslashes( $file_caption ) ),
+						array( 'post_title' => $file_title, 'post_excerpt' => $file_caption, 'post_content' => $file_caption ),
 						array( 'ID' => $post_thumbnail_id ),
 						array( '%s', '%s', '%s' )
 					);
@@ -642,8 +644,8 @@ class GeoDir_Media {
 		}
 
 		$data = array(
-			'title' => stripslashes_deep( $file_title ),
-			'caption' => stripslashes_deep( $file_caption ),
+			'title' => $file_title,
+			'caption' => $file_caption,
 			'menu_order' => $order,
 			'featured' => $order === 0 && $field == 'post_images' ? 1 : 0,
 			'is_approved' => $is_approved,
@@ -1051,7 +1053,7 @@ class GeoDir_Media {
 		if ( ! empty( $_REQUEST['preview_id'] ) && $revision_id && is_preview() && geodir_listing_belong_to_current_user( $post_id ) && ( $temp_media = get_post_meta( $post_id, "__" . $revision_id, true ) ) ) {
 			$attachments = self::get_preview_attachments_by_type( $temp_media, $post_id, $type, $limit, $revision_id, $other_id, $status );
 
-			return $attachments;
+			return self::sanitize_attachments_text( $attachments );
 		}
 
 		$cache_type_key = $type;
@@ -1135,6 +1137,9 @@ class GeoDir_Media {
 		// Maybe set external meta
 		$results = self::set_external_src_meta( $results );
 
+		// Neutralize shortcodes in title/caption.
+		$results = self::sanitize_attachments_text( $results );
+
 		// Set cache
 		geodir_cache_set( $cache_key, $results, 'gd_attachments_by_type:' . $post_id );
 
@@ -1183,8 +1188,8 @@ class GeoDir_Media {
 						$attachment = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM `" . GEODIR_ATTACHMENT_TABLE . "` WHERE id = %d", (int) $file_info[1] ) );
 
 						if ( ! empty( $attachment ) ) {
-							$attachment->title = ! empty( $file_info[2] ) ? sanitize_text_field( $file_info[2] ) : '';
-							$attachment->caption = ! empty( $file_info[3] ) ? sanitize_text_field( $file_info[3] ) : '';
+							$attachment->title   = isset( $file_info[2] ) ? geodir_neutralize_untrusted_content( sanitize_text_field( $file_info[2] ) ) : '';
+							$attachment->caption = isset( $file_info[3] ) ? geodir_neutralize_untrusted_content( sanitize_text_field( $file_info[3] ) ) : '';
 
 							$attachments[] = $attachment;
 						}
@@ -1198,6 +1203,36 @@ class GeoDir_Media {
 		}
 
 		return self::set_external_src_meta( $attachments );
+	}
+
+	/**
+	 * Sanitize the title and caption of attachment rows.
+	 *
+	 * @since 2.8.212
+	 *
+	 * @param array|object|null $attachments Attachment rows.
+	 * @return array|object|null Attachment rows.
+	 */
+	public static function sanitize_attachments_text( $attachments ) {
+		if ( empty( $attachments ) || ! is_array( $attachments ) ) {
+			return $attachments;
+		}
+
+		foreach ( $attachments as $key => $attachment ) {
+			if ( is_object( $attachment ) ) {
+				if ( isset( $attachment->title ) ) {
+					$attachment->title = geodir_neutralize_untrusted_content( $attachment->title );
+				}
+
+				if ( isset( $attachment->caption ) ) {
+					$attachment->caption = geodir_neutralize_untrusted_content( $attachment->caption );
+				}
+
+				$attachments[ $key ] = $attachment;
+			}
+		}
+
+		return $attachments;
 	}
 
 	/**
@@ -1716,7 +1751,6 @@ class GeoDir_Media {
 		geodir_cache_flush_group( 'gd_attachments_by_type:' . $post_id );
 	}
 
-
 	/**
 	 * Retrieves an attachment by its ID.
 	 *
@@ -1739,17 +1773,17 @@ class GeoDir_Media {
 			return $cache;
 		}
 
-		// Get the results
+		// Get the row.
 		$sql = $wpdb->prepare( "SELECT * FROM " . GEODIR_ATTACHMENT_TABLE . " WHERE ID = %d LIMIT 1", $attachment_id );
 
-		$results = $wpdb->get_row($sql);
+		$row = $wpdb->get_row( $sql );
 
 		// Maybe set external meta
-		$results = self::set_external_src_meta( $results );
+		$row = self::set_external_src_meta( $row );
 
 		// Set cache
-		geodir_cache_set( $cache_key, $results, 'gd_attachment_by_id:' . $attachment_id );
+		geodir_cache_set( $cache_key, $row, 'gd_attachment_by_id:' . $attachment_id );
 
-		return $results;
+		return $row;
 	}
 }

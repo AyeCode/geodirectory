@@ -810,9 +810,9 @@ function geodir_custom_field_output_post_link( $html, $location, $cf, $output, $
 			return $value;
 		}
 
-		$title = trim( esc_html( strip_tags( stripslashes( get_the_title( $gd_post->ID ) ) ) ) );
+		$title = trim( wp_strip_all_tags( stripslashes( get_the_title( $gd_post->ID ) ) ) );
 
-		$value = '<a href="' . $value . '" title="' . esc_attr( wp_sprintf( _x( 'View: %s', 'listing title hover', 'geodirectory' ), $title ) ) . '">' . $title . '</a>';
+		$value = '<a href="' . $value . '" title="' . geodir_neutralize_untrusted_content( esc_attr( wp_sprintf( _x( 'View: %s', 'listing title hover', 'geodirectory' ), $title ) ) ) . '">' . geodir_neutralize_untrusted_content( esc_html( $title ) ) . '</a>';
 
 		$html = '<div class="geodir_post_meta ' . $cf['css_class'] . ' geodir-field-' . $htmlvar_name . '">';
 

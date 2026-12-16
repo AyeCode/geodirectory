@@ -1358,6 +1358,11 @@ function geodir_get_post_badge( $post_id ='', $args = array() ) {
 				 */
 				$match_value = apply_filters( 'geodir_post_badge_match_value', $match_value, $match_field, $args, $find_post, $field );
 
+				// Neutralize shortcodes
+				if ( is_string( $match_value ) && ! geodir_user_can_use_shortcodes( ! empty( $find_post->post_author ) ? (int) $find_post->post_author : 0, $match_field ) ) {
+					$match_value = geodir_neutralize_untrusted_content( $match_value );
+				}
+
 				// badge text
 				if ( empty( $badge ) && empty( $args['icon_class'] ) ) {
 					if ( isset( $field['frontend_title'] ) ) {
@@ -1679,12 +1684,16 @@ function geodir_get_post_badge( $post_id ='', $args = array() ) {
 						$popover_url  = geodir_html_entity_decode_deep( $args['link'] );
 						$popover_link = str_replace( array( "'", '"' ), array( '%27', '%22' ), $popover_url );
 
+						// esc_url() keeps [ ] in the host part, and decoding above revives brackets from listing values:
+						// percent-encode them so a later do_shortcode() pass can't run them inside the popover attribute.
+						$popover_href = str_replace( array( '[', ']' ), array( '%5B', '%5D' ), esc_url( $popover_link ) );
+
 						if ( ! empty( $args['popover_title'] ) ) {
-							$btn_args['title'] = ! empty( $args['link'] ) && $args['link'] != '#'  ? "<a href='" . esc_url( $popover_link ) . "' $new_window $rel>" . esc_html( geodir_esc_js_attrs( $args['popover_title'] ) ) . "</a>" : esc_html( geodir_esc_js_attrs( $args['popover_title'] ) );
+							$btn_args['title'] = ! empty( $args['link'] ) && $args['link'] != '#' ? "<a href='" . $popover_href . "' $new_window $rel>" . esc_html( geodir_esc_js_attrs( $args['popover_title'] ) ) . "</a>" : esc_html( geodir_esc_js_attrs( $args['popover_title'] ) );
 						}
 
 						if ( ! empty( $args['popover_text'] ) ) {
-							$btn_args['data-' . $bs_prefix . 'content'] = ! empty( $args['link'] ) && $args['link'] != '#' ? "<a href='" . esc_url( $popover_link ) . "' $new_window $rel>" . geodir_esc_js_attrs( $args['popover_text'] ) . "</a>" : geodir_esc_js_attrs( $args['popover_text'] );
+							$btn_args['data-' . $bs_prefix . 'content'] = ! empty( $args['link'] ) && $args['link'] != '#' ? "<a href='" . $popover_href . "' $new_window $rel>" . geodir_esc_js_attrs( $args['popover_text'] ) . "</a>" : geodir_esc_js_attrs( $args['popover_text'] );
 						}
 					} else if ( ! empty( $args['tooltip_text'] ) ) {
 						$btn_args['data-' . $bs_prefix . 'toggle'] = "tooltip";
@@ -2018,6 +2027,12 @@ function geodir_replace_variables( $text, $post_id = '' ) {
 					}
 
 					$replace_val = geodir_escape_dynamic_value( $replace_val, $field_type, $data_type, array( 'key' => $key, 'text' => $text ) );
+
+					// The text is run through do_shortcode() after the replacement (dynamic content, tabs, badges): the field
+					// value must not run as a shortcode unless the listing author is allowed to use shortcodes in this field.
+					if ( is_string( $replace_val ) && ! geodir_user_can_use_shortcodes( ! empty( $gd_post->post_author ) ? (int) $gd_post->post_author : 0, $key ) ) {
+						$replace_val = geodir_neutralize_untrusted_content( $replace_val );
+					}
 				}
 
 				$text = str_replace( '%%' . $key . '%%', $replace_val, $text );

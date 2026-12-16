@@ -1662,7 +1662,7 @@ function geodir_cf_file( $html, $location, $cf, $p = '', $output = '' ) {
 
                     $ext_path = '_' . $html_var . '_';
                     if ( $title ) {
-                        $_filename = $title;
+                        $_filename = geodir_neutralize_untrusted_content( $title );
                     } else {
                         $_filename = explode( $ext_path, $filename );
                         $_filename = $_filename[count( $_filename ) - 1];
@@ -1731,7 +1731,7 @@ function geodir_cf_file( $html, $location, $cf, $p = '', $output = '' ) {
                         $outout_item .= '<span class="geodir-cf-file-name text-break clearfix"><i aria-hidden="true" class="fa fa-file-video"></i> ' . $_filename . '</span>';
                         $outout_item .= do_shortcode( wp_embed_handler_video( array(), array(), $url, array() ) );
                     } else {
-                        $outout_item .= '<a class="gd-meta-file" href="' . $url . '" target="_blank" data-lity title="' . esc_attr( $title ) . '"><i aria-hidden="true" class="fa fa-file"></i> ' . $_filename . '</a>';
+                        $outout_item .= '<a class="gd-meta-file" href="' . $url . '" target="_blank" data-lity title="' . geodir_neutralize_untrusted_content( esc_attr( $title ) ) . '"><i aria-hidden="true" class="fa fa-file"></i> ' . $_filename . '</a>';
                     }
                     $outout_item = '<div class="geodir-custom-field-file clearfix geodir-cf-file-' . $file_ext . ' geodir-cf-type-' . $file_type . $wrap_class . '"> ' . $outout_item . '</div>';
 
@@ -1920,6 +1920,11 @@ function geodir_cf_textarea( $html, $location, $cf, $p = '', $output = '' ) {
                     } else {
                         $allowed_html = geodir_custom_field_kses_allowed_html( $cf, $value, $gd_post );
                         $value        = geodir_sanitize_html_field( $value, $allowed_html );
+
+                        // Neutralize shortcodes unless the listing author is allowed to use them in this field.
+                        if ( ! geodir_user_can_use_shortcodes( ! empty( $gd_post->post_author ) ? (int) $gd_post->post_author : 0, $html_var ) ) {
+                            $value = geodir_neutralize_untrusted_content( $value );
+                        }
                     }
                 }
 
@@ -2108,6 +2113,11 @@ function geodir_cf_html($html,$location,$cf,$p='',$output=''){
             if ( $value ) {
                 $allowed_html = geodir_custom_field_kses_allowed_html( $cf, $value, $gd_post );
                 $value        = geodir_sanitize_html_field( $value, $allowed_html );
+
+                // Neutralize shortcodes unless the listing author is allowed to use them in this field.
+                if ( ! geodir_user_can_use_shortcodes( ! empty( $gd_post->post_author ) ? (int) $gd_post->post_author : 0, $cf['htmlvar_name'] ) ) {
+                    $value = geodir_neutralize_untrusted_content( $value );
+                }
             }
 
             $value = wpautop( do_shortcode( $value ) );

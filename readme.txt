@@ -4,7 +4,7 @@ Donate link: https://wpgeodirectory.com
 Tags: business directory, listings, directory plugin, classifieds, directory
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 2.8.211
+Stable tag: 2.8.212
 Requires PHP: 5.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -329,13 +329,15 @@ wp-rankings verification string: [https://wp-rankings.com/plugins/geodirectory](
 
 __WARNING: GDv2 is a significant update over GDv1 and may require manual work, such as adding widgets to sidebars to recreate your current layout. As always, we recommend trying this on a staging site first. [Learn more](https://wpgeodirectory.com/documentation/article/how-tos/upgrading-from-gdv1-to-gdv2/)__
 
-= GeoDirectory v2.8.212 - TBD =
+= GeoDirectory v2.8.212 - 2026-12-16 =
 * WP 6.9.1 notice: handle "geodir-fse" was enqueued with dependencies that are not registered - FIXED
 * Search term could be parsed as shortcodes, allowing unauthenticated arbitrary shortcode execution - FIXED/SECURITY
 * Guest add listing failed with "An account is already registered with this email address" error - FIXED
 * Carousel indicators class data attribute could inject HTML into carousel controls - FIXED/SECURITY
 * Listing images changes not showing until object cache purged - FIXED
 * Prevent listing owner updating admin use only custom fields via frontend save - FIXED
+* Listing image title and caption could be parsed as shortcodes - FIXED/SECURITY
+* Shortcode tags with backslash bypassed shortcode stripping in field values - FIXED/SECURITY
 
 = GeoDirectory v2.8.211 - 2026-12-09 =
 * Status > Tools term counts tool set WordPress term counts to 0 for unrelated terms & taxonomies, including nav menus - FIXED

@@ -124,11 +124,9 @@ global $gd_post;
 				}
 
 				$flex_caption = '';
-				if($type=='slider' && $show_title && !empty($image->title)){
-
-					$flex_caption = esc_attr( stripslashes_deep( $image->title ) );
+				if ( $type == 'slider' && $show_title && ! empty( $image->title ) ) {
+					$flex_caption = geodir_neutralize_untrusted_content( esc_attr( wp_unslash( $image->title ) ) );
 				}
-				//Maybe add a caption to the title
 
 				/**
 				 * Filters whether or not the caption should be displayed.
@@ -138,11 +136,12 @@ global $gd_post;
 				 */
 				$show_caption = apply_filters( 'geodir_post_images_show_caption', $show_caption );
 
-				if( $show_caption && !empty( $image->caption ) ) {
-					$flex_caption .= "<small>".esc_attr( stripslashes_deep( $image->caption ) )."</small>";
+				if ( $show_caption && ! empty( $image->caption ) ) {
+					$flex_caption .= "<small>" . geodir_neutralize_untrusted_content( esc_attr( wp_unslash( $image->caption ) ) ) . "</small>";
 				}
-				if( !empty( $flex_caption ) ){
-					echo '<p class="flex-caption gd-flex-caption">'.$flex_caption.'</p>';
+
+				if ( ! empty( $flex_caption ) ) {
+					echo '<p class="flex-caption gd-flex-caption">' . $flex_caption . '</p>';
 				}
 				echo "</li>";
 				$image_count++;

@@ -2847,10 +2847,14 @@ class GeoDir_Post_Data {
 		$strip_shortcodes = apply_filters( 'geodir_textarea_field_strip_shortcodes', true, $content, $args );
 
 		if ( $strip_shortcodes ) {
+			$field_key = ! empty( $args['field_key'] ) && is_string( $args['field_key'] ) ? $args['field_key'] : 'post_content';
+
 			if ( is_array( $content ) ) {
-				$content = array_map( 'geodir_strip_shortcodes', $content );
+				foreach ( $content as $key => $value ) {
+					$content[ $key ] = geodir_strip_shortcodes( $value, $field_key );
+				}
 			} else if ( is_scalar( $content ) ) {
-				$content = geodir_strip_shortcodes( $content );
+				$content = geodir_strip_shortcodes( $content, $field_key );
 			}
 		}
 
