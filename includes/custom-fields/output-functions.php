@@ -1913,9 +1913,6 @@ function geodir_cf_textarea( $html, $location, $cf, $p = '', $output = '' ) {
             if ( $output == '' || isset( $output['value'] ) ) {
                 $value = $is_protected ? '' : stripslashes( $gd_post->{$html_var} );
 
-                $html_editor = apply_filters( 'geodir_custom_field_allow_html_editor', ! empty( $extra_fields['html_editor'] ), $cf );
-                $allow_tags  = apply_filters( 'geodir_custom_field_textarea_allow_tags', ( $html_editor || $embed ), $cf );
-
                 if ( $value ) {
                     if ( $html_var == 'post_content' && ! empty( $gd_post->post_author ) && user_can( (int) $gd_post->post_author, 'unfiltered_html' ) ) {
                         // Author is allowed to save unfiltered HTML (WordPress capability), so keep content as saved.
@@ -1924,7 +1921,8 @@ function geodir_cf_textarea( $html, $location, $cf, $p = '', $output = '' ) {
                         $allowed_html = geodir_custom_field_kses_allowed_html( $cf, $value, $gd_post );
                         $value        = geodir_sanitize_html_field( $value, $allowed_html );
 
-                        if ( ! $allow_tags ) {
+                        // Neutralize shortcodes unless the listing author is allowed to use them in this field.
+                        if ( ! geodir_user_can_use_shortcodes( ! empty( $gd_post->post_author ) ? (int) $gd_post->post_author : 0, $html_var ) ) {
                             $value = geodir_neutralize_untrusted_content( $value );
                         }
                     }
