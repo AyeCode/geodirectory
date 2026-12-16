@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GeoDirectory 2.8.211\n"
+"Project-Id-Version: GeoDirectory 2.8.212\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 01:25+0530\n"
-"PO-Revision-Date: 2026-12-10 01:25+0530\n"
+"POT-Creation-Date: 2026-12-16 22:15+0530\n"
+"PO-Revision-Date: 2026-12-16 22:15+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -194,7 +194,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:845
 #: includes/api/class-geodir-rest-posts-controller.php:2199
 #: includes/class-geodir-location.php:365
-#: includes/class-geodir-location.php:419 includes/post-functions.php:2709
+#: includes/class-geodir-location.php:419 includes/post-functions.php:2724
 msgid "Country"
 msgstr ""
 
@@ -209,7 +209,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:835
 #: includes/api/class-geodir-rest-posts-controller.php:2213
 #: includes/class-geodir-location.php:384
-#: includes/class-geodir-location.php:431 includes/post-functions.php:2698
+#: includes/class-geodir-location.php:431 includes/post-functions.php:2713
 msgid "Region"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:825
 #: includes/api/class-geodir-rest-posts-controller.php:2227
 #: includes/class-geodir-location.php:404
-#: includes/class-geodir-location.php:440 includes/post-functions.php:2687
+#: includes/class-geodir-location.php:440 includes/post-functions.php:2702
 msgid "City"
 msgstr ""
 
@@ -246,7 +246,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1227
 #: includes/api/class-geodir-rest-posts-controller.php:2241
 #: includes/api/class-geodir-rest-posts-controller.php:2242
-#: includes/custom-fields/functions.php:687 includes/post-functions.php:2720
+#: includes/custom-fields/functions.php:687 includes/post-functions.php:2735
 msgid "Zip/Post Code"
 msgstr ""
 
@@ -940,7 +940,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:514
 #: includes/admin/settings/class-geodir-settings-general.php:557
 #: includes/admin/settings/class-geodir-settings-general.php:599
-#: includes/class-geodir-post-data.php:1764 includes/core-functions.php:373
+#: includes/class-geodir-post-data.php:1859 includes/core-functions.php:373
 #: includes/widgets/class-geodir-widget-add-listing.php:329
 #: includes/widgets/class-geodir-widget-az-search.php:45
 #: includes/widgets/class-geodir-widget-az-search.php:94
@@ -1386,10 +1386,10 @@ msgstr ""
 #: includes/admin/class-geodir-admin-conditional-fields.php:258
 #: includes/class-geodir-privacy-exporters.php:344
 #: includes/custom-fields/input-functions-aui.php:1992
-#: includes/post-functions.php:1366 includes/post-functions.php:2491
-#: includes/widgets/class-geodir-widget-dynamic-content.php:423
-#: includes/widgets/class-geodir-widget-dynamic-content.php:489
-#: includes/widgets/class-geodir-widget-dynamic-content.php:514
+#: includes/post-functions.php:1371 includes/post-functions.php:2506
+#: includes/widgets/class-geodir-widget-dynamic-content.php:429
+#: includes/widgets/class-geodir-widget-dynamic-content.php:495
+#: includes/widgets/class-geodir-widget-dynamic-content.php:520
 #: includes/widgets/class-geodir-widget-post-badge.php:509
 msgid "Default Category"
 msgstr ""
@@ -1581,8 +1581,8 @@ msgstr ""
 #: includes/admin/dummy-data/job_board.php:572
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:418
 #: includes/class-geodir-comments.php:101
-#: includes/class-geodir-post-data.php:1002
-#: includes/class-geodir-post-data.php:1019
+#: includes/class-geodir-post-data.php:1005
+#: includes/class-geodir-post-data.php:1022
 #: includes/widgets/class-geodir-widget-ninja-forms.php:429 language.php:35
 #: language.php:55 language.php:128 language.php:144
 msgid "Email"
@@ -1638,7 +1638,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1083
 #: includes/admin/class-geodir-admin-dummy-data.php:1091
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:795
-#: includes/general-functions.php:2772
+#: includes/general-functions.php:2790
 msgid "Video"
 msgstr ""
 
@@ -1659,7 +1659,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-dummy-data.php:1134
 #: includes/admin/dummy-data/classifieds.php:914
-#: includes/class-geodir-post-data.php:936
+#: includes/class-geodir-post-data.php:939
 msgid "Listing"
 msgstr ""
 
@@ -1698,7 +1698,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1190
 #: includes/admin/class-geodir-admin-dummy-data.php:1192
 #: includes/admin/class-geodir-admin-dummy-data.php:1201
-#: includes/class-geodir-post-data.php:1770
+#: includes/class-geodir-post-data.php:1865
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1034
 #: includes/widgets/class-geodir-widget-simple-archive.php:427 language.php:59
 #: language.php:179
@@ -1712,8 +1712,8 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1210
 #: includes/admin/class-geodir-admin-dummy-data.php:1212
 #: includes/admin/class-geodir-admin-dummy-data.php:1222
-#: includes/class-geodir-post-data.php:1767
-#: includes/custom-fields/functions.php:677 includes/post-functions.php:2665
+#: includes/class-geodir-post-data.php:1862
+#: includes/custom-fields/functions.php:677 includes/post-functions.php:2680
 msgid "Address"
 msgstr ""
 
@@ -1971,7 +1971,7 @@ msgid "Address city, region or country missing"
 msgstr ""
 
 #: includes/admin/class-geodir-admin-import-export.php:614
-#: includes/location-functions.php:861
+#: includes/location-functions.php:869
 msgid "Failed to retrieve GPS data from a address using API."
 msgstr ""
 
@@ -1981,12 +1981,12 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-import-export.php:661
 #: includes/admin/class-geodir-admin-import-export.php:679
-#: includes/location-functions.php:970 includes/location-functions.php:995
+#: includes/location-functions.php:978 includes/location-functions.php:1003
 msgid "Failed to reach Google geocode server."
 msgstr ""
 
 #: includes/admin/class-geodir-admin-import-export.php:676
-#: includes/location-functions.php:993
+#: includes/location-functions.php:1001
 #, php-format
 msgid "Google geocode failed: %s"
 msgstr ""
@@ -2110,7 +2110,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-install.php:492
 #: includes/admin/settings/class-geodir-settings-general.php:325
-#: includes/class-geodir-block-theme.php:160
+#: includes/class-geodir-block-theme.php:193
 msgid "ENTER YOUR SITE TERMS AND CONDITIONS HERE"
 msgstr ""
 
@@ -2226,7 +2226,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-menus.php:147
 #: includes/admin/views/html-admin-settings-import-export-reviews.php:300
-#: includes/post-functions.php:2590
+#: includes/post-functions.php:2605
 msgid "Status"
 msgstr ""
 
@@ -2277,7 +2277,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-menus.php:350
 #: includes/admin/settings/class-geodir-settings-general.php:319
-#: includes/class-geodir-block-theme.php:154
+#: includes/class-geodir-block-theme.php:187
 msgid "Terms and Conditions page"
 msgstr ""
 
@@ -2503,7 +2503,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-post-view.php:310
 #: includes/admin/views/html-keys-edit.php:12
-#: includes/class-geodir-ajax.php:1407 includes/user-functions.php:217
+#: includes/class-geodir-ajax.php:1408 includes/user-functions.php:217
 #, php-format
 msgid "%1$s (#%2$s &ndash; %3$s)"
 msgstr ""
@@ -2682,7 +2682,7 @@ msgid "Unpublished"
 msgstr ""
 
 #: includes/admin/class-geodir-admin-report-post-list-table.php:773
-#: includes/post-functions.php:2534 includes/post-functions.php:2545
+#: includes/post-functions.php:2549 includes/post-functions.php:2560
 #: includes/widgets/class-geodir-widget-author-actions.php:364
 msgid "Published"
 msgstr ""
@@ -2823,7 +2823,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-settings.php:1666
 #: includes/admin/views/html-notice-v2-update.php:194
-#: includes/core-functions.php:353 includes/general-functions.php:2771
+#: includes/core-functions.php:353 includes/general-functions.php:2789
 #: vendor/ayecode/wp-deactivation-survey/wp-deactivation-survey.php:69
 msgid "Documentation"
 msgstr ""
@@ -3414,7 +3414,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-taxonomies.php:1099
 #: includes/admin/views/html-admin-settings-import-export-reviews.php:185
-#: includes/class-geodir-elementor.php:1858 includes/helper-functions.php:1697
+#: includes/class-geodir-elementor.php:1862 includes/helper-functions.php:1697
 #: includes/helper-functions.php:1804
 #: includes/widgets/class-geodir-widget-categories.php:163
 #: includes/widgets/class-geodir-widget-categories.php:173
@@ -3671,8 +3671,8 @@ msgstr ""
 #: includes/admin/views/html-admin-settings-import-export-categories.php:211
 #: includes/admin/views/html-admin-settings-import-export-listings.php:197
 #: includes/admin/views/html-admin-settings-import-export-reviews.php:193
-#: includes/core-functions.php:1120 includes/post-functions.php:2524
-#: includes/widgets/class-geodir-widget-dynamic-content.php:518
+#: includes/core-functions.php:1120 includes/post-functions.php:2539
+#: includes/widgets/class-geodir-widget-dynamic-content.php:524
 #: language.php:178 templates/bootstrap/map/filter-cpt.php:24
 msgid "Post Type"
 msgstr ""
@@ -4495,7 +4495,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:390
 #: includes/elementor/class-geodir-elementor-form-contact.php:96
 #: includes/elementor/class-geodir-elementor-form-contact.php:404
-#: includes/general-functions.php:2676 language.php:53
+#: includes/general-functions.php:2694 language.php:53
 msgid "Time"
 msgstr ""
 
@@ -5407,7 +5407,7 @@ msgid "Adds a input to set service area in distance."
 msgstr ""
 
 #: includes/admin/settings/class-geodir-settings-cpt-cf.php:1331
-#: includes/location-functions.php:1191
+#: includes/location-functions.php:1199
 msgid "Private Address"
 msgstr ""
 
@@ -5642,13 +5642,13 @@ msgstr ""
 
 #: includes/admin/settings/class-geodir-settings-cpt.php:207
 #: includes/admin/settings/class-geodir-settings-general.php:330
-#: includes/class-geodir-block-theme.php:168
-#: includes/class-geodir-block-theme.php:258
+#: includes/class-geodir-block-theme.php:201
+#: includes/class-geodir-block-theme.php:291
 msgid "Template Page Settings"
 msgstr ""
 
 #: includes/admin/settings/class-geodir-settings-cpt.php:209
-#: includes/class-geodir-block-theme.php:260
+#: includes/class-geodir-block-theme.php:293
 msgid ""
 "Template pages are used to design the respective pages and should never be "
 "linked to directly."
@@ -5668,10 +5668,10 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-cpt.php:243
 #: includes/admin/settings/class-geodir-settings-cpt.php:259
 #: includes/admin/settings/class-geodir-settings-cpt.php:275
-#: includes/class-geodir-block-theme.php:281
-#: includes/class-geodir-block-theme.php:300
-#: includes/class-geodir-block-theme.php:319
-#: includes/class-geodir-block-theme.php:335
+#: includes/class-geodir-block-theme.php:314
+#: includes/class-geodir-block-theme.php:333
+#: includes/class-geodir-block-theme.php:352
+#: includes/class-geodir-block-theme.php:368
 #, php-format
 msgid "Default (%s)"
 msgstr ""
@@ -5698,14 +5698,14 @@ msgstr ""
 
 #: includes/admin/settings/class-geodir-settings-cpt.php:265
 #: includes/admin/settings/class-geodir-settings-general.php:358
-#: includes/class-geodir-block-theme.php:210
+#: includes/class-geodir-block-theme.php:243
 msgid "Archive item page"
 msgstr ""
 
 #: includes/admin/settings/class-geodir-settings-cpt.php:266
 #: includes/admin/settings/class-geodir-settings-general.php:359
-#: includes/class-geodir-block-theme.php:211
-#: includes/class-geodir-block-theme.php:326
+#: includes/class-geodir-block-theme.php:244
+#: includes/class-geodir-block-theme.php:359
 msgid ""
 "Select the page to use for GD archive items, this is the item template used "
 "on taxonomy and CPT pages"
@@ -5875,8 +5875,8 @@ msgstr ""
 #: includes/admin/views/html-admin-page-status-report.php:581
 #: includes/admin/views/html-admin-settings-cpt-tab-item.php:22
 #: includes/class-geodir-comments.php:85
-#: includes/class-geodir-post-data.php:988
-#: includes/class-geodir-post-data.php:1013 language.php:33 language.php:127
+#: includes/class-geodir-post-data.php:991
+#: includes/class-geodir-post-data.php:1016 language.php:33 language.php:127
 msgid "Name"
 msgstr ""
 
@@ -6836,7 +6836,7 @@ msgid "Dummy data installer"
 msgstr ""
 
 #: includes/admin/settings/class-geodir-settings-general.php:285
-#: includes/class-geodir-block-theme.php:91
+#: includes/class-geodir-block-theme.php:124
 msgid "Page Settings"
 msgstr ""
 
@@ -6853,7 +6853,7 @@ msgid "Select the page to use as the GD search page"
 msgstr ""
 
 #: includes/admin/settings/class-geodir-settings-general.php:320
-#: includes/class-geodir-block-theme.php:155
+#: includes/class-geodir-block-theme.php:188
 msgid "Select the page to use for your terms and conditions."
 msgstr ""
 
@@ -8960,7 +8960,7 @@ msgid "Generate API key"
 msgstr ""
 
 #: includes/admin/views/html-keys-edit.php:127
-#: includes/class-geodir-ajax.php:1342
+#: includes/class-geodir-ajax.php:1343
 msgid "Revoke key"
 msgstr ""
 
@@ -10530,7 +10530,7 @@ msgid "Closed"
 msgstr ""
 
 #: includes/business-hours-functions.php:698 includes/core-functions.php:330
-#: includes/custom-fields/output-functions.php:2785
+#: includes/custom-fields/output-functions.php:2795
 msgid "Open now"
 msgstr ""
 
@@ -10592,8 +10592,8 @@ msgstr ""
 msgid "Your recently viewed listings will show here."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:475 includes/class-geodir-ajax.php:1210
-#: includes/class-geodir-ajax.php:1243
+#: includes/class-geodir-ajax.php:475 includes/class-geodir-ajax.php:1211
+#: includes/class-geodir-ajax.php:1244
 msgid "No tabs provided."
 msgstr ""
 
@@ -10605,8 +10605,8 @@ msgstr ""
 msgid "Invalid request."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:569 includes/class-geodir-ajax.php:1585
-#: includes/class-geodir-ajax.php:1589 includes/class-geodir-ajax.php:1634
+#: includes/class-geodir-ajax.php:569 includes/class-geodir-ajax.php:1593
+#: includes/class-geodir-ajax.php:1597 includes/class-geodir-ajax.php:1642
 #: includes/class-geodir-report-post.php:425
 msgid "Invalid post."
 msgstr ""
@@ -10641,41 +10641,41 @@ msgstr ""
 msgid "Invalid post type"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1276
+#: includes/class-geodir-ajax.php:1277
 msgid "Description is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1279
+#: includes/class-geodir-ajax.php:1280
 msgid "User is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1282
+#: includes/class-geodir-ajax.php:1283
 msgid "Permissions is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1311
+#: includes/class-geodir-ajax.php:1312
 msgid "API Key updated successfully."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1341
+#: includes/class-geodir-ajax.php:1342
 msgid ""
 "API Key generated successfully. Make sure to copy your new keys now as the "
 "secret key will be hidden once you leave this page."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1415
+#: includes/class-geodir-ajax.php:1416
 #, php-format
 msgctxt "Display Name (#ID)"
 msgid "%1$s (#%2$s)"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1627
+#: includes/class-geodir-ajax.php:1635
 #: includes/widgets/class-geodir-widget-report-post.php:52
 #: includes/widgets/class-geodir-widget-report-post.php:258
 msgid "Report Post"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1643
+#: includes/class-geodir-ajax.php:1651
 #: includes/class-geodir-report-post.php:429
 msgid "You can' report this post."
 msgstr ""
@@ -10734,7 +10734,7 @@ msgstr ""
 msgid "You do not have permission to access this page"
 msgstr ""
 
-#: includes/class-geodir-auth.php:402 includes/class-geodir-media.php:1424
+#: includes/class-geodir-auth.php:402 includes/class-geodir-media.php:1481
 #, php-format
 msgid "Error: %s."
 msgstr ""
@@ -10751,156 +10751,156 @@ msgstr ""
 msgid "Username is required."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:98
+#: includes/class-geodir-block-theme.php:131
 msgid "Location Template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:99
+#: includes/class-geodir-block-theme.php:132
 msgid "Select the template to use for locations"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:108
+#: includes/class-geodir-block-theme.php:141
 msgid "Auto (GD Location)"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:114
-#: includes/class-geodir-block-theme.php:266
+#: includes/class-geodir-block-theme.php:147
+#: includes/class-geodir-block-theme.php:299
 msgid "Add Listing Template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:115
+#: includes/class-geodir-block-theme.php:148
 msgid "Select the template to use for adding listings"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:124
+#: includes/class-geodir-block-theme.php:157
 msgid "Auto (GD Add Listing)"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:133
+#: includes/class-geodir-block-theme.php:166
 msgid "Search Template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:134
+#: includes/class-geodir-block-theme.php:167
 msgid "Select the template to use as the GD Search page"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:143
+#: includes/class-geodir-block-theme.php:176
 msgid "Auto (GD Search)"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:176
-#: includes/class-geodir-block-theme.php:287
+#: includes/class-geodir-block-theme.php:209
+#: includes/class-geodir-block-theme.php:320
 msgid "Single Template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:177
+#: includes/class-geodir-block-theme.php:210
 msgid "Select the template to use as the GD Single page template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:187
+#: includes/class-geodir-block-theme.php:220
 msgid "Auto (GD Single)"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:193
-#: includes/class-geodir-block-theme.php:306
+#: includes/class-geodir-block-theme.php:226
+#: includes/class-geodir-block-theme.php:339
 msgid "Archive Template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:194
+#: includes/class-geodir-block-theme.php:227
 msgid ""
 "Select the template to use for GD archives such as taxonomy and CPT pages."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:204
+#: includes/class-geodir-block-theme.php:237
 msgid "Auto (GD Archive)"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:241
-#: includes/class-geodir-block-theme.php:868
+#: includes/class-geodir-block-theme.php:274
+#: includes/class-geodir-block-theme.php:901
 msgid "GD Add Listing"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:247
-#: includes/class-geodir-block-theme.php:872
+#: includes/class-geodir-block-theme.php:280
+#: includes/class-geodir-block-theme.php:905
 #: includes/elementor/class-geodir-elementor-template-single.php:74
 msgid "GD Single"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:253
-#: includes/class-geodir-block-theme.php:870
+#: includes/class-geodir-block-theme.php:286
+#: includes/class-geodir-block-theme.php:903
 #: includes/elementor/class-geodir-elementor-template-archive.php:30
 msgid "GD Archive"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:267
+#: includes/class-geodir-block-theme.php:300
 msgid "Select the template to use as the GD add listing page template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:288
+#: includes/class-geodir-block-theme.php:321
 msgid "Select the template to use as the GD details page template"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:307
+#: includes/class-geodir-block-theme.php:340
 msgid ""
 "Select the template to use for GD archives such as taxonomy and CPT pages"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:325
+#: includes/class-geodir-block-theme.php:358
 msgid "Archive Item Page"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:679
+#: includes/class-geodir-block-theme.php:712
 msgid "No theme is defined for this template."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:864
+#: includes/class-geodir-block-theme.php:897
 msgid "GD Location"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:866
+#: includes/class-geodir-block-theme.php:899
 msgid "GD Search"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:924
+#: includes/class-geodir-block-theme.php:957
 msgid "Displays GD location page content."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:926
+#: includes/class-geodir-block-theme.php:959
 msgid "Displays GD search results."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:928
+#: includes/class-geodir-block-theme.php:961
 msgid "Displays GD Add Listing page content."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:930
+#: includes/class-geodir-block-theme.php:963
 msgid "Displays GD post categories, tags, and other archives."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:932
+#: includes/class-geodir-block-theme.php:965
 msgid "Displays GD single page content."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:1207
+#: includes/class-geodir-block-theme.php:1240
 msgid "Invalid page."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:1213
+#: includes/class-geodir-block-theme.php:1246
 msgid "Page template not found."
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:1218
+#: includes/class-geodir-block-theme.php:1251
 #, php-format
 msgid "%s (Custom)"
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:1221
-#: includes/class-geodir-block-theme.php:1225
+#: includes/class-geodir-block-theme.php:1254
+#: includes/class-geodir-block-theme.php:1258
 #, php-format
 msgid "%s ("
 msgstr ""
 
-#: includes/class-geodir-block-theme.php:1248
+#: includes/class-geodir-block-theme.php:1281
 msgid "Unable to create new template."
 msgstr ""
 
@@ -11583,7 +11583,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: includes/class-geodir-elementor.php:1262
+#: includes/class-geodir-elementor.php:1266
 msgid "Could not retrieve template."
 msgstr ""
 
@@ -11606,7 +11606,7 @@ msgstr ""
 msgid "Email from GeoDirectory plugin failed to send"
 msgstr ""
 
-#: includes/class-geodir-email.php:1188 includes/post-functions.php:2578
+#: includes/class-geodir-email.php:1188 includes/post-functions.php:2593
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:279
 msgid "Author"
 msgstr ""
@@ -11618,7 +11618,7 @@ msgid "Near:"
 msgstr ""
 
 #: includes/class-geodir-frontend-scripts.php:119
-#: includes/class-geodir-seo.php:715 includes/core-functions.php:292
+#: includes/class-geodir-seo.php:718 includes/core-functions.php:292
 #: includes/core-functions.php:293 includes/core-functions.php:302
 msgid "My Location"
 msgstr ""
@@ -11890,70 +11890,70 @@ msgstr ""
 msgid "Failed to save attachment data."
 msgstr ""
 
-#: includes/class-geodir-media.php:587
+#: includes/class-geodir-media.php:586
 msgid "No image_id, post_id or image url, image update failed."
 msgstr ""
 
-#: includes/class-geodir-media.php:597
+#: includes/class-geodir-media.php:596
 msgid "Invalid attachment, image update failed."
 msgstr ""
 
-#: includes/class-geodir-media.php:675
+#: includes/class-geodir-media.php:677
 msgid "Failed to update image info to DB."
 msgstr ""
 
-#: includes/class-geodir-media.php:769
+#: includes/class-geodir-media.php:771
 msgid "Invalid file."
 msgstr ""
 
-#: includes/class-geodir-media.php:893
+#: includes/class-geodir-media.php:895
 msgid "Invalid URL Provided."
 msgstr ""
 
-#: includes/class-geodir-media.php:901
+#: includes/class-geodir-media.php:903
 msgid ""
 "Outbound requests to internal or private loopback addresses are restricted."
 msgstr ""
 
-#: includes/class-geodir-media.php:909
+#: includes/class-geodir-media.php:911
 msgid "Could not create Temporary file."
 msgstr ""
 
-#: includes/class-geodir-media.php:1412
+#: includes/class-geodir-media.php:1469
 #, php-format
 msgid "Invalid URL %s."
 msgstr ""
 
-#: includes/class-geodir-media.php:1424 includes/class-geodir-media.php:1426
+#: includes/class-geodir-media.php:1481 includes/class-geodir-media.php:1483
 #, php-format
 msgid "Error getting remote image %s."
 msgstr ""
 
-#: includes/class-geodir-media.php:1447
+#: includes/class-geodir-media.php:1504
 msgid "Invalid image type."
 msgstr ""
 
-#: includes/class-geodir-media.php:1465
+#: includes/class-geodir-media.php:1522
 msgid "Zero size file downloaded."
 msgstr ""
 
-#: includes/class-geodir-media.php:1582 includes/class-geodir-media.php:1624
+#: includes/class-geodir-media.php:1639 includes/class-geodir-media.php:1681
 msgid "Generate attachment metadata"
 msgstr ""
 
-#: includes/class-geodir-media.php:1609
+#: includes/class-geodir-media.php:1666
 msgid "Invalid post id!"
 msgstr ""
 
-#: includes/class-geodir-media.php:1650
+#: includes/class-geodir-media.php:1707
 msgid "Invalid attachment!"
 msgstr ""
 
-#: includes/class-geodir-media.php:1655
+#: includes/class-geodir-media.php:1712
 msgid "Attachment metadata not generated for external image!"
 msgstr ""
 
-#: includes/class-geodir-media.php:1673
+#: includes/class-geodir-media.php:1730
 #, php-format
 msgid "%s not exists!"
 msgstr ""
@@ -11983,27 +11983,27 @@ msgstr ""
 msgid "<b>Try making the GeoDirectory permalinks more unique.</b>"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:433
-#: includes/class-geodir-post-data.php:1483
-#: includes/class-geodir-post-data.php:1833
+#: includes/class-geodir-post-data.php:436
+#: includes/class-geodir-post-data.php:1486
+#: includes/class-geodir-post-data.php:1928
 msgid "Invalid post!"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:721
+#: includes/class-geodir-post-data.php:724
 #, php-format
 msgid "Could not update post in the database. %s"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:731
+#: includes/class-geodir-post-data.php:734
 #, php-format
 msgid "Could not insert post into the database. %s"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:882
+#: includes/class-geodir-post-data.php:885
 msgid "You do not have permission to edit this post."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:900
+#: includes/class-geodir-post-data.php:903
 #, php-format
 msgid ""
 "Hey, we found some unsaved changes from earlier and are showing them below. "
@@ -12011,7 +12011,7 @@ msgid ""
 "revision."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:922
+#: includes/class-geodir-post-data.php:925
 #, php-format
 msgid ""
 "Hey, we found a post you started earlier and are showing it below. If you "
@@ -12019,111 +12019,111 @@ msgid ""
 "revision."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:979
-#: includes/class-geodir-post-data.php:1011
+#: includes/class-geodir-post-data.php:982
+#: includes/class-geodir-post-data.php:1014
 msgid "Your Details"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:990
-#: includes/class-geodir-post-data.php:1015
+#: includes/class-geodir-post-data.php:993
+#: includes/class-geodir-post-data.php:1018
 msgid "Enter your name."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1004
-#: includes/class-geodir-post-data.php:1021
+#: includes/class-geodir-post-data.php:1007
+#: includes/class-geodir-post-data.php:1024
 msgid "Enter your email address."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1046 language.php:36
+#: includes/class-geodir-post-data.php:1049 language.php:36
 msgid "Enter Listing Details"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1087
-#: includes/class-geodir-post-data.php:1091
+#: includes/class-geodir-post-data.php:1090
+#: includes/class-geodir-post-data.php:1094
 msgid "Type 64 into this box"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1097
+#: includes/class-geodir-post-data.php:1100
 msgid "Submit Listing"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1115
+#: includes/class-geodir-post-data.php:1118
 msgid "Preview Listing"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1305
+#: includes/class-geodir-post-data.php:1308
 msgid "You do not have permission to delete this post revision."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1311
+#: includes/class-geodir-post-data.php:1314
 msgid "The requested item is not a valid post revision."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1318
+#: includes/class-geodir-post-data.php:1321
 msgid "The requested post is not a valid post type."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1329
+#: includes/class-geodir-post-data.php:1332
 msgid "Could not delete the post revision."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1418
-#: includes/class-geodir-post-data.php:1752
+#: includes/class-geodir-post-data.php:1421
+#: includes/class-geodir-post-data.php:1847
 msgid "You do not have the privileges to perform this action."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1657
+#: includes/class-geodir-post-data.php:1737
 msgid "User name must have atleast 3 characters."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1659
+#: includes/class-geodir-post-data.php:1739
 msgid "Invalid user email address."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1668
+#: includes/class-geodir-post-data.php:1756
 msgid ""
 "An account is already registered with this email address. Please log in to "
 "submit the listing."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1670
+#: includes/class-geodir-post-data.php:1759
 msgid ""
 "An account is already registered with this username. Please log in to submit "
 "the listing."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1687
+#: includes/class-geodir-post-data.php:1782
 msgid "Something wrong! Fail to register a new user."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1774
+#: includes/class-geodir-post-data.php:1869
 #, php-format
 msgid "%s is empty but is a mandatory field, please check and try again."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1888
+#: includes/class-geodir-post-data.php:1983
 #, php-format
 msgid "Update received, your changes are now live and can be viewed %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1891
+#: includes/class-geodir-post-data.php:1986
 msgid ""
 "Update received, your changes may need to be reviewed before going live."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1898
+#: includes/class-geodir-post-data.php:1993
 #, php-format
 msgid "Post received, your listing is now live and can be viewed %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1904
+#: includes/class-geodir-post-data.php:1999
 #, php-format
 msgid ""
 "Post received, your listing may need to be reviewed before going live, you "
 "can preview it %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:2026
+#: includes/class-geodir-post-data.php:2121
 msgid "Indicates mandatory fields"
 msgstr ""
 
@@ -12355,7 +12355,7 @@ msgid "Post Modified Date"
 msgstr ""
 
 #: includes/class-geodir-privacy-exporters.php:85
-#: includes/widgets/class-geodir-widget-dynamic-content.php:520
+#: includes/widgets/class-geodir-widget-dynamic-content.php:526
 #: includes/widgets/class-geodir-widget-post-badge.php:511
 msgid "Post Status"
 msgstr ""
@@ -12549,7 +12549,7 @@ msgid "- Monitor the contact system for spam and abuse."
 msgstr ""
 
 #: includes/class-geodir-report-post.php:41
-#: includes/widgets/class-geodir-widget-dynamic-content.php:519
+#: includes/widgets/class-geodir-widget-dynamic-content.php:525
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3082
 msgid "Post Author"
 msgstr ""
@@ -12725,169 +12725,169 @@ msgstr ""
 msgid "Could not save report post."
 msgstr ""
 
-#: includes/class-geodir-seo.php:645 includes/general-functions.php:2046
+#: includes/class-geodir-seo.php:645 includes/general-functions.php:2064
 #, php-format
 msgctxt "in category"
 msgid "in %s"
 msgstr ""
 
-#: includes/class-geodir-seo.php:705 includes/general-functions.php:2137
+#: includes/class-geodir-seo.php:708 includes/general-functions.php:2155
 #, php-format
 msgid "for %s"
 msgstr ""
 
-#: includes/class-geodir-seo.php:721 includes/general-functions.php:2150
+#: includes/class-geodir-seo.php:727 includes/general-functions.php:2168
 #, php-format
 msgid "near %s"
 msgstr ""
 
-#: includes/class-geodir-seo.php:813
+#: includes/class-geodir-seo.php:819
 msgid "The current post title."
 msgstr ""
 
-#: includes/class-geodir-seo.php:814
+#: includes/class-geodir-seo.php:820
 msgid "The site name from general settings: site title. "
 msgstr ""
 
-#: includes/class-geodir-seo.php:815
+#: includes/class-geodir-seo.php:821
 msgid "The site description from general settings: tagline."
 msgstr ""
 
-#: includes/class-geodir-seo.php:816
+#: includes/class-geodir-seo.php:822
 msgid "The separator mostly used in meta titles."
 msgstr ""
 
-#: includes/class-geodir-seo.php:820
+#: includes/class-geodir-seo.php:826
 msgid "The current post id."
 msgstr ""
 
-#: includes/class-geodir-seo.php:821
+#: includes/class-geodir-seo.php:827
 msgid "The current post excerpt."
 msgstr ""
 
-#: includes/class-geodir-seo.php:822
+#: includes/class-geodir-seo.php:828
 msgid "Post type singular name."
 msgstr ""
 
-#: includes/class-geodir-seo.php:823
+#: includes/class-geodir-seo.php:829
 msgid "Post type plural name."
 msgstr ""
 
-#: includes/class-geodir-seo.php:824
+#: includes/class-geodir-seo.php:830
 msgid "The current category name."
 msgstr ""
 
-#: includes/class-geodir-seo.php:825
+#: includes/class-geodir-seo.php:831
 msgid "The current category name prefixed with `in` eg: in Attractions"
 msgstr ""
 
-#: includes/class-geodir-seo.php:830
+#: includes/class-geodir-seo.php:836
 msgid "Current page number eg: page 2 of 4"
 msgstr ""
 
-#: includes/class-geodir-seo.php:831
+#: includes/class-geodir-seo.php:837
 msgid "Total pages eg: 101"
 msgstr ""
 
-#: includes/class-geodir-seo.php:832
+#: includes/class-geodir-seo.php:838
 msgid "Total post found eg: 10"
 msgstr ""
 
-#: includes/class-geodir-seo.php:833
+#: includes/class-geodir-seo.php:839
 msgid "Current page number eg: 99"
 msgstr ""
 
-#: includes/class-geodir-seo.php:838
+#: includes/class-geodir-seo.php:844
 msgid "The currently used search for term."
 msgstr ""
 
-#: includes/class-geodir-seo.php:839
+#: includes/class-geodir-seo.php:845
 msgid "The currently used search for term with `for`. Ex: for dinner."
 msgstr ""
 
-#: includes/class-geodir-seo.php:840
+#: includes/class-geodir-seo.php:846
 msgid "The currently used search near term with `near`. Ex: near Philadelphia."
 msgstr ""
 
-#: includes/class-geodir-seo.php:841
+#: includes/class-geodir-seo.php:847
 msgid "The currently used search near term."
 msgstr ""
 
-#: includes/class-geodir-seo.php:846
+#: includes/class-geodir-seo.php:852
 msgid "The full current location eg: United States, Pennsylvania, Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:847
+#: includes/class-geodir-seo.php:853
 msgid "The current viewing location type single name eg: Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:848
+#: includes/class-geodir-seo.php:854
 msgid ""
 "The full current location prefixed with `in` eg: in United States, "
 "Pennsylvania, Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:849
+#: includes/class-geodir-seo.php:855
 msgid ""
 "The current viewing location type single name prefixed with `in` eg: in "
 "Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:850
+#: includes/class-geodir-seo.php:856
 msgid ""
 "The full current location prefixed with `near` eg: near United States, "
 "Pennsylvania, Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:851
+#: includes/class-geodir-seo.php:857
 msgid ""
 "The current viewing location type single name prefixed with `near` eg: near "
 "Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:852
+#: includes/class-geodir-seo.php:858
 msgid "The current viewing country eg: United States"
 msgstr ""
 
-#: includes/class-geodir-seo.php:853
+#: includes/class-geodir-seo.php:859
 msgid "The current viewing country prefixed with `in` eg: in United States"
 msgstr ""
 
-#: includes/class-geodir-seo.php:854
+#: includes/class-geodir-seo.php:860
 msgid "The current viewing country prefixed with `near` eg: near United States"
 msgstr ""
 
-#: includes/class-geodir-seo.php:855
+#: includes/class-geodir-seo.php:861
 msgid "The current viewing region eg: Pennsylvania"
 msgstr ""
 
-#: includes/class-geodir-seo.php:856
+#: includes/class-geodir-seo.php:862
 msgid "The current viewing region prefixed with `in` eg: in Pennsylvania"
 msgstr ""
 
-#: includes/class-geodir-seo.php:857
+#: includes/class-geodir-seo.php:863
 msgid "The current viewing region prefixed with `near` eg: near Pennsylvania"
 msgstr ""
 
-#: includes/class-geodir-seo.php:858
+#: includes/class-geodir-seo.php:864
 msgid "The current viewing city eg: Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:859
+#: includes/class-geodir-seo.php:865
 msgid "The current viewing city prefixed with `in` eg: in Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:860
+#: includes/class-geodir-seo.php:866
 msgid "The current viewing city prefixed with `near` eg: near Philadelphia"
 msgstr ""
 
-#: includes/class-geodir-seo.php:865
+#: includes/class-geodir-seo.php:871
 msgid ""
 "Show any custom field by using its field key prefixed with an _underscore. "
 "Ex: _phone."
 msgstr ""
 
-#: includes/class-geodir-seo.php:886
+#: includes/class-geodir-seo.php:892
 msgid "Click to copy"
 msgstr ""
 
@@ -13551,7 +13551,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1528
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:280
-#: includes/widgets/class-geodir-widget-dynamic-content.php:543
+#: includes/widgets/class-geodir-widget-dynamic-content.php:549
 #: includes/widgets/class-geodir-widget-post-badge.php:527
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1352
 #: includes/widgets/class-geodir-widget-simple-archive.php:732
@@ -13561,7 +13561,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1529
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:281
-#: includes/widgets/class-geodir-widget-dynamic-content.php:544
+#: includes/widgets/class-geodir-widget-dynamic-content.php:550
 #: includes/widgets/class-geodir-widget-post-badge.php:528
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1353
 #: includes/widgets/class-geodir-widget-simple-archive.php:733
@@ -13571,7 +13571,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1530
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:276
-#: includes/widgets/class-geodir-widget-dynamic-content.php:539
+#: includes/widgets/class-geodir-widget-dynamic-content.php:545
 #: includes/widgets/class-geodir-widget-post-badge.php:523
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1348
 #: includes/widgets/class-geodir-widget-simple-archive.php:728
@@ -13581,7 +13581,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1531
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:277
-#: includes/widgets/class-geodir-widget-dynamic-content.php:540
+#: includes/widgets/class-geodir-widget-dynamic-content.php:546
 #: includes/widgets/class-geodir-widget-post-badge.php:524
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1349
 #: includes/widgets/class-geodir-widget-simple-archive.php:729
@@ -13591,7 +13591,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1532
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:278
-#: includes/widgets/class-geodir-widget-dynamic-content.php:541
+#: includes/widgets/class-geodir-widget-dynamic-content.php:547
 #: includes/widgets/class-geodir-widget-post-badge.php:525
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1350
 #: includes/widgets/class-geodir-widget-simple-archive.php:730
@@ -13601,7 +13601,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1533
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:279
-#: includes/widgets/class-geodir-widget-dynamic-content.php:542
+#: includes/widgets/class-geodir-widget-dynamic-content.php:548
 #: includes/widgets/class-geodir-widget-post-badge.php:526
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1351
 #: includes/widgets/class-geodir-widget-simple-archive.php:731
@@ -13611,7 +13611,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1534
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:282
-#: includes/widgets/class-geodir-widget-dynamic-content.php:545
+#: includes/widgets/class-geodir-widget-dynamic-content.php:551
 #: includes/widgets/class-geodir-widget-post-badge.php:529
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1354
 #: includes/widgets/class-geodir-widget-simple-archive.php:734
@@ -13621,7 +13621,7 @@ msgstr ""
 
 #: includes/custom-fields/functions.php:1535
 #: includes/elementor/class-geodir-elementor-tag-css-class.php:283
-#: includes/widgets/class-geodir-widget-dynamic-content.php:546
+#: includes/widgets/class-geodir-widget-dynamic-content.php:552
 #: includes/widgets/class-geodir-widget-post-badge.php:530
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1355
 #: includes/widgets/class-geodir-widget-simple-archive.php:735
@@ -13838,17 +13838,17 @@ msgstr ""
 msgid "Some demo text."
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:1980
+#: includes/custom-fields/output-functions.php:1985
 #: includes/widgets/class-geodir-widget-post-content.php:160
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:359
 msgid "Read more..."
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:2685
+#: includes/custom-fields/output-functions.php:2695
 msgid "View on map"
 msgstr ""
 
-#: includes/custom-fields/output-functions.php:2844
+#: includes/custom-fields/output-functions.php:2854
 msgid "Expand opening hours"
 msgstr ""
 
@@ -14223,7 +14223,7 @@ msgstr ""
 msgid "First"
 msgstr ""
 
-#: includes/general-functions.php:248 includes/general-functions.php:2679
+#: includes/general-functions.php:248 includes/general-functions.php:2697
 msgid "Second"
 msgstr ""
 
@@ -14243,122 +14243,122 @@ msgstr ""
 msgid "Given image size is not valid"
 msgstr ""
 
-#: includes/general-functions.php:2285
+#: includes/general-functions.php:2303
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: includes/general-functions.php:2675
+#: includes/general-functions.php:2693
 msgid "Choose Time"
 msgstr ""
 
-#: includes/general-functions.php:2677
+#: includes/general-functions.php:2695
 #: vendor/ayecode/wp-ayecode-ui/includes/ayecode-ui-settings.php:2585
 msgid "Hour"
 msgstr ""
 
-#: includes/general-functions.php:2678
+#: includes/general-functions.php:2696
 #: vendor/ayecode/wp-ayecode-ui/includes/ayecode-ui-settings.php:2586
 msgid "Minute"
 msgstr ""
 
-#: includes/general-functions.php:2680
+#: includes/general-functions.php:2698
 msgid "Millisecond"
 msgstr ""
 
-#: includes/general-functions.php:2681
+#: includes/general-functions.php:2699
 msgid "Microsecond"
 msgstr ""
 
-#: includes/general-functions.php:2682
+#: includes/general-functions.php:2700
 msgid "Time Zone"
 msgstr ""
 
-#: includes/general-functions.php:2683
+#: includes/general-functions.php:2701
 msgid "Now"
 msgstr ""
 
-#: includes/general-functions.php:2684
+#: includes/general-functions.php:2702
 msgid "Done"
 msgstr ""
 
-#: includes/general-functions.php:2685 includes/helper-functions.php:712
+#: includes/general-functions.php:2703 includes/helper-functions.php:712
 #: vendor/ayecode/wp-ayecode-ui/includes/ayecode-ui-settings.php:2580
 msgid "AM"
 msgstr ""
 
-#: includes/general-functions.php:2686 includes/helper-functions.php:713
+#: includes/general-functions.php:2704 includes/helper-functions.php:713
 #: vendor/ayecode/wp-ayecode-ui/includes/ayecode-ui-settings.php:2581
 msgid "PM"
 msgstr ""
 
-#: includes/general-functions.php:2714
+#: includes/general-functions.php:2732
 msgid "View: Grid 1"
 msgstr ""
 
-#: includes/general-functions.php:2714
+#: includes/general-functions.php:2732
 msgid "Grid View (One Column)"
 msgstr ""
 
-#: includes/general-functions.php:2715
+#: includes/general-functions.php:2733
 msgid "View: Grid 2"
 msgstr ""
 
-#: includes/general-functions.php:2715
+#: includes/general-functions.php:2733
 msgid "Grid View (Two Columns)"
 msgstr ""
 
-#: includes/general-functions.php:2716
+#: includes/general-functions.php:2734
 msgid "View: Grid 3"
 msgstr ""
 
-#: includes/general-functions.php:2716
+#: includes/general-functions.php:2734
 msgid "Grid View (Three Columns)"
 msgstr ""
 
-#: includes/general-functions.php:2717
+#: includes/general-functions.php:2735
 msgid "View: Grid 4"
 msgstr ""
 
-#: includes/general-functions.php:2717
+#: includes/general-functions.php:2735
 msgid "Grid View (Four Columns)"
 msgstr ""
 
-#: includes/general-functions.php:2718
+#: includes/general-functions.php:2736
 msgid "View: Grid 5"
 msgstr ""
 
-#: includes/general-functions.php:2718
+#: includes/general-functions.php:2736
 msgid "Grid View (Five Columns)"
 msgstr ""
 
-#: includes/general-functions.php:2719
+#: includes/general-functions.php:2737
 #: templates/bootstrap/loop/select-layout.php:108
 #: templates/loop/select-layout.php:118
 msgid "View: List"
 msgstr ""
 
-#: includes/general-functions.php:2719
+#: includes/general-functions.php:2737
 msgid "List view"
 msgstr ""
 
-#: includes/general-functions.php:2770
+#: includes/general-functions.php:2788
 msgid "Disable hints"
 msgstr ""
 
-#: includes/general-functions.php:2773
+#: includes/general-functions.php:2791
 msgid "Feedback"
 msgstr ""
 
-#: includes/general-functions.php:2774
+#: includes/general-functions.php:2792
 msgid "Admin Hints:"
 msgstr ""
 
-#: includes/general-functions.php:2834 includes/general-functions.php:2848
+#: includes/general-functions.php:2852 includes/general-functions.php:2866
 msgid "meters"
 msgstr ""
 
-#: includes/general-functions.php:2837 includes/general-functions.php:2851
+#: includes/general-functions.php:2855 includes/general-functions.php:2869
 msgid "feet"
 msgstr ""
 
@@ -15096,35 +15096,35 @@ msgctxt "near location city"
 msgid "near %s"
 msgstr ""
 
-#: includes/location-functions.php:822
+#: includes/location-functions.php:830
 msgid "There is an error in timezone data request."
 msgstr ""
 
-#: includes/location-functions.php:825
+#: includes/location-functions.php:833
 #, php-format
 msgid "Google Timezone API: %s"
 msgstr ""
 
-#: includes/location-functions.php:885 includes/location-functions.php:1022
+#: includes/location-functions.php:893 includes/location-functions.php:1030
 msgid "Address must be non-empty."
 msgstr ""
 
-#: includes/location-functions.php:920 includes/location-functions.php:930
-#: includes/location-functions.php:1059 includes/location-functions.php:1074
+#: includes/location-functions.php:928 includes/location-functions.php:938
+#: includes/location-functions.php:1067 includes/location-functions.php:1082
 msgid "Not enough location info for address."
 msgstr ""
 
-#: includes/location-functions.php:986
+#: includes/location-functions.php:994
 #, php-format
 msgid ""
 "Could not retrieve GPS info from Google geocode server for the address %s"
 msgstr ""
 
-#: includes/location-functions.php:1106
+#: includes/location-functions.php:1114
 msgid "Failed to reach OpenStreetMap Nominatim server."
 msgstr ""
 
-#: includes/location-functions.php:1124 includes/location-functions.php:1137
+#: includes/location-functions.php:1132 includes/location-functions.php:1145
 #, php-format
 msgid ""
 "Could not retrieve GPS info from OpenStreetMap server for the address %s"
@@ -15142,55 +15142,55 @@ msgid_plural "Closed down <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/post-functions.php:1445
-#: includes/widgets/class-geodir-widget-dynamic-content.php:437
+#: includes/post-functions.php:1450
+#: includes/widgets/class-geodir-widget-dynamic-content.php:443
 msgid "NEW"
 msgstr ""
 
-#: includes/post-functions.php:1447
-#: includes/widgets/class-geodir-widget-dynamic-content.php:439
+#: includes/post-functions.php:1452
+#: includes/widgets/class-geodir-widget-dynamic-content.php:445
 msgid "UPDATED"
 msgstr ""
 
-#: includes/post-functions.php:1652
+#: includes/post-functions.php:1657
 msgid "Watch Video"
 msgstr ""
 
-#: includes/post-functions.php:2502
-#: includes/widgets/class-geodir-widget-dynamic-content.php:515
+#: includes/post-functions.php:2517
+#: includes/widgets/class-geodir-widget-dynamic-content.php:521
 msgid "Overall Rating"
 msgstr ""
 
-#: includes/post-functions.php:2513
-#: includes/widgets/class-geodir-widget-dynamic-content.php:516
+#: includes/post-functions.php:2528
+#: includes/widgets/class-geodir-widget-dynamic-content.php:522
 msgid "Rating Count"
 msgstr ""
 
-#: includes/post-functions.php:2556 includes/post-functions.php:2567
+#: includes/post-functions.php:2571 includes/post-functions.php:2582
 msgid "Modified"
 msgstr ""
 
-#: includes/post-functions.php:2601
+#: includes/post-functions.php:2616
 msgid "ID"
 msgstr ""
 
-#: includes/post-functions.php:2612
+#: includes/post-functions.php:2627
 msgid "Post Link"
 msgstr ""
 
-#: includes/post-functions.php:2676
+#: includes/post-functions.php:2691
 msgid "Address line 2"
 msgstr ""
 
-#: includes/post-functions.php:2731
+#: includes/post-functions.php:2746
 msgid "Latitude"
 msgstr ""
 
-#: includes/post-functions.php:2742
+#: includes/post-functions.php:2757
 msgid "Longitude"
 msgstr ""
 
-#: includes/post-functions.php:2753
+#: includes/post-functions.php:2768
 msgid "Map Directions"
 msgstr ""
 
@@ -16935,40 +16935,40 @@ msgstr ""
 msgid "field key is missing"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:517
+#: includes/widgets/class-geodir-widget-dynamic-content.php:523
 #: includes/widgets/class-geodir-widget-post-badge.php:510
 msgid "post id"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:521
+#: includes/widgets/class-geodir-widget-dynamic-content.php:527
 #: includes/widgets/class-geodir-widget-post-badge.php:507
 msgid "post date"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:522
+#: includes/widgets/class-geodir-widget-dynamic-content.php:528
 msgid "post date gmt"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:523
+#: includes/widgets/class-geodir-widget-dynamic-content.php:529
 #: includes/widgets/class-geodir-widget-post-badge.php:508
 msgid "post modified"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:524
+#: includes/widgets/class-geodir-widget-dynamic-content.php:530
 msgid "post modified gmt"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:525
+#: includes/widgets/class-geodir-widget-dynamic-content.php:531
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3080
 msgid "Logged In"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:526
+#: includes/widgets/class-geodir-widget-dynamic-content.php:532
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3081
 msgid "Logged Out"
 msgstr ""
 
-#: includes/widgets/class-geodir-widget-dynamic-content.php:527
+#: includes/widgets/class-geodir-widget-dynamic-content.php:533
 #: vendor/ayecode/wp-super-duper/sd-functions.php:3083
 msgid "Specific User Roles"
 msgstr ""

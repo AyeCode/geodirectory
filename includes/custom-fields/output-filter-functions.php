@@ -810,7 +810,7 @@ function geodir_custom_field_output_post_link( $html, $location, $cf, $output, $
 			return $value;
 		}
 
-		$title = trim( stripslashes( get_the_title( $gd_post->ID ) ) );
+		$title = trim( wp_strip_all_tags( stripslashes( get_the_title( $gd_post->ID ) ) ) );
 
 		$value = '<a href="' . $value . '" title="' . geodir_neutralize_untrusted_content( esc_attr( wp_sprintf( _x( 'View: %s', 'listing title hover', 'geodirectory' ), $title ) ) ) . '">' . geodir_neutralize_untrusted_content( esc_html( $title ) ) . '</a>';
 
