@@ -416,6 +416,12 @@ class GeoDir_Widget_Dynamic_Content extends WP_Super_Duper {
 				 */
 				$match_value = apply_filters( 'geodir_dynamic_content_match_value', $match_value, $match_field, $args, $find_post, $field );
 
+				// %%input%% is replaced in the html that is run through do_shortcode(): the field value must not run as a
+				// shortcode unless the listing author is allowed to use shortcodes in this field.
+				if ( is_string( $match_value ) && $match_value !== '' && ! geodir_user_can_use_shortcodes( ! empty( $find_post->post_author ) ? (int) $find_post->post_author : 0, $match_field ) ) {
+					$match_value = geodir_neutralize_untrusted_content( $match_value );
+				}
+
 				if ( ! ( ! empty( $html ) || $html === '0' ) && empty( $args['icon_class'] ) ) {
 					if ( isset( $field['frontend_title'] ) ) {
 						$html = $field['frontend_title'];

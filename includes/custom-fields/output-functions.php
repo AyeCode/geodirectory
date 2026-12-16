@@ -2113,6 +2113,11 @@ function geodir_cf_html($html,$location,$cf,$p='',$output=''){
             if ( $value ) {
                 $allowed_html = geodir_custom_field_kses_allowed_html( $cf, $value, $gd_post );
                 $value        = geodir_sanitize_html_field( $value, $allowed_html );
+
+                // Neutralize shortcodes unless the listing author is allowed to use them in this field.
+                if ( ! geodir_user_can_use_shortcodes( ! empty( $gd_post->post_author ) ? (int) $gd_post->post_author : 0, $cf['htmlvar_name'] ) ) {
+                    $value = geodir_neutralize_untrusted_content( $value );
+                }
             }
 
             $value = wpautop( do_shortcode( $value ) );

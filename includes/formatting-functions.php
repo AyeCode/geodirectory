@@ -931,6 +931,23 @@ function geodir_strip_shortcodes( $content, $field = 'post_content' ) {
 	$strip = ! ( is_user_logged_in() && geodir_user_can_use_shortcodes( get_current_user_id(), $field ) );
 
 	if ( $strip ) {
+		// A backslash inside a tag name ([embe\d], [gd_post_badg\e ...]) hides the shortcode here, but the value
+		// is unslashed later (on save and on output), turning it back into a working shortcode. When removing the
+		// backslashes reveals a shortcode, remove them so it is stripped below.
+		if ( strpos( $content, '\\' ) !== false ) {
+			$unescaped = preg_replace_callback(
+				'/\[\/?[^\[\]\s\/]*\\\\[^\[\]\s\/]*/',
+				function( $match ) {
+					return str_replace( '\\', '', $match[0] );
+				},
+				$content
+			);
+
+			if ( is_string( $unescaped ) && $unescaped !== $content && strip_shortcodes( $unescaped ) !== $unescaped ) {
+				$content = $unescaped;
+			}
+		}
+
 		// strip_shortcodes() makes a single pass, so a nested shortcode such as
 		// [gd_dynamic_conten[gd_tags]t ...] rebuilds a working shortcode once the
 		// inner one is removed. Keep stripping until the content stops changing.
