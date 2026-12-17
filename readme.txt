@@ -329,6 +329,9 @@ wp-rankings verification string: [https://wp-rankings.com/plugins/geodirectory](
 
 __WARNING: GDv2 is a significant update over GDv1 and may require manual work, such as adding widgets to sidebars to recreate your current layout. As always, we recommend trying this on a staging site first. [Learn more](https://wpgeodirectory.com/documentation/article/how-tos/upgrading-from-gdv1-to-gdv2/)__
 
+= GeoDirectory v2.8.213 - TBD =
+* Delete revision action could delete a saved listing, not just revisions - FIXED
+
 = GeoDirectory v2.8.212 - 2026-12-16 =
 * WP 6.9.1 notice: handle "geodir-fse" was enqueued with dependencies that are not registered - FIXED
 * Search term could be parsed as shortcodes, allowing unauthenticated arbitrary shortcode execution - FIXED/SECURITY
