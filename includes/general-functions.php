@@ -3017,31 +3017,87 @@ function geodir_locale_cache_key() {
  * @param string     $group  Optional. Where to group the cache contents. Enables the same key
  *                           to be used across groups. Default empty.
  * @param int        $expire Optional. When to expire the cache contents, in seconds.
- *                           Default 0 (no expiration).
+ *                           Default 0 (no expiration, or the geodir_cache_salted_expire
+ *                           value when group salts are used).
  * @return bool True on success, false on failure.
  */
 function geodir_cache_set( $key, $data, $group = '', $expire = 0 ) {
-	$key = geodir_cache_group_key( $key, $group );
+	$expire = geodir_cache_expire( $expire, $group, $key );
+	$key    = geodir_cache_group_key( $key, $group );
 
 	return wp_cache_set( $key, $data, $group, $expire );
 }
 
 /**
- * Checks whether the active object cache can flush a single group natively.
+ * Gets the expiration time for a cache entry.
+ *
+ * With group salts a flush leaves the old entries behind under the previous salt,
+ * so entries saved without an expiration are given one to let them age out.
+ *
+ * @since 2.8.213
+ *
+ * @param int        $expire Expiration requested by the caller, in seconds. 0 for none.
+ * @param string     $group  Optional. Cache group. Default empty.
+ * @param int|string $key    Optional. Cache key, without prefix and salt. Default empty.
+ * @return int Expiration in seconds. 0 for no expiration.
+ */
+function geodir_cache_expire( $expire, $group = '', $key = '' ) {
+	$expire = (int) $expire;
+
+	if ( $expire !== 0 || geodir_cache_supports_flush_group() ) {
+		return $expire;
+	}
+
+	/**
+	 * Filters the expiration of cache entries saved without one while group salts are used.
+	 *
+	 * Not applied when groups are flushed natively, or when the caller sets an expiration.
+	 *
+	 * @since 2.8.213
+	 *
+	 * @param int        $expire Expiration in seconds. 0 for no expiration. Default one day.
+	 * @param string     $group  Cache group.
+	 * @param int|string $key    Cache key, without prefix and salt.
+	 */
+	return max( 0, (int) apply_filters( 'geodir_cache_salted_expire', DAY_IN_SECONDS, $group, $key ) );
+}
+
+/**
+ * Checks whether cache groups should be flushed natively by the active object cache.
  *
  * @since 2.8.212
+ * @since 2.8.213 Added the geodir_cache_supports_flush_group filter.
  *
- * @return bool True if wp_cache_flush_group() is supported.
+ * @return bool True to use wp_cache_flush_group(), false to use group salts.
  */
 function geodir_cache_supports_flush_group() {
-	return function_exists( 'wp_cache_supports' ) && function_exists( 'wp_cache_flush_group' ) && wp_cache_supports( 'flush_group' );
+	$supported = function_exists( 'wp_cache_supports' ) && function_exists( 'wp_cache_flush_group' ) && wp_cache_supports( 'flush_group' );
+
+	// The filter can't force a native flush that the object cache doesn't have.
+	if ( ! $supported ) {
+		return false;
+	}
+
+	/**
+	 * Filters whether to use the native group flush of the object cache.
+	 *
+	 * Return false to invalidate groups by changing a group salt instead, e.g. when the
+	 * native flush scans the whole Redis keyspace. The value must be the same for every
+	 * request (web, cron, CLI), so add the filter from a must-use plugin. Clear the object
+	 * cache when switching back to the native flush.
+	 *
+	 * @since 2.8.213
+	 *
+	 * @param bool $supported Whether to use the native group flush. Default true.
+	 */
+	return (bool) apply_filters( 'geodir_cache_supports_flush_group', $supported );
 }
 
 /**
  * Gets the current version salt for a cache group.
  *
  * Used when the object cache cannot flush a group natively (e.g. LiteSpeed
- * Memcached/Redis etc).
+ * Memcached/Redis etc), or when the native flush is disabled by filter.
  *
  * @since 2.8.212
  *
@@ -3144,7 +3200,7 @@ function geodir_cache_flush_group( $group ) {
 		return wp_cache_flush_group( $group );
 	}
 
-	// Object cache can't flush a group, so invalidate it by changing the group salt.
+	// Native group flush is not available or disabled, so invalidate it by changing the group salt.
 	geodir_cache_group_salt( $group, true );
 
 	// Remove the legacy (pre 2.8.212) key registry, it is no longer used.

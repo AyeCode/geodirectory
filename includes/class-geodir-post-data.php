@@ -1304,28 +1304,44 @@ class GeoDir_Post_Data {
 	 * @return bool|WP_Error
 	 */
 	public static function delete_revision( $post_data ) {
-		if ( ! self::owner_check( (int) $post_data['ID'], (int) get_current_user_id() ) ) {
-			return new WP_Error( 'gd-not-owner', __( 'You do not have permission to delete this post revision.', 'geodirectory' ) );
-		}
+		$post_id = ! empty( $post_data['ID'] ) ? absint( $post_data['ID'] ) : 0;
+		$user_id = (int) get_current_user_id();
+		$post    = $post_id ? get_post( $post_id ) : null;
 
-		$post_type = get_post_type( (int) $post_data['ID'] );
-
-		if ( $post_type !== 'revision' && ! geodir_is_gd_post_type( $post_type ) ) {
+		if ( empty( $post ) ) {
 			return new WP_Error( 'gd-invalid-post-type', __( 'The requested item is not a valid post revision.', 'geodirectory' ) );
 		}
 
-		if ( ! empty( $post_data['post_parent'] ) ) {
-			$post_type = get_post_type( (int) $post_data['post_parent'] );
+		$parent_id = 0;
 
-			if ( $post_type !== 'revision' && ! geodir_is_gd_post_type( $post_type ) ) {
+		if ( $post->post_type === 'revision' ) {
+			// A revision: its real parent must be a GD listing.
+			$parent_id = absint( $post->post_parent );
+
+			if ( ! $parent_id || ! geodir_is_gd_post_type( get_post_type( $parent_id ) ) ) {
 				return new WP_Error( 'gd-invalid-post-type', __( 'The requested post is not a valid post type.', 'geodirectory' ) );
 			}
+
+			// The user must own the revision and be allowed to edit the listing it belongs to.
+			if ( ! self::owner_check( $post_id, $user_id ) || ! self::owner_check( $parent_id, $user_id ) ) {
+				return new WP_Error( 'gd-not-owner', __( 'You do not have permission to delete this post revision.', 'geodirectory' ) );
+			}
+		} elseif ( geodir_is_gd_post_type( $post->post_type ) && $post->post_status === 'auto-draft' ) {
+			// An unsaved new listing on the add listing form): only its own author (or guest) may remove it.
+			$is_owner = $user_id ? absint( $post->post_author ) === $user_id : self::guest_owns_post( $post_id );
+
+			if ( ! $is_owner ) {
+				return new WP_Error( 'gd-not-owner', __( 'You do not have permission to delete this post revision.', 'geodirectory' ) );
+			}
+		} else {
+			// Never delete a saved listing (published, draft, pending, etc.) or any other post through this action.
+			return new WP_Error( 'gd-invalid-post-type', __( 'The requested item is not a valid post revision.', 'geodirectory' ) );
 		}
 
-		$result = wp_delete_post( (int) $post_data['ID'], true );
+		$result = wp_delete_post( $post_id, true );
 
-		if ( $result && ! empty( $post_data['post_parent'] ) ) {
-			delete_post_meta( (int) $post_data['post_parent'], "__" . (int) $post_data['ID'] ); // Delete any temp stored media values from auto saves.
+		if ( $result && $parent_id ) {
+			delete_post_meta( $parent_id, "__" . $post_id ); // Delete any temp stored media values from auto saves.
 		}
 
 		if ( $result == false ) {
