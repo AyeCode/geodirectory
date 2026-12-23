@@ -2,8 +2,11 @@
 /**
  * A class to get information about countries.
  */
+// Bail if accessed directly. `return`, not `exit`: this file is a composer
+// `autoload.files` entry, so `exit` would terminate any CLI tool that loads
+// vendor/autoload.php. A top-level `return` still halts direct requests.
 if ( ! defined( 'ABSPATH' ) ) {
-	exit;
+	return;
 }
 
 if ( ! class_exists( 'WP_Country_Database' ) ) {
@@ -15,7 +18,7 @@ if ( ! class_exists( 'WP_Country_Database' ) ) {
 	class WP_Country_Database {
 
 
-		public $version = "1.0.4";
+		public $version = "1.0.5";
 		public $db_version = "1.0.2";
 		public $db_version_current;
 		public $db_table;
