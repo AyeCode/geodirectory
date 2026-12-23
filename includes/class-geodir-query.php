@@ -835,11 +835,10 @@ class GeoDir_Query {
 		}
 
 		$cpts = geodir_get_posttypes( 'array' );
+		$post_types = array_keys( $cpts );
 
 		// author saves/favs filter
 		if ( is_author() && ! empty( $wp_query->query['gd_favs'] ) ) {
-			$post_types = array_keys( $cpts );
-
 			$author_id = isset($wp_query->query_vars['author']) ? $wp_query->query_vars['author'] : 0;
 
 			if ( $author_id ) {
@@ -848,13 +847,11 @@ class GeoDir_Query {
 				$user_favs = geodir_get_user_favourites( $author_id );
 
 				if ( empty( $user_favs ) ) {
-					$fav_in = "''"; // blank it so we get no results
+					$where .= " AND 1=2"; // No favourites, so return no results.
 				} else {
-					$fav_in = $user_favs;
 					$prepare_ids = implode( ",", array_fill( 0, count( $user_favs ), '%d' ) );
+					$where      .= $wpdb->prepare( " AND $wpdb->posts.ID IN ($prepare_ids)", $user_favs );
 				}
-
-				$where .= $wpdb->prepare( " AND $wpdb->posts.ID IN ($prepare_ids)", $fav_in );
 
 				// Replace 'post' with GD post types
 				if ( ! isset( $wp_query->query['post_type'] ) ) {
