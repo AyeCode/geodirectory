@@ -915,7 +915,8 @@ class GeoDir_REST_Posts_Controller extends WP_REST_Posts_Controller {
 	 * @return stdClass|WP_Error Post object or WP_Error.
 	 */
 	protected function prepare_item_for_database( $request ) {
-		$prepared_post = (object) $request->get_params();
+		// Strip raw fields that must not be taken from the request.
+		$prepared_post = (object) $this->strip_protected_params( $request->get_params(), $request );
 
 		// Post ID.
 		if ( isset( $request['id'] ) ) {
@@ -1112,6 +1113,54 @@ class GeoDir_REST_Posts_Controller extends WP_REST_Posts_Controller {
 	}
 
 	/**
+	 * Remove raw request params which would bypass the checks done on the schema params.
+	 *
+	 * All request params are passed to wp_insert_post() / wp_update_post(), so raw post fields
+	 * like post_status, post_author, ID & meta_input must not be taken from the request.
+	 *
+	 * @since 2.8.213
+	 *
+	 * @param array           $params  Request params.
+	 * @param WP_REST_Request $request Request object.
+	 * @return array Request params without protected fields.
+	 */
+	protected function strip_protected_params( $params, $request ) {
+		// The post to save is only ever identified by the "id" param checked in the permission callbacks.
+		unset( $params['ID'] );
+
+		if ( current_user_can( 'manage_options' ) ) {
+			return $params;
+		}
+
+		foreach ( array( 'post_type', 'post_parent', 'import_id', 'guid', 'meta_input', 'post_dummy' ) as $key ) {
+			unset( $params[ $key ] );
+		}
+
+		$has_package = isset( $params['package_id'] );
+
+		// Used by GeoDir_Post_Data::strip_protected_fields() to find the post type & its admin use only fields.
+		$params['post_type'] = $this->post_type;
+
+		if ( ! empty( $request['id'] ) ) {
+			$params['ID'] = absint( $request['id'] );
+		}
+
+		$params = GeoDir_Post_Data::strip_protected_fields( $params );
+
+		if ( $has_package && ! isset( $params['package_id'] ) ) {
+			// The package lookup reads the request global before the post data.
+			unset( $_REQUEST['package_id'] );
+
+			// New listing uses the default package, existing listing keeps its package.
+			if ( empty( $request['id'] ) ) {
+				$params['package_id'] = (int) geodir_get_post_package_id( array(), $this->post_type );
+			}
+		}
+
+		return $params;
+	}
+
+	/**
 	 * Determines validity and normalizes the given status parameter.
 	 *
 	 * @since 2.0.0
@@ -1140,6 +1189,9 @@ class GeoDir_REST_Posts_Controller extends WP_REST_Posts_Controller {
 			default:
 				if ( ! get_post_status_object( $post_status ) ) {
 					$post_status = 'draft';
+				} elseif ( ! current_user_can( $post_type->cap->publish_posts ) ) {
+					// Custom statuses like gd-closed are publicly viewable on the listing page.
+					return new WP_Error( 'rest_cannot_publish', __( 'Sorry, you are not allowed to publish posts in this post type.' ), array( 'status' => rest_authorization_required_code() ) );
 				}
 				break;
 		}
