@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GeoDirectory 2.8.212\n"
+"Project-Id-Version: GeoDirectory 2.8.213\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 22:15+0530\n"
-"PO-Revision-Date: 2026-12-16 22:15+0530\n"
+"POT-Creation-Date: 2026-12-23 19:39+0530\n"
+"PO-Revision-Date: 2026-12-23 19:39+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -69,31 +69,31 @@ msgid "Whether to bypass trash and force deletion."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:147
-#: includes/api/class-geodir-rest-posts-controller.php:1934
+#: includes/api/class-geodir-rest-posts-controller.php:1986
 msgid "Limit result set to posts assigned to specific authors."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:155
-#: includes/api/class-geodir-rest-posts-controller.php:1942
+#: includes/api/class-geodir-rest-posts-controller.php:1994
 msgid "Ensure result set excludes posts assigned to specific authors."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:165
-#: includes/api/class-geodir-rest-posts-controller.php:1958
+#: includes/api/class-geodir-rest-posts-controller.php:2010
 msgid ""
 "Limit response to posts published before a given ISO8601 compliant date."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:171
 #: includes/abstracts/abstract-geodir-rest-terms-controller.php:500
-#: includes/api/class-geodir-rest-posts-controller.php:1973
+#: includes/api/class-geodir-rest-posts-controller.php:2025
 #: includes/api/class-geodir-rest-reviews-controller.php:1278
 msgid "Ensure result set excludes specific IDs."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:180
 #: includes/abstracts/abstract-geodir-rest-terms-controller.php:509
-#: includes/api/class-geodir-rest-posts-controller.php:1964
+#: includes/api/class-geodir-rest-posts-controller.php:2016
 #: includes/api/class-geodir-rest-reviews-controller.php:1287
 msgid "Limit result set to specific IDs."
 msgstr ""
@@ -104,7 +104,7 @@ msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:196
 #: includes/abstracts/abstract-geodir-rest-terms-controller.php:519
-#: includes/api/class-geodir-rest-posts-controller.php:1982
+#: includes/api/class-geodir-rest-posts-controller.php:2034
 #: includes/api/class-geodir-rest-reviews-controller.php:1296
 msgid "Offset the result set by a specific number of items."
 msgstr ""
@@ -112,14 +112,14 @@ msgstr ""
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:201
 #: includes/abstracts/abstract-geodir-rest-terms-controller.php:525
 #: includes/api/class-geodir-rest-fields-controller.php:757
-#: includes/api/class-geodir-rest-posts-controller.php:2010
+#: includes/api/class-geodir-rest-posts-controller.php:2062
 #: includes/api/class-geodir-rest-reviews-controller.php:1301
 msgid "Order sort attribute ascending or descending."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:208
 #: includes/api/class-geodir-rest-fields-controller.php:764
-#: includes/api/class-geodir-rest-posts-controller.php:2017
+#: includes/api/class-geodir-rest-posts-controller.php:2069
 #: includes/api/class-geodir-rest-reviews-controller.php:1311
 msgid "Sort collection by object attribute."
 msgstr ""
@@ -129,22 +129,22 @@ msgid "Limit result set to those of particular parent IDs."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:237
-#: includes/api/class-geodir-rest-posts-controller.php:2035
+#: includes/api/class-geodir-rest-posts-controller.php:2087
 msgid "Limit result set to all items except those of a particular parent ID."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:247
-#: includes/api/class-geodir-rest-posts-controller.php:2045
+#: includes/api/class-geodir-rest-posts-controller.php:2097
 msgid "Limit result set to posts with one or more specific slugs."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:257
-#: includes/api/class-geodir-rest-posts-controller.php:1923
+#: includes/api/class-geodir-rest-posts-controller.php:1975
 msgid "Limit result set to posts assigned one or more statuses."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:273
-#: includes/api/class-geodir-rest-posts-controller.php:1902
+#: includes/api/class-geodir-rest-posts-controller.php:1954
 #, php-format
 msgid ""
 "Limit result set to all items that have the specified term assigned in the "
@@ -152,7 +152,7 @@ msgid ""
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:283
-#: includes/api/class-geodir-rest-posts-controller.php:1912
+#: includes/api/class-geodir-rest-posts-controller.php:1964
 #, php-format
 msgid ""
 "Limit result set to all items except those that have the specified term "
@@ -192,14 +192,14 @@ msgstr ""
 #: includes/admin/class-geodir-admin-settings.php:1252
 #: includes/admin/class-geodir-admin-tools.php:976
 #: includes/admin/settings/class-geodir-settings-general.php:845
-#: includes/api/class-geodir-rest-posts-controller.php:2199
+#: includes/api/class-geodir-rest-posts-controller.php:2251
 #: includes/class-geodir-location.php:365
 #: includes/class-geodir-location.php:419 includes/post-functions.php:2724
 msgid "Country"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:853
-#: includes/api/class-geodir-rest-posts-controller.php:2200
+#: includes/api/class-geodir-rest-posts-controller.php:2252
 msgid "Choose a country"
 msgstr ""
 
@@ -207,14 +207,14 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1225
 #: includes/admin/class-geodir-admin-tools.php:977
 #: includes/admin/settings/class-geodir-settings-general.php:835
-#: includes/api/class-geodir-rest-posts-controller.php:2213
+#: includes/api/class-geodir-rest-posts-controller.php:2265
 #: includes/class-geodir-location.php:384
 #: includes/class-geodir-location.php:431 includes/post-functions.php:2713
 msgid "Region"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:862
-#: includes/api/class-geodir-rest-posts-controller.php:2214
+#: includes/api/class-geodir-rest-posts-controller.php:2266
 msgid "Choose a region"
 msgstr ""
 
@@ -222,14 +222,14 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1224
 #: includes/admin/class-geodir-admin-tools.php:978
 #: includes/admin/settings/class-geodir-settings-general.php:825
-#: includes/api/class-geodir-rest-posts-controller.php:2227
+#: includes/api/class-geodir-rest-posts-controller.php:2279
 #: includes/class-geodir-location.php:404
 #: includes/class-geodir-location.php:440 includes/post-functions.php:2702
 msgid "City"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:871
-#: includes/api/class-geodir-rest-posts-controller.php:2228
+#: includes/api/class-geodir-rest-posts-controller.php:2280
 msgid "Choose a city"
 msgstr ""
 
@@ -244,8 +244,8 @@ msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:890
 #: includes/admin/class-geodir-admin-dummy-data.php:1227
-#: includes/api/class-geodir-rest-posts-controller.php:2241
-#: includes/api/class-geodir-rest-posts-controller.php:2242
+#: includes/api/class-geodir-rest-posts-controller.php:2293
+#: includes/api/class-geodir-rest-posts-controller.php:2294
 #: includes/custom-fields/functions.php:687 includes/post-functions.php:2735
 msgid "Zip/Post Code"
 msgstr ""
@@ -253,7 +253,7 @@ msgstr ""
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:899
 #: includes/admin/class-geodir-admin-install.php:335
 #: includes/admin/settings/class-geodir-settings-cpt-tabs.php:515
-#: includes/api/class-geodir-rest-posts-controller.php:2254
+#: includes/api/class-geodir-rest-posts-controller.php:2306
 #: includes/widgets/class-geodir-widget-map.php:66
 #: includes/widgets/class-geodir-widget-map.php:360
 #: includes/widgets/class-geodir-widget-map.php:371
@@ -269,7 +269,7 @@ msgid "Map"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:900
-#: includes/api/class-geodir-rest-posts-controller.php:2255
+#: includes/api/class-geodir-rest-posts-controller.php:2307
 #: includes/custom-fields/input-functions.php:1268 language.php:94
 msgid ""
 "Click on \"Set Address on Map\" and then you can also drag pinpoint to "
@@ -277,14 +277,14 @@ msgid ""
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:907
-#: includes/api/class-geodir-rest-posts-controller.php:2267
+#: includes/api/class-geodir-rest-posts-controller.php:2319
 #: includes/custom-fields/input-functions-aui.php:1590
 #: includes/custom-fields/input-functions.php:1276 language.php:46
 msgid "Address Latitude"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:908
-#: includes/api/class-geodir-rest-posts-controller.php:2268
+#: includes/api/class-geodir-rest-posts-controller.php:2320
 #: includes/custom-fields/input-functions-aui.php:1596
 #: includes/custom-fields/input-functions.php:1280 language.php:95
 msgid ""
@@ -293,14 +293,14 @@ msgid ""
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:917
-#: includes/api/class-geodir-rest-posts-controller.php:2282
+#: includes/api/class-geodir-rest-posts-controller.php:2334
 #: includes/custom-fields/input-functions-aui.php:1621
 #: includes/custom-fields/input-functions.php:1289 language.php:47
 msgid "Address Longitude"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:918
-#: includes/api/class-geodir-rest-posts-controller.php:2283
+#: includes/api/class-geodir-rest-posts-controller.php:2335
 #: includes/custom-fields/input-functions-aui.php:1627
 #: includes/custom-fields/input-functions.php:1297 language.php:96
 msgid ""
@@ -309,59 +309,59 @@ msgid ""
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:929
-#: includes/api/class-geodir-rest-posts-controller.php:2297
+#: includes/api/class-geodir-rest-posts-controller.php:2349
 msgid "Map View"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:939
-#: includes/api/class-geodir-rest-posts-controller.php:2310
+#: includes/api/class-geodir-rest-posts-controller.php:2362
 msgid "Map Zoom"
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:952
-#: includes/api/class-geodir-rest-posts-controller.php:2341
+#: includes/api/class-geodir-rest-posts-controller.php:2393
 msgid "Date for the object, as it exists in the database."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:957
-#: includes/api/class-geodir-rest-posts-controller.php:2346
+#: includes/api/class-geodir-rest-posts-controller.php:2398
 msgid "Date for the object, transformed for display."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:977
-#: includes/api/class-geodir-rest-posts-controller.php:2364
+#: includes/api/class-geodir-rest-posts-controller.php:2416
 msgid "File for the object, as it exists in the database."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:982
-#: includes/api/class-geodir-rest-posts-controller.php:2369
+#: includes/api/class-geodir-rest-posts-controller.php:2421
 msgid "File for the object, transformed for display."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:997
-#: includes/api/class-geodir-rest-posts-controller.php:2385
+#: includes/api/class-geodir-rest-posts-controller.php:2437
 #: includes/api/class-geodir-rest-reviews-controller.php:1135
 msgid "Content for the object, as it exists in the database."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:1002
-#: includes/api/class-geodir-rest-posts-controller.php:2390
+#: includes/api/class-geodir-rest-posts-controller.php:2442
 msgid "Content for the object, transformed for display."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:1015
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:1039
-#: includes/api/class-geodir-rest-posts-controller.php:2321
-#: includes/api/class-geodir-rest-posts-controller.php:2410
-#: includes/api/class-geodir-rest-posts-controller.php:2434
+#: includes/api/class-geodir-rest-posts-controller.php:2373
+#: includes/api/class-geodir-rest-posts-controller.php:2462
+#: includes/api/class-geodir-rest-posts-controller.php:2486
 msgid "Field for the object, as it exists in the database."
 msgstr ""
 
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:1020
 #: includes/abstracts/abstract-geodir-rest-posts-controller.php:1044
-#: includes/api/class-geodir-rest-posts-controller.php:2326
-#: includes/api/class-geodir-rest-posts-controller.php:2415
-#: includes/api/class-geodir-rest-posts-controller.php:2439
+#: includes/api/class-geodir-rest-posts-controller.php:2378
+#: includes/api/class-geodir-rest-posts-controller.php:2467
+#: includes/api/class-geodir-rest-posts-controller.php:2491
 msgid "Field for the object, transformed for display."
 msgstr ""
 
@@ -940,7 +940,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:514
 #: includes/admin/settings/class-geodir-settings-general.php:557
 #: includes/admin/settings/class-geodir-settings-general.php:599
-#: includes/class-geodir-post-data.php:1859 includes/core-functions.php:373
+#: includes/class-geodir-post-data.php:1875 includes/core-functions.php:373
 #: includes/widgets/class-geodir-widget-add-listing.php:329
 #: includes/widgets/class-geodir-widget-az-search.php:45
 #: includes/widgets/class-geodir-widget-az-search.php:94
@@ -1698,7 +1698,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1190
 #: includes/admin/class-geodir-admin-dummy-data.php:1192
 #: includes/admin/class-geodir-admin-dummy-data.php:1201
-#: includes/class-geodir-post-data.php:1865
+#: includes/class-geodir-post-data.php:1881
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1034
 #: includes/widgets/class-geodir-widget-simple-archive.php:427 language.php:59
 #: language.php:179
@@ -1712,7 +1712,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1210
 #: includes/admin/class-geodir-admin-dummy-data.php:1212
 #: includes/admin/class-geodir-admin-dummy-data.php:1222
-#: includes/class-geodir-post-data.php:1862
+#: includes/class-geodir-post-data.php:1878
 #: includes/custom-fields/functions.php:677 includes/post-functions.php:2680
 msgid "Address"
 msgstr ""
@@ -9265,7 +9265,7 @@ msgstr ""
 #: includes/api/class-geodir-rest-fields-controller.php:89
 #: includes/api/class-geodir-rest-markers-controller.php:45
 #: includes/api/class-geodir-rest-posts-controller.php:114
-#: includes/api/class-geodir-rest-posts-controller.php:1584
+#: includes/api/class-geodir-rest-posts-controller.php:1636
 #: includes/api/class-geodir-rest-reviews-controller.php:68
 #: includes/api/class-geodir-rest-reviews-controller.php:1077
 msgid "Unique identifier for the object."
@@ -9627,137 +9627,138 @@ msgstr ""
 msgid "The post cannot be deleted."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1039
+#: includes/api/class-geodir-rest-posts-controller.php:1040
 msgid "Invalid author ID."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1052
+#: includes/api/class-geodir-rest-posts-controller.php:1053
 msgid "A post can not be sticky and have a password."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1056
+#: includes/api/class-geodir-rest-posts-controller.php:1057
 msgid "A sticky post can not be password protected."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1063
+#: includes/api/class-geodir-rest-posts-controller.php:1064
 msgid "A password protected post can not be set to sticky."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1074
+#: includes/api/class-geodir-rest-posts-controller.php:1075
 msgid "Invalid post parent ID."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1131
+#: includes/api/class-geodir-rest-posts-controller.php:1180
 msgid "Sorry, you are not allowed to create private posts in this post type."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1137
+#: includes/api/class-geodir-rest-posts-controller.php:1186
+#: includes/api/class-geodir-rest-posts-controller.php:1194
 msgid "Sorry, you are not allowed to publish posts in this post type."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1167
+#: includes/api/class-geodir-rest-posts-controller.php:1219
 msgid "Invalid featured media ID."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1670
+#: includes/api/class-geodir-rest-posts-controller.php:1722
 #, php-format
 msgid "The terms assigned to the post in the %s taxonomy."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1683
+#: includes/api/class-geodir-rest-posts-controller.php:1735
 msgid "An alphanumeric identifier for the object unique to its type."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1692
+#: includes/api/class-geodir-rest-posts-controller.php:1744
 msgid "Type of Post for the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1699
+#: includes/api/class-geodir-rest-posts-controller.php:1751
 msgid "A named status for the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1707
+#: includes/api/class-geodir-rest-posts-controller.php:1759
 msgid "The ID for the author of the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1713
+#: includes/api/class-geodir-rest-posts-controller.php:1765
 #: includes/api/class-geodir-rest-reviews-controller.php:1148
 msgid "The date the object was published, in the site's timezone."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1720
+#: includes/api/class-geodir-rest-posts-controller.php:1772
 #: includes/api/class-geodir-rest-reviews-controller.php:1154
 msgid "The date the object was published, as GMT."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1727
+#: includes/api/class-geodir-rest-posts-controller.php:1779
 msgid "The date the object was last modified, in the site's timezone."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1735
+#: includes/api/class-geodir-rest-posts-controller.php:1787
 msgid "The date the object was last modified, as GMT."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1744
+#: includes/api/class-geodir-rest-posts-controller.php:1796
 msgid "The ID of the featured media for the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1801
+#: includes/api/class-geodir-rest-posts-controller.php:1853
 #: includes/api/class-geodir-rest-reviews-controller.php:1160
 msgid "URL to the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1810
+#: includes/api/class-geodir-rest-posts-controller.php:1862
 msgid "Whether or not comments are open on the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1816
+#: includes/api/class-geodir-rest-posts-controller.php:1868
 msgid "Whether or not the object can be pinged."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1824
+#: includes/api/class-geodir-rest-posts-controller.php:1876
 msgid "The globally unique identifier for the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1830
+#: includes/api/class-geodir-rest-posts-controller.php:1882
 msgid "GUID for the object, as it exists in the database."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1836
+#: includes/api/class-geodir-rest-posts-controller.php:1888
 msgid "GUID for the object, transformed for display."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1845
+#: includes/api/class-geodir-rest-posts-controller.php:1897
 msgid "A password to protect access to the content and excerpt."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1852
+#: includes/api/class-geodir-rest-posts-controller.php:1904
 #: includes/api/class-geodir-rest-reviews-controller.php:1167
 msgid "The ID for the parent of the object."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:1952
+#: includes/api/class-geodir-rest-posts-controller.php:2004
 msgid "Limit response to posts published after a given ISO8601 compliant date."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:2027
+#: includes/api/class-geodir-rest-posts-controller.php:2079
 msgid "Limit result set to items with particular parent IDs."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:2102
+#: includes/api/class-geodir-rest-posts-controller.php:2154
 msgid "Status is forbidden."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:2454
+#: includes/api/class-geodir-rest-posts-controller.php:2506
 msgid "Default category."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:2455
+#: includes/api/class-geodir-rest-posts-controller.php:2507
 msgid "Select default category."
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:2817
-#: includes/api/class-geodir-rest-posts-controller.php:2878
+#: includes/api/class-geodir-rest-posts-controller.php:2869
+#: includes/api/class-geodir-rest-posts-controller.php:2930
 #: includes/class-geodir-privacy-exporters.php:238
 #: includes/class-geodir-privacy-exporters.php:303
 #: includes/core-functions.php:350
@@ -9777,8 +9778,8 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:2817
-#: includes/api/class-geodir-rest-posts-controller.php:2876
+#: includes/api/class-geodir-rest-posts-controller.php:2869
+#: includes/api/class-geodir-rest-posts-controller.php:2928
 #: includes/class-geodir-privacy-exporters.php:301
 #: includes/custom-fields/input-functions-aui.php:2292
 #: includes/custom-fields/input-functions.php:1810
@@ -9798,7 +9799,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: includes/api/class-geodir-rest-posts-controller.php:2831
+#: includes/api/class-geodir-rest-posts-controller.php:2883
 msgctxt "expire date"
 msgid "Never"
 msgstr ""
@@ -11984,8 +11985,8 @@ msgid "<b>Try making the GeoDirectory permalinks more unique.</b>"
 msgstr ""
 
 #: includes/class-geodir-post-data.php:436
-#: includes/class-geodir-post-data.php:1486
-#: includes/class-geodir-post-data.php:1928
+#: includes/class-geodir-post-data.php:1502
+#: includes/class-geodir-post-data.php:1944
 msgid "Invalid post!"
 msgstr ""
 
@@ -12051,79 +12052,81 @@ msgstr ""
 msgid "Preview Listing"
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1308
-msgid "You do not have permission to delete this post revision."
-msgstr ""
-
-#: includes/class-geodir-post-data.php:1314
+#: includes/class-geodir-post-data.php:1312
+#: includes/class-geodir-post-data.php:1338
 msgid "The requested item is not a valid post revision."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1321
+#: includes/class-geodir-post-data.php:1322
 msgid "The requested post is not a valid post type."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1332
+#: includes/class-geodir-post-data.php:1327
+#: includes/class-geodir-post-data.php:1334
+msgid "You do not have permission to delete this post revision."
+msgstr ""
+
+#: includes/class-geodir-post-data.php:1348
 msgid "Could not delete the post revision."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1421
-#: includes/class-geodir-post-data.php:1847
+#: includes/class-geodir-post-data.php:1437
+#: includes/class-geodir-post-data.php:1863
 msgid "You do not have the privileges to perform this action."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1737
+#: includes/class-geodir-post-data.php:1753
 msgid "User name must have atleast 3 characters."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1739
+#: includes/class-geodir-post-data.php:1755
 msgid "Invalid user email address."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1756
+#: includes/class-geodir-post-data.php:1772
 msgid ""
 "An account is already registered with this email address. Please log in to "
 "submit the listing."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1759
+#: includes/class-geodir-post-data.php:1775
 msgid ""
 "An account is already registered with this username. Please log in to submit "
 "the listing."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1782
+#: includes/class-geodir-post-data.php:1798
 msgid "Something wrong! Fail to register a new user."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1869
+#: includes/class-geodir-post-data.php:1885
 #, php-format
 msgid "%s is empty but is a mandatory field, please check and try again."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1983
+#: includes/class-geodir-post-data.php:1999
 #, php-format
 msgid "Update received, your changes are now live and can be viewed %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1986
+#: includes/class-geodir-post-data.php:2002
 msgid ""
 "Update received, your changes may need to be reviewed before going live."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1993
+#: includes/class-geodir-post-data.php:2009
 #, php-format
 msgid "Post received, your listing is now live and can be viewed %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:1999
+#: includes/class-geodir-post-data.php:2015
 #, php-format
 msgid ""
 "Post received, your listing may need to be reviewed before going live, you "
 "can preview it %shere%s."
 msgstr ""
 
-#: includes/class-geodir-post-data.php:2121
+#: includes/class-geodir-post-data.php:2137
 msgid "Indicates mandatory fields"
 msgstr ""
 

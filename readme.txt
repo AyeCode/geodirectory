@@ -4,7 +4,7 @@ Donate link: https://wpgeodirectory.com
 Tags: business directory, listings, directory plugin, classifieds, directory
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 2.8.212
+Stable tag: 2.8.213
 Requires PHP: 5.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -329,7 +329,7 @@ wp-rankings verification string: [https://wp-rankings.com/plugins/geodirectory](
 
 __WARNING: GDv2 is a significant update over GDv1 and may require manual work, such as adding widgets to sidebars to recreate your current layout. As always, we recommend trying this on a staging site first. [Learn more](https://wpgeodirectory.com/documentation/article/how-tos/upgrading-from-gdv1-to-gdv2/)__
 
-= GeoDirectory v2.8.213 - TBD =
+= GeoDirectory v2.8.213 - 2026-12-23 =
 * Delete revision action could delete a saved listing, not just revisions - FIXED
 * New filter to disable slow native object cache group flush - ADDED
 * Cache entries using group salts now expire after a day and can be customized via filter - CHANGED

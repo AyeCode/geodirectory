@@ -12,7 +12,7 @@
  *
  * @see        https://wpgeodirectory.com/documentation/article/how-tos/customizing-templates/
  * @package    GeoDirectory
- * @version    2.8.212
+ * @version    2.8.213
  *
  * @var string $default_search_button_label The search button label text or font awesome class.
  * @var boolean $fa_class If a font awesome class is being used as the button text.
@@ -142,8 +142,10 @@ if ( ! empty( $tabs_array ) ) {
 <script type="text/javascript">/* <![CDATA[ */
 var hashVal;
 var hashKey = window.location.hash ? window.location.hash.substring(1) : '';
-if (hashKey && hashKey.indexOf('&') === -1 && document.getElementById(hashKey + 'Tab')) {
-	hashVal = '#' + hashKey;
+if (hashKey.indexOf('\x26') === -1) {
+	if (document.getElementById(hashKey + 'Tab')) {
+		hashVal = '#' + hashKey;
+	}
 }
 if (!hashVal) {
 	hashVal = jQuery('dl.geodir-tab-head dd.geodir-tab-active').find('a').attr('data-tab');
@@ -151,8 +153,8 @@ if (!hashVal) {
 jQuery('dl.geodir-tab-head dd').each(function() {
 	/* Get all tabs */
 	var tab = jQuery(this).find('a').attr('data-tab');
-	if (tab && hashVal !== tab) {
-		var tabEl = document.getElementById(tab.replace(/^#/, '') + 'Tab');
+	if (tab !== hashVal) {
+		var tabEl = tab ? document.getElementById(tab.replace(/^#/, '') + 'Tab') : null;
 		if (tabEl) {
 			jQuery(tabEl).hide();
 		}
