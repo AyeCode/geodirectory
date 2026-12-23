@@ -333,6 +333,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 * Delete revision action could delete a saved listing, not just revisions - FIXED
 * New filter to disable slow native object cache group flush - ADDED
 * Cache entries using group salts now expire after a day and can be customized via filter - CHANGED
+* REST API could let public users publish, feature or reassign listings without permission - FIXED/SECURITY
 
 = GeoDirectory v2.8.212 - 2026-12-16 =
 * WP 6.9.1 notice: handle "geodir-fse" was enqueued with dependencies that are not registered - FIXED
