@@ -329,6 +329,10 @@ wp-rankings verification string: [https://wp-rankings.com/plugins/geodirectory](
 
 __WARNING: GDv2 is a significant update over GDv1 and may require manual work, such as adding widgets to sidebars to recreate your current layout. As always, we recommend trying this on a staging site first. [Learn more](https://wpgeodirectory.com/documentation/article/how-tos/upgrading-from-gdv1-to-gdv2/)__
 
+= GeoDirectory v2.8.214 - TBD =
+* Listing preview can open before the latest changes are saved and show old data - FIXED
+* Listing preview shows old data when persistent object cache is active - FIXED
+
 = GeoDirectory v2.8.213 - 2026-12-23 =
 * Delete revision action could delete a saved listing, not just revisions - FIXED
 * New filter to disable slow native object cache group flush - ADDED

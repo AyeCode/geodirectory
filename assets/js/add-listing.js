@@ -110,10 +110,27 @@ jQuery(function($) {
     /**
      * Save the post on preview link click.
      */
-    jQuery(".geodir_preview_button").on("click", function() {
-        geodir_auto_save_post();
+    jQuery(".geodir_preview_button").on("click", function(e) {
+        var url = this.href, target = this.target, saving = geodir_auto_save_post(), win = window;
         $form = jQuery("#geodirectory-add-post");
-        return geodir_validate_submit($form);
+        if (!geodir_validate_submit($form)) {
+            return false;
+        }
+        if (!saving || !url) {
+            return true;
+        }
+        // Open the tab now to prevent popup blocking, but load the preview only after the changes are saved.
+        if (target && target !== '_self') {
+            win = window.open('', target);
+            if (!win) {
+                return true;
+            }
+            win.focus();
+        }
+        e.preventDefault();
+        saving.always(function() {
+            win.location.href = url;
+        });
     });
     /**
      * Save the post via ajax.
@@ -168,7 +185,7 @@ function geodir_auto_save_post() {
     }
     var form_data = geodir_get_form_data();
     form_data += "&action=geodir_auto_save_post&target=auto";
-    jQuery.ajax({
+    return jQuery.ajax({
         type: "POST",
         url: geodir_params.ajax_url,
         data: form_data,
