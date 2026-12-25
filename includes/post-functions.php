@@ -20,17 +20,22 @@
  * @return object|bool Returns full post details as an object. If no details returns false.
  */
 function geodir_get_post_info( $post_id = '', $cached = true ) {
-	// Check for cache
-	$cache = wp_cache_get( "gd_post_" . $post_id, 'gd_post' );
-
-	if ( $cache && $cached ) {
-		return $cache;
-	}
-
 	global $wpdb, $post, $post_info, $preview;
 
 	if ( $post_id == '' && ! empty( $post ) ) {
 		$post_id = $post->ID;
+	}
+
+	// Preview shows the revision, so never use the cached data of the saved listing.
+	$is_preview = $preview && ! empty( $post->ID ) && $post->ID == $post_id;
+
+	if ( ! $is_preview ) {
+		// Check for cache
+		$cache = wp_cache_get( "gd_post_" . $post_id, 'gd_post' );
+
+		if ( $cache && $cached ) {
+			return $cache;
+		}
 	}
 
 	$post_type = get_post_type( $post_id );
@@ -40,8 +45,14 @@ function geodir_get_post_info( $post_id = '', $cached = true ) {
 	}
 
 	// Check if preview
-	if ( $preview && $post->ID == $post_id ) {
+	if ( $is_preview ) {
 		$post_id = GeoDir_Post_Data::get_post_preview_id( $post_id );
+
+		$cache = wp_cache_get( "gd_post_" . $post_id, 'gd_post' );
+
+		if ( $cache && $cached ) {
+			return $cache;
+		}
 	}
 
 	if ( ! geodir_is_gd_post_type( $post_type ) ) {

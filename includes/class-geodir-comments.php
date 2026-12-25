@@ -23,7 +23,7 @@ class GeoDir_Comments {
 		add_filter( 'comment_text', array( __CLASS__, 'wrap_comment_text' ), 40, 2 );
 
 		// Prevent review text from being parsed as shortcodes when the listing content is re-parsed.
-		add_filter( 'comment_text', array( __CLASS__, 'neutralize_comment_shortcodes' ), PHP_INT_MAX, 2 );
+		add_filter( 'get_comment_text', array( __CLASS__, 'neutralize_comment_shortcodes' ), PHP_INT_MAX, 2 );
 		add_filter( 'get_comment_excerpt', array( __CLASS__, 'neutralize_comment_untrusted_content' ), PHP_INT_MAX, 3 );
 		add_filter( 'get_comment_author', array( __CLASS__, 'neutralize_comment_untrusted_content' ), PHP_INT_MAX, 3 );
 		add_filter( 'get_comment_author_url', array( __CLASS__, 'neutralize_comment_untrusted_content' ), PHP_INT_MAX, 3 );
