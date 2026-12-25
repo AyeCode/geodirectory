@@ -1,14 +1,18 @@
 <?php
 /**
- * The template for displaying Comments.
+ * Display Listing Reviews and Comment Form
  *
- * The area of the page that contains both current comments
- * and the comment form.
+ * This template can be overridden by copying it to yourtheme/geodirectory/reviews.php.
  *
- * @since 1.0.0
- * @since 1.5.4 Modified to fix review sorting.
+ * HOWEVER, on occasion GeoDirectory will need to update template files and you
+ * (the theme developer) will need to copy the new files to your theme to
+ * maintain compatibility. We try to do this as little as possible, but it does
+ * happen. When this occurs the version of the template file will be bumped and
+ * the readme will list any important changes.
  *
- * @package GeoDirectory
+ * @see        https://wpgeodirectory.com/documentation/article/how-tos/customizing-templates/
+ * @package    GeoDirectory
+ * @version    2.8.214
  */
 
 /*
@@ -41,8 +45,7 @@ if (post_password_required() || $preview)
         ?>
         <h2 class="comments-title">
             <?php
-            printf(_n('1 Review <span class="r-title-on">on</span> <span class="r-title">&ldquo;%2$s&rdquo;</span>', '%1$s Reviews <span>on</span> <span class="r-title"> &ldquo;%2$s&rdquo;</span>', get_comments_number(), 'geodirectory'),
-                number_format_i18n(get_comments_number()), trim( esc_html( strip_tags( stripslashes( get_the_title() ) ) ) ));
+            printf( _n( '1 Review <span class="r-title-on">on</span> <span class="r-title">&ldquo;%2$s&rdquo;</span>', '%1$s Reviews <span>on</span> <span class="r-title"> &ldquo;%2$s&rdquo;</span>', get_comments_number(), 'geodirectory' ), number_format_i18n(get_comments_number() ), geodir_neutralize_untrusted_content( esc_html( wp_strip_all_tags( get_the_title() ) ) ) );
             ?>
         </h2>
 

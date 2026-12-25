@@ -332,6 +332,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 = GeoDirectory v2.8.214 - TBD =
 * Listing preview can open before the latest changes are saved and show old data - FIXED
 * Listing preview shows old data when persistent object cache is active - FIXED
+* Listing title in reviews could be parsed as shortcodes - FIXED/SECURITY
 
 = GeoDirectory v2.8.213 - 2026-12-23 =
 * Delete revision action could delete a saved listing, not just revisions - FIXED
