@@ -817,7 +817,6 @@ class GeoDir_Admin_Import_Export {
 					$chunk_file_paths[] = array(
 						'i' => $j . '.',
 						'u' => $file_url,
-						'n' => $chunk_file_name,
 						's' => size_format( filesize( $file_path ), 2 )
 					);
 				}
@@ -1137,7 +1136,6 @@ class GeoDir_Admin_Import_Export {
 					$chunk_file_paths[] = array(
 						'i' => $j . '.',
 						'u' => $file_url,
-						'n' => $chunk_file_name,
 						's' => size_format( filesize( $file_path ), 2 )
 					);
 				}
@@ -2199,7 +2197,6 @@ class GeoDir_Admin_Import_Export {
 					$chunk_file_paths[] = array(
 						'i' => $j . '.',
 						'u' => $file_url,
-						'n' => $chunk_file_name,
 						's' => size_format( filesize( $file_path ), 2 )
 					);
 				}
