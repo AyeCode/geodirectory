@@ -771,6 +771,8 @@ class GeoDir_AJAX {
 
 		$result = GeoDir_Admin_Import_Export::start_import_export();
 
+		GeoDir_Admin_Import_Export::maybe_delete_import_file( $result );
+
 		if(is_wp_error( $result ) ){
 			wp_send_json_error( $result->get_error_message() );
 		}elseif(isset($result['error']) && !empty($result['error'])){

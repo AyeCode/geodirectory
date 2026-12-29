@@ -357,6 +357,19 @@ if ( ! class_exists( 'GeoDirectory' ) ) :
 			register_deactivation_hook( __FILE__, array( $this, 'on_deactivate' ) );
 
 			add_action( 'init', array( $this, 'init' ), 0 );
+			add_action( 'admin_init', array( $this, 'schedule_import_export_cleanup' ) );
+			add_action( 'geodir_import_export_cleanup', array( 'GeoDir_Admin_Import_Export', 'delete_expired_files' ) );
+		}
+
+		/**
+		 * Schedule the cleanup of old import/export files.
+		 *
+		 * @since 2.8.214
+		 */
+		public function schedule_import_export_cleanup() {
+			if ( ! wp_next_scheduled( 'geodir_import_export_cleanup' ) ) {
+				wp_schedule_event( time(), 'hourly', 'geodir_import_export_cleanup' );
+			}
 		}
 
 		/**
@@ -393,6 +406,8 @@ if ( ! class_exists( 'GeoDirectory' ) ) :
 			if ( ! defined( 'GEODIR_DEACTIVATING' ) ) {
 				define( 'GEODIR_DEACTIVATING', true );
 			}
+
+			wp_clear_scheduled_hook( 'geodir_import_export_cleanup' );
 
 			// Delete Fast AJAX mu-plugin file.
 			if ( is_file( WPMU_PLUGIN_DIR . '/geodir-fast-ajax.php' ) && file_exists( WPMU_PLUGIN_DIR . '/geodir-fast-ajax.php' ) ) {
