@@ -35,6 +35,13 @@ class GeoDir_Fast_AJAX {
 			return;
 		}
 
+		// REST API write requests need the captcha & security plugins. AJAX actions & read requests (eg: map markers) are not affected.
+		if ( ! defined( 'DOING_AJAX' ) && ( empty( $_REQUEST['action'] ) || ! is_string( $_REQUEST['action'] ) || ! preg_match( '/^[\w\-]+$/', $_REQUEST['action'] ) ) ) {
+			if ( empty( $_SERVER['REQUEST_METHOD'] ) || $_SERVER['REQUEST_METHOD'] !== 'GET' || isset( $_GET['_method'] ) || isset( $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ) ) {
+				return;
+			}
+		}
+
 		if ( ! empty( $_REQUEST['gd-ajax'] ) ) {
 			self::define_ajax();
 
