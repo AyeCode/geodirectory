@@ -1422,6 +1422,11 @@ class GeoDir_Media {
 		$upload['path']   = $upload['basedir'] . $upload['subdir'];
 		$upload['url']    = $upload['baseurl'] . $upload['subdir'];
 
+		// Keep import files private, the importer only needs the file name from the url.
+		if ( empty( $_POST['post_id'] ) && ! empty( $_POST['imgid'] ) && is_string( $_POST['imgid'] ) && strpos( $_POST['imgid'], 'gd_im_' ) === 0 && current_user_can( 'manage_options' ) ) {
+			$upload['path'] = GeoDir_Admin_Import_Export::get_private_dir( $upload['basedir'] );
+		}
+
 		return $upload;
 	}
 

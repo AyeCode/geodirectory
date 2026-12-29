@@ -334,6 +334,7 @@ __WARNING: GDv2 is a significant update over GDv1 and may require manual work, s
 * Listing preview shows old data when persistent object cache is active - FIXED
 * Listing title in reviews could be parsed as shortcodes - FIXED/SECURITY
 * Fast AJAX could skip captcha and security plugins on some requests - FIXED/SECURITY
+* Import/export files could be accessed via direct link and were never deleted - FIXED/SECURITY
 
 = GeoDirectory v2.8.213 - 2026-12-23 =
 * Delete revision action could delete a saved listing, not just revisions - FIXED

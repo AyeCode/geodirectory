@@ -18,6 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class GeoDir_Admin_Import_Export {
 
+	/**
+	 * Whether the last row of the import CSV file has been read.
+	 *
+	 * @since 2.8.214
+	 *
+	 * @var bool
+	 */
+	public static $csv_completed = false;
+
     /**
      * Start import export.
      *
@@ -79,9 +88,8 @@ class GeoDir_Admin_Import_Export {
 			}
 		}
 
-		if ( $wp_filesystem->is_dir( $csv_file_dir ) && ! $wp_filesystem->exists( $csv_file_dir . '/index.php' ) ) {
-			$wp_filesystem->copy( GEODIRECTORY_PLUGIN_DIR . 'assets/index.php', $csv_file_dir . '/index.php' );
-		}
+		// Remove old files even if WP-Cron is not running.
+		self::delete_expired_files();
 
 		switch ( $task ) {
 			case "prepare_import":
@@ -92,6 +100,9 @@ class GeoDir_Admin_Import_Export {
 				break;
 			case "export_posts":
 				return self::export_posts();
+				break;
+			case "download_export":
+				self::download_export();
 				break;
 			case "export_cats":
 				return self::export_categories();
@@ -221,15 +232,13 @@ class GeoDir_Admin_Import_Export {
 	public static function validate_csv() {
 		global $wp_filesystem;
 
-		$json        = array();
-		$uploads     = wp_upload_dir();
-		$uploads_dir = $uploads['basedir'];
+		$json = array();
 
 		$csv_file = isset( $_POST['_file'] ) && is_scalar( $_POST['_file'] ) ? (string) $_POST['_file'] : '';
 
 		$csv_file_arr = explode( '/', $csv_file );
 		$csv_filename = end( $csv_file_arr );
-		$target_path  = $uploads_dir . '/geodir_temp/' . $csv_filename;
+		$target_path  = self::import_export_cache_path( false ) . '/' . $csv_filename;
 
 
 		$json['file']  = $csv_file;
@@ -392,11 +401,11 @@ class GeoDir_Admin_Import_Export {
 	 */
 	public static function get_csv_rows( $row = 0, $count = 0 ) {
 		$csv_file     = isset( $_POST['_file'] ) && is_scalar( $_POST['_file'] ) ? (string) $_POST['_file'] : '';
-		$uploads      = wp_upload_dir();
-		$uploads_dir  = $uploads['basedir'];
 		$csv_file_arr = explode( '/', $csv_file );
 		$csv_filename = end( $csv_file_arr );
-		$target_path  = $uploads_dir . '/geodir_temp/' . $csv_filename;
+		$target_path  = self::import_export_cache_path( false ) . '/' . $csv_filename;
+
+		self::$csv_completed = false;
 
 		$file   = array();
 		$lc_all = setlocale( LC_ALL, '0' ); // Fix issue of fgetcsv ignores special characters when they are at the beginning of line
@@ -456,6 +465,9 @@ class GeoDir_Admin_Import_Export {
 					$l ++;
 				}
 			}
+
+			// No more rows left to import.
+			self::$csv_completed = $data === false;
 
 			fclose( $handle );
 		}
@@ -805,6 +817,7 @@ class GeoDir_Admin_Import_Export {
 					$chunk_file_paths[] = array(
 						'i' => $j . '.',
 						'u' => $file_url,
+						'n' => $chunk_file_name,
 						's' => size_format( filesize( $file_path ), 2 )
 					);
 				}
@@ -1124,6 +1137,7 @@ class GeoDir_Admin_Import_Export {
 					$chunk_file_paths[] = array(
 						'i' => $j . '.',
 						'u' => $file_url,
+						'n' => $chunk_file_name,
 						's' => size_format( filesize( $file_path ), 2 )
 					);
 				}
@@ -1707,11 +1721,9 @@ class GeoDir_Admin_Import_Export {
 		}
 
 		$json          = array();
-		$uploads       = wp_upload_dir();
-		$uploads_dir   = $uploads['basedir'];
 		$json_file_arr = explode( '/', $json_file );
 		$json_filename = end( $json_file_arr );
-		$target_path   = $uploads_dir . '/geodir_temp/' . $json_filename;
+		$target_path   = self::import_export_cache_path( false ) . '/' . $json_filename;
 
 		if ( $json_file && ! empty( $wp_filesystem ) && $wp_filesystem->is_file( $target_path ) && $wp_filesystem->exists( $target_path ) ) {
 			add_filter( 'upload_mimes', array(
@@ -1790,13 +1802,120 @@ class GeoDir_Admin_Import_Export {
 	/**
 	 * Get the path of cache directory.
 	 *
-	 * @param  bool $relative True for relative path & False for absolute path.
-	 * @return string Path to the cache directory.
+	 * @since 2.8.214 Private directory, the files can be downloaded by admins only.
+	 *
+	 * @param  bool $relative True for the download URL base & False for absolute path.
+	 * @return string Download URL base or path to the cache directory.
 	 */
 	public static function import_export_cache_path( $relative = true ) {
-		$upload_dir = wp_upload_dir();
+		if ( $relative ) {
+			// "/{file name}" is appended to it.
+			return admin_url( 'admin-ajax.php?action=geodir_import_export&task=download_export&_nonce=' . wp_create_nonce( 'geodir_import_export_nonce' ) . '&_file=' );
+		}
 
-		return $relative ? $upload_dir['baseurl'] . '/cache' : $upload_dir['basedir'] . '/cache';
+		$upload_dir = wp_upload_dir( null, false );
+
+		return self::get_private_dir( $upload_dir['basedir'] );
+	}
+
+	/**
+	 * Get the private directory for import/export files, created if it does not exist.
+	 *
+	 * The name is not guessable because some servers (e.g. Nginx) ignore .htaccess.
+	 *
+	 * @since 2.8.214
+	 *
+	 * @param string $basedir Uploads base directory.
+	 * @return string Directory path.
+	 */
+	public static function get_private_dir( $basedir ) {
+		$parent = $basedir . '/geodir_temp';
+		$dir    = $parent . '/' . wp_hash( 'geodir_import_export' );
+
+		if ( wp_mkdir_p( $dir ) && ! file_exists( $dir . '/.htaccess' ) ) {
+			@file_put_contents( $dir . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n" );
+			@copy( GEODIRECTORY_PLUGIN_DIR . 'assets/index.php', $dir . '/index.php' );
+
+			// Prevent directory listing from showing the private directory name.
+			if ( ! file_exists( $parent . '/index.php' ) ) {
+				@copy( GEODIRECTORY_PLUGIN_DIR . 'assets/index.php', $parent . '/index.php' );
+			}
+		}
+
+		return $dir;
+	}
+
+	/**
+	 * Download an export file. Nonce & capability are checked in GeoDir_Ajax::import_export().
+	 *
+	 * @since 2.8.214
+	 */
+	public static function download_export() {
+		$name = isset( $_GET['_file'] ) && is_string( $_GET['_file'] ) ? wp_basename( wp_unslash( $_GET['_file'] ) ) : '';
+		$file = self::import_export_cache_path( false ) . '/' . $name;
+
+		if ( ! preg_match( '/^[\w\-]+\.csv$/', $name ) || ! is_file( $file ) ) {
+			wp_die( esc_html__( 'This file does not exist anymore. Please run the export again.', 'geodirectory' ), '', array( 'response' => 404 ) );
+		}
+
+		while ( ob_get_level() > 0 && @ob_end_clean() ) {
+			continue;
+		}
+
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="' . $name . '"' );
+		header( 'X-Content-Type-Options: nosniff' );
+		readfile( $file );
+		exit;
+	}
+
+	/**
+	 * Delete the uploaded import file when it is not needed anymore.
+	 *
+	 * @since 2.8.214
+	 *
+	 * @param mixed $result Import request result.
+	 */
+	public static function maybe_delete_import_file( $result ) {
+		$task = isset( $_POST['task'] ) && is_string( $_POST['task'] ) ? $_POST['task'] : '';
+		$name = isset( $_POST['_file'] ) && is_string( $_POST['_file'] ) ? wp_basename( wp_unslash( $_POST['_file'] ) ) : '';
+		$file = self::import_export_cache_path( false ) . '/' . $name;
+
+		if ( ! preg_match( '/\.(csv|json)$/i', $name ) || ! is_file( $file ) ) {
+			return;
+		}
+
+		if ( $task === 'import_settings' || self::$csv_completed || ( $task === 'prepare_import' && ( is_wp_error( $result ) || ! empty( $result['error'] ) ) ) ) {
+			wp_delete_file( $file );
+		} else {
+			@touch( $file ); // Import is still running.
+		}
+	}
+
+	/**
+	 * Delete import/export files older than a day, including files from the previously used directories.
+	 *
+	 * @since 2.8.214
+	 */
+	public static function delete_expired_files() {
+		$upload_dir = wp_upload_dir( null, false );
+		$basedir    = $upload_dir['basedir'];
+
+		// The uploads/cache directory can be used by other plugins, so match GeoDirectory file names only.
+		$patterns = array(
+			'/geodir_temp/*/*' => '/\.(csv|json)$/i',
+			'/geodir_temp/*'   => '/\.(csv|json)$/i',
+			'/cache/*'         => '/^(gd|geodir)_[\w\-]+\.csv$/',
+		);
+
+		foreach ( $patterns as $path => $regex ) {
+			foreach ( (array) glob( $basedir . $path ) as $file ) {
+				if ( $file && preg_match( $regex, basename( $file ) ) && is_file( $file ) && filemtime( $file ) < time() - DAY_IN_SECONDS ) {
+					wp_delete_file( $file );
+				}
+			}
+		}
 	}
 
 	/**
@@ -2080,6 +2199,7 @@ class GeoDir_Admin_Import_Export {
 					$chunk_file_paths[] = array(
 						'i' => $j . '.',
 						'u' => $file_url,
+						'n' => $chunk_file_name,
 						's' => size_format( filesize( $file_path ), 2 )
 					);
 				}
