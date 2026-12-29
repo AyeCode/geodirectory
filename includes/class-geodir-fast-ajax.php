@@ -30,6 +30,11 @@ class GeoDir_Fast_AJAX {
 			return;
 		}
 
+		// Run on admin-ajax.php & index.php (REST API) only, never on wp-login.php, wp-comments-post.php etc.
+		if ( ! defined( 'DOING_AJAX' ) && ! defined( 'WP_USE_THEMES' ) ) {
+			return;
+		}
+
 		if ( ! empty( $_REQUEST['gd-ajax'] ) ) {
 			self::define_ajax();
 
@@ -84,6 +89,11 @@ class GeoDir_Fast_AJAX {
 	 */
 	public static function do_gd_ajax() {
 		$action = ! empty( $_REQUEST['action'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['action'] ) ) : '';
+
+		// Listing save needs the captcha plugins, which are not loaded here.
+		if ( $action === 'geodir_save_post' ) {
+			wp_die( -1, 403 );
+		}
 
 		if ( $action ) {
 			// Reload translations if other plugins (eg: TranslatePress) changed the request's language after they were loaded.
