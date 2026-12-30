@@ -1,9 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: GeoDirectory 2.8.213\n"
+"Project-Id-Version: GeoDirectory 2.8.214\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 19:39+0530\n"
-"PO-Revision-Date: 2026-12-23 19:39+0530\n"
+"POT-Creation-Date: 2026-12-30 19:37+0530\n"
+"PO-Revision-Date: 2026-12-30 19:37+0530\n"
 "Last-Translator: \n"
 "Language-Team: AyeCode Ltd <contact@ayecode.io>\n"
 "Language: en_US\n"
@@ -194,7 +194,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:845
 #: includes/api/class-geodir-rest-posts-controller.php:2251
 #: includes/class-geodir-location.php:365
-#: includes/class-geodir-location.php:419 includes/post-functions.php:2724
+#: includes/class-geodir-location.php:419 includes/post-functions.php:2735
 msgid "Country"
 msgstr ""
 
@@ -209,7 +209,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:835
 #: includes/api/class-geodir-rest-posts-controller.php:2265
 #: includes/class-geodir-location.php:384
-#: includes/class-geodir-location.php:431 includes/post-functions.php:2713
+#: includes/class-geodir-location.php:431 includes/post-functions.php:2724
 msgid "Region"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 #: includes/admin/settings/class-geodir-settings-general.php:825
 #: includes/api/class-geodir-rest-posts-controller.php:2279
 #: includes/class-geodir-location.php:404
-#: includes/class-geodir-location.php:440 includes/post-functions.php:2702
+#: includes/class-geodir-location.php:440 includes/post-functions.php:2713
 msgid "City"
 msgstr ""
 
@@ -246,7 +246,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1227
 #: includes/api/class-geodir-rest-posts-controller.php:2293
 #: includes/api/class-geodir-rest-posts-controller.php:2294
-#: includes/custom-fields/functions.php:687 includes/post-functions.php:2735
+#: includes/custom-fields/functions.php:687 includes/post-functions.php:2746
 msgid "Zip/Post Code"
 msgstr ""
 
@@ -1386,7 +1386,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-conditional-fields.php:258
 #: includes/class-geodir-privacy-exporters.php:344
 #: includes/custom-fields/input-functions-aui.php:1992
-#: includes/post-functions.php:1371 includes/post-functions.php:2506
+#: includes/post-functions.php:1382 includes/post-functions.php:2517
 #: includes/widgets/class-geodir-widget-dynamic-content.php:429
 #: includes/widgets/class-geodir-widget-dynamic-content.php:495
 #: includes/widgets/class-geodir-widget-dynamic-content.php:520
@@ -1713,7 +1713,7 @@ msgstr ""
 #: includes/admin/class-geodir-admin-dummy-data.php:1212
 #: includes/admin/class-geodir-admin-dummy-data.php:1222
 #: includes/class-geodir-post-data.php:1878
-#: includes/custom-fields/functions.php:677 includes/post-functions.php:2680
+#: includes/custom-fields/functions.php:677 includes/post-functions.php:2691
 msgid "Address"
 msgstr ""
 
@@ -1895,156 +1895,160 @@ msgstr ""
 msgid "Official extensions"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:41
+#: includes/admin/class-geodir-admin-import-export.php:50
 msgid "You don't have permission to do this."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:57
+#: includes/admin/class-geodir-admin-import-export.php:66
 msgid "No task is set"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:69
+#: includes/admin/class-geodir-admin-import-export.php:78
 #, php-format
 msgid "Filesystem ERROR: %s"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:71
+#: includes/admin/class-geodir-admin-import-export.php:80
 msgid "There was a problem accessing the filesystem."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:78
+#: includes/admin/class-geodir-admin-import-export.php:87
 msgid ""
 "ERROR: Could not create cache directory. This is usually due to inconsistent "
 "file permissions."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:112
-#: includes/admin/class-geodir-admin-import-export.php:119
-#: includes/admin/class-geodir-admin-import-export.php:126
-#: includes/admin/class-geodir-admin-import-export.php:148
+#: includes/admin/class-geodir-admin-import-export.php:123
+#: includes/admin/class-geodir-admin-import-export.php:130
+#: includes/admin/class-geodir-admin-import-export.php:137
+#: includes/admin/class-geodir-admin-import-export.php:159
 msgid "Your favorite color is neither red, blue, nor green!"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:236
+#: includes/admin/class-geodir-admin-import-export.php:245
 msgid "The uploaded file is not a valid csv file. Please try again."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:272
-#: includes/admin/class-geodir-admin-import-export.php:370
-#: includes/admin/class-geodir-admin-import-export.php:1374
-#: includes/admin/class-geodir-admin-import-export.php:2204
+#: includes/admin/class-geodir-admin-import-export.php:281
+#: includes/admin/class-geodir-admin-import-export.php:379
+#: includes/admin/class-geodir-admin-import-export.php:1386
+#: includes/admin/class-geodir-admin-import-export.php:2321
 msgid "No data found in csv file."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:307
+#: includes/admin/class-geodir-admin-import-export.php:316
 #, php-format
 msgid "GD IMPORT LISTING [ROW %d]:"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:341
-#: includes/admin/class-geodir-admin-import-export.php:353
+#: includes/admin/class-geodir-admin-import-export.php:350
+#: includes/admin/class-geodir-admin-import-export.php:362
 msgid "Could not save the listing."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:342
-#: includes/admin/class-geodir-admin-import-export.php:354
-#: includes/admin/class-geodir-admin-import-export.php:366
+#: includes/admin/class-geodir-admin-import-export.php:351
+#: includes/admin/class-geodir-admin-import-export.php:363
+#: includes/admin/class-geodir-admin-import-export.php:375
 #, php-format
 msgid "Row %d Error: %s"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:506
+#: includes/admin/class-geodir-admin-import-export.php:518
 #, php-format
 msgid "Invalid post type - %s"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:509
+#: includes/admin/class-geodir-admin-import-export.php:521
 msgid "Post type missing"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:514
+#: includes/admin/class-geodir-admin-import-export.php:526
 msgid "Title missing"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:576
+#: includes/admin/class-geodir-admin-import-export.php:588
 msgid "Address city, region or country missing"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:614
+#: includes/admin/class-geodir-admin-import-export.php:626
 #: includes/location-functions.php:869
 msgid "Failed to retrieve GPS data from a address using API."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:638
+#: includes/admin/class-geodir-admin-import-export.php:650
 msgid "Not enough GPS info for address."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:661
-#: includes/admin/class-geodir-admin-import-export.php:679
+#: includes/admin/class-geodir-admin-import-export.php:673
+#: includes/admin/class-geodir-admin-import-export.php:691
 #: includes/location-functions.php:978 includes/location-functions.php:1003
 msgid "Failed to reach Google geocode server."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:676
+#: includes/admin/class-geodir-admin-import-export.php:688
 #: includes/location-functions.php:1001
 #, php-format
 msgid "Google geocode failed: %s"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:774
-#: includes/admin/class-geodir-admin-import-export.php:1093
-#: includes/admin/class-geodir-admin-import-export.php:2047
+#: includes/admin/class-geodir-admin-import-export.php:786
+#: includes/admin/class-geodir-admin-import-export.php:1105
+#: includes/admin/class-geodir-admin-import-export.php:2164
 #: includes/admin/settings/class-geodir-settings-import-export.php:903
 msgid "No records to export."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:820
-#: includes/admin/class-geodir-admin-import-export.php:1135
-#: includes/admin/class-geodir-admin-import-export.php:2091
+#: includes/admin/class-geodir-admin-import-export.php:832
+#: includes/admin/class-geodir-admin-import-export.php:1147
+#: includes/admin/class-geodir-admin-import-export.php:2208
 msgid ""
 "ERROR: Could not create csv file. This is usually due to inconsistent file "
 "permissions."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:1679
+#: includes/admin/class-geodir-admin-import-export.php:1691
 msgid "json file is not valid."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:1681
+#: includes/admin/class-geodir-admin-import-export.php:1693
 msgid "json file is empty."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:1693
+#: includes/admin/class-geodir-admin-import-export.php:1705
 msgid "Settings updated."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:2122
+#: includes/admin/class-geodir-admin-import-export.php:1856
+msgid "This file does not exist anymore. Please run the export again."
+msgstr ""
+
+#: includes/admin/class-geodir-admin-import-export.php:2239
 #, php-format
 msgid "GD IMPORT REVIEW [ROW %d]:"
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:2130
+#: includes/admin/class-geodir-admin-import-export.php:2247
 msgid "data is empty."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:2143
+#: includes/admin/class-geodir-admin-import-export.php:2260
 msgid "invalid comment content."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:2147
+#: includes/admin/class-geodir-admin-import-export.php:2264
 msgid "invalid comment post ID."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:2151
+#: includes/admin/class-geodir-admin-import-export.php:2268
 msgid "invalid user details(user id or author name, author email)."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:2155
+#: includes/admin/class-geodir-admin-import-export.php:2272
 msgid "invalid rating."
 msgstr ""
 
-#: includes/admin/class-geodir-admin-import-export.php:2181
-#: includes/admin/class-geodir-admin-import-export.php:2198
+#: includes/admin/class-geodir-admin-import-export.php:2298
+#: includes/admin/class-geodir-admin-import-export.php:2315
 msgid "invalid data."
 msgstr ""
 
@@ -2226,7 +2230,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-menus.php:147
 #: includes/admin/views/html-admin-settings-import-export-reviews.php:300
-#: includes/post-functions.php:2605
+#: includes/post-functions.php:2616
 msgid "Status"
 msgstr ""
 
@@ -2503,7 +2507,7 @@ msgstr ""
 
 #: includes/admin/class-geodir-admin-post-view.php:310
 #: includes/admin/views/html-keys-edit.php:12
-#: includes/class-geodir-ajax.php:1408 includes/user-functions.php:217
+#: includes/class-geodir-ajax.php:1410 includes/user-functions.php:217
 #, php-format
 msgid "%1$s (#%2$s &ndash; %3$s)"
 msgstr ""
@@ -2682,7 +2686,7 @@ msgid "Unpublished"
 msgstr ""
 
 #: includes/admin/class-geodir-admin-report-post-list-table.php:773
-#: includes/post-functions.php:2549 includes/post-functions.php:2560
+#: includes/post-functions.php:2560 includes/post-functions.php:2571
 #: includes/widgets/class-geodir-widget-author-actions.php:364
 msgid "Published"
 msgstr ""
@@ -3671,7 +3675,7 @@ msgstr ""
 #: includes/admin/views/html-admin-settings-import-export-categories.php:211
 #: includes/admin/views/html-admin-settings-import-export-listings.php:197
 #: includes/admin/views/html-admin-settings-import-export-reviews.php:193
-#: includes/core-functions.php:1120 includes/post-functions.php:2539
+#: includes/core-functions.php:1120 includes/post-functions.php:2550
 #: includes/widgets/class-geodir-widget-dynamic-content.php:524
 #: language.php:178 templates/bootstrap/map/filter-cpt.php:24
 msgid "Post Type"
@@ -8960,7 +8964,7 @@ msgid "Generate API key"
 msgstr ""
 
 #: includes/admin/views/html-keys-edit.php:127
-#: includes/class-geodir-ajax.php:1343
+#: includes/class-geodir-ajax.php:1345
 msgid "Revoke key"
 msgstr ""
 
@@ -10593,8 +10597,8 @@ msgstr ""
 msgid "Your recently viewed listings will show here."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:475 includes/class-geodir-ajax.php:1211
-#: includes/class-geodir-ajax.php:1244
+#: includes/class-geodir-ajax.php:475 includes/class-geodir-ajax.php:1213
+#: includes/class-geodir-ajax.php:1246
 msgid "No tabs provided."
 msgstr ""
 
@@ -10606,8 +10610,8 @@ msgstr ""
 msgid "Invalid request."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:569 includes/class-geodir-ajax.php:1593
-#: includes/class-geodir-ajax.php:1597 includes/class-geodir-ajax.php:1642
+#: includes/class-geodir-ajax.php:569 includes/class-geodir-ajax.php:1595
+#: includes/class-geodir-ajax.php:1599 includes/class-geodir-ajax.php:1644
 #: includes/class-geodir-report-post.php:425
 msgid "Invalid post."
 msgstr ""
@@ -10620,63 +10624,63 @@ msgstr ""
 msgid "You have successfully deleted the Listing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:871
+#: includes/class-geodir-ajax.php:873
 #: includes/class-geodir-frontend-scripts.php:905
-#: includes/post-functions.php:491 language.php:85
+#: includes/post-functions.php:502 language.php:85
 msgid "Unfavorite"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:876
+#: includes/class-geodir-ajax.php:878
 #: includes/class-geodir-frontend-scripts.php:903
-#: includes/post-functions.php:471
+#: includes/post-functions.php:482
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:1033
 #: includes/widgets/class-geodir-widget-simple-archive.php:426 language.php:82
 msgid "Favorite"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:883 includes/class-geodir-ajax.php:886
+#: includes/class-geodir-ajax.php:885 includes/class-geodir-ajax.php:888
 msgid "Action failed."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:995
+#: includes/class-geodir-ajax.php:997
 msgid "Invalid post type"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1277
+#: includes/class-geodir-ajax.php:1279
 msgid "Description is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1280
+#: includes/class-geodir-ajax.php:1282
 msgid "User is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1283
+#: includes/class-geodir-ajax.php:1285
 msgid "Permissions is missing."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1312
+#: includes/class-geodir-ajax.php:1314
 msgid "API Key updated successfully."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1342
+#: includes/class-geodir-ajax.php:1344
 msgid ""
 "API Key generated successfully. Make sure to copy your new keys now as the "
 "secret key will be hidden once you leave this page."
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1416
+#: includes/class-geodir-ajax.php:1418
 #, php-format
 msgctxt "Display Name (#ID)"
 msgid "%1$s (#%2$s)"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1635
+#: includes/class-geodir-ajax.php:1637
 #: includes/widgets/class-geodir-widget-report-post.php:52
 #: includes/widgets/class-geodir-widget-report-post.php:258
 msgid "Report Post"
 msgstr ""
 
-#: includes/class-geodir-ajax.php:1651
+#: includes/class-geodir-ajax.php:1653
 #: includes/class-geodir-report-post.php:429
 msgid "You can' report this post."
 msgstr ""
@@ -10735,7 +10739,7 @@ msgstr ""
 msgid "You do not have permission to access this page"
 msgstr ""
 
-#: includes/class-geodir-auth.php:402 includes/class-geodir-media.php:1481
+#: includes/class-geodir-auth.php:402 includes/class-geodir-media.php:1486
 #, php-format
 msgid "Error: %s."
 msgstr ""
@@ -11026,7 +11030,7 @@ msgid "Enter your review comments here (required)..."
 msgstr ""
 
 #: includes/class-geodir-comments.php:74 includes/core-functions.php:281
-#: includes/core-functions.php:327 templates/reviews.php:115
+#: includes/core-functions.php:327 templates/reviews.php:118
 msgid "Review text"
 msgstr ""
 
@@ -11048,12 +11052,12 @@ msgid "Your email address will not be published."
 msgstr ""
 
 #: includes/class-geodir-comments.php:153 includes/core-functions.php:324
-#: templates/reviews.php:113
+#: templates/reviews.php:116
 msgid "Leave a Review"
 msgstr ""
 
 #: includes/class-geodir-comments.php:157 includes/core-functions.php:280
-#: includes/core-functions.php:322 templates/reviews.php:114
+#: includes/core-functions.php:322 templates/reviews.php:117
 msgid "Post Review"
 msgstr ""
 
@@ -11607,7 +11611,7 @@ msgstr ""
 msgid "Email from GeoDirectory plugin failed to send"
 msgstr ""
 
-#: includes/class-geodir-email.php:1188 includes/post-functions.php:2593
+#: includes/class-geodir-email.php:1188 includes/post-functions.php:2604
 #: includes/widgets/class-geodir-widget-simple-archive-item.php:279
 msgid "Author"
 msgstr ""
@@ -11663,12 +11667,12 @@ msgid "Location detection not supported in browser"
 msgstr ""
 
 #: includes/class-geodir-frontend-scripts.php:902
-#: includes/post-functions.php:461 language.php:88
+#: includes/post-functions.php:472 language.php:88
 msgid "Add to Favorites"
 msgstr ""
 
 #: includes/class-geodir-frontend-scripts.php:904
-#: includes/post-functions.php:481 language.php:89
+#: includes/post-functions.php:492 language.php:89
 msgid "Remove from Favorites"
 msgstr ""
 
@@ -11920,41 +11924,41 @@ msgstr ""
 msgid "Could not create Temporary file."
 msgstr ""
 
-#: includes/class-geodir-media.php:1469
+#: includes/class-geodir-media.php:1474
 #, php-format
 msgid "Invalid URL %s."
 msgstr ""
 
-#: includes/class-geodir-media.php:1481 includes/class-geodir-media.php:1483
+#: includes/class-geodir-media.php:1486 includes/class-geodir-media.php:1488
 #, php-format
 msgid "Error getting remote image %s."
 msgstr ""
 
-#: includes/class-geodir-media.php:1504
+#: includes/class-geodir-media.php:1509
 msgid "Invalid image type."
 msgstr ""
 
-#: includes/class-geodir-media.php:1522
+#: includes/class-geodir-media.php:1527
 msgid "Zero size file downloaded."
 msgstr ""
 
-#: includes/class-geodir-media.php:1639 includes/class-geodir-media.php:1681
+#: includes/class-geodir-media.php:1644 includes/class-geodir-media.php:1686
 msgid "Generate attachment metadata"
 msgstr ""
 
-#: includes/class-geodir-media.php:1666
+#: includes/class-geodir-media.php:1671
 msgid "Invalid post id!"
 msgstr ""
 
-#: includes/class-geodir-media.php:1707
+#: includes/class-geodir-media.php:1712
 msgid "Invalid attachment!"
 msgstr ""
 
-#: includes/class-geodir-media.php:1712
+#: includes/class-geodir-media.php:1717
 msgid "Attachment metadata not generated for external image!"
 msgstr ""
 
-#: includes/class-geodir-media.php:1730
+#: includes/class-geodir-media.php:1735
 #, php-format
 msgid "%s not exists!"
 msgstr ""
@@ -15133,67 +15137,67 @@ msgid ""
 "Could not retrieve GPS info from OpenStreetMap server for the address %s"
 msgstr ""
 
-#: includes/post-functions.php:789 includes/post-functions.php:818
+#: includes/post-functions.php:800 includes/post-functions.php:829
 msgctxt "Listing status"
 msgid "Closed down"
 msgstr ""
 
-#: includes/post-functions.php:823
+#: includes/post-functions.php:834
 #, php-format
 msgid "Closed down <span class=\"count\">(%s)</span>"
 msgid_plural "Closed down <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/post-functions.php:1450
+#: includes/post-functions.php:1461
 #: includes/widgets/class-geodir-widget-dynamic-content.php:443
 msgid "NEW"
 msgstr ""
 
-#: includes/post-functions.php:1452
+#: includes/post-functions.php:1463
 #: includes/widgets/class-geodir-widget-dynamic-content.php:445
 msgid "UPDATED"
 msgstr ""
 
-#: includes/post-functions.php:1657
+#: includes/post-functions.php:1668
 msgid "Watch Video"
 msgstr ""
 
-#: includes/post-functions.php:2517
+#: includes/post-functions.php:2528
 #: includes/widgets/class-geodir-widget-dynamic-content.php:521
 msgid "Overall Rating"
 msgstr ""
 
-#: includes/post-functions.php:2528
+#: includes/post-functions.php:2539
 #: includes/widgets/class-geodir-widget-dynamic-content.php:522
 msgid "Rating Count"
 msgstr ""
 
-#: includes/post-functions.php:2571 includes/post-functions.php:2582
+#: includes/post-functions.php:2582 includes/post-functions.php:2593
 msgid "Modified"
 msgstr ""
 
-#: includes/post-functions.php:2616
+#: includes/post-functions.php:2627
 msgid "ID"
 msgstr ""
 
-#: includes/post-functions.php:2627
+#: includes/post-functions.php:2638
 msgid "Post Link"
 msgstr ""
 
-#: includes/post-functions.php:2691
+#: includes/post-functions.php:2702
 msgid "Address line 2"
 msgstr ""
 
-#: includes/post-functions.php:2746
+#: includes/post-functions.php:2757
 msgid "Latitude"
 msgstr ""
 
-#: includes/post-functions.php:2757
+#: includes/post-functions.php:2768
 msgid "Longitude"
 msgstr ""
 
-#: includes/post-functions.php:2768
+#: includes/post-functions.php:2779
 msgid "Map Directions"
 msgstr ""
 
@@ -22099,7 +22103,7 @@ msgstr ""
 msgid "Report"
 msgstr ""
 
-#: templates/bootstrap/reviews.php:45 templates/reviews.php:44
+#: templates/bootstrap/reviews.php:49 templates/reviews.php:48
 #, php-format
 msgid ""
 "1 Review <span class=\"r-title-on\">on</span> <span class=\"r-title\">&ldquo;"
@@ -22110,23 +22114,23 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/bootstrap/reviews.php:58
+#: templates/bootstrap/reviews.php:61
 msgid "Overall rating"
 msgstr ""
 
-#: templates/bootstrap/reviews.php:74 templates/reviews.php:74
+#: templates/bootstrap/reviews.php:77 templates/reviews.php:77
 msgid "Review navigation"
 msgstr ""
 
-#: templates/bootstrap/reviews.php:77 templates/reviews.php:77
+#: templates/bootstrap/reviews.php:80 templates/reviews.php:80
 msgid "&larr; Older Reviews"
 msgstr ""
 
-#: templates/bootstrap/reviews.php:79 templates/reviews.php:79
+#: templates/bootstrap/reviews.php:82 templates/reviews.php:82
 msgid "Newer Reviews &rarr;"
 msgstr ""
 
-#: templates/bootstrap/reviews.php:88 templates/reviews.php:88
+#: templates/bootstrap/reviews.php:91 templates/reviews.php:91
 msgid "Reviews are closed."
 msgstr ""
 
@@ -22174,7 +22178,7 @@ msgstr ""
 msgid "<h3>Map Not Loaded</h3><p>Sorry, unable to load Maps API."
 msgstr ""
 
-#: templates/reviews.php:116
+#: templates/reviews.php:119
 #, php-format
 msgid "You must be <a href=\"%s\">logged in</a> to post a comment."
 msgstr ""
