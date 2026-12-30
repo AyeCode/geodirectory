@@ -4,7 +4,7 @@ Donate link: https://wpgeodirectory.com
 Tags: business directory, listings, directory plugin, classifieds, directory
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 2.8.213
+Stable tag: 2.8.214
 Requires PHP: 5.6
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -329,12 +329,13 @@ wp-rankings verification string: [https://wp-rankings.com/plugins/geodirectory](
 
 __WARNING: GDv2 is a significant update over GDv1 and may require manual work, such as adding widgets to sidebars to recreate your current layout. As always, we recommend trying this on a staging site first. [Learn more](https://wpgeodirectory.com/documentation/article/how-tos/upgrading-from-gdv1-to-gdv2/)__
 
-= GeoDirectory v2.8.214 - TBD =
+= GeoDirectory v2.8.214 - 2026-12-30 =
 * Listing preview can open before the latest changes are saved and show old data - FIXED
 * Listing preview shows old data when persistent object cache is active - FIXED
 * Listing title in reviews could be parsed as shortcodes - FIXED/SECURITY
 * Fast AJAX could skip captcha and security plugins on some requests - FIXED/SECURITY
 * Import/export files could be accessed via direct link and were never deleted - FIXED/SECURITY
+* Update SD 1.2.40 - UPDATED
 
 = GeoDirectory v2.8.213 - 2026-12-23 =
 * Delete revision action could delete a saved listing, not just revisions - FIXED

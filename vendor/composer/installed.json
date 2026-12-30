@@ -256,24 +256,24 @@
         },
         {
             "name": "ayecode/wp-super-duper",
-            "version": "1.2.39",
-            "version_normalized": "1.2.39.0",
+            "version": "1.2.40",
+            "version_normalized": "1.2.40.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/AyeCode/wp-super-duper.git",
-                "reference": "b9b03cf784ab3d655e2015bef3c9b447ef07a283"
+                "reference": "df2d84f5e2134673cc07cf354f9fd9c93f3eb7df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AyeCode/wp-super-duper/zipball/b9b03cf784ab3d655e2015bef3c9b447ef07a283",
-                "reference": "b9b03cf784ab3d655e2015bef3c9b447ef07a283",
+                "url": "https://api.github.com/repos/AyeCode/wp-super-duper/zipball/df2d84f5e2134673cc07cf354f9fd9c93f3eb7df",
+                "reference": "df2d84f5e2134673cc07cf354f9fd9c93f3eb7df",
                 "shasum": ""
             },
             "require": {
                 "composer/installers": "~1.0",
                 "php": ">=5.4.0"
             },
-            "time": "2026-11-20T10:32:40+00:00",
+            "time": "2026-12-30T13:42:22+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -305,7 +305,7 @@
             ],
             "support": {
                 "issues": "https://github.com/AyeCode/wp-super-duper/issues",
-                "source": "https://github.com/AyeCode/wp-super-duper/tree/1.2.39"
+                "source": "https://github.com/AyeCode/wp-super-duper/tree/1.2.40"
             },
             "install-path": "../ayecode/wp-super-duper"
         },

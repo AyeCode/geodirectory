@@ -35,8 +35,10 @@ class GeoDir_Fast_AJAX {
 			return;
 		}
 
+		$request = array_merge( $_GET, $_POST ); // Same as WordPress, $_REQUEST may include cookies here.
+
 		// REST API write requests need the captcha & security plugins. AJAX actions & read requests (eg: map markers) are not affected.
-		if ( ! defined( 'DOING_AJAX' ) && ( empty( $_REQUEST['action'] ) || ! is_string( $_REQUEST['action'] ) || ! preg_match( '/^[\w\-]+$/', $_REQUEST['action'] ) ) ) {
+		if ( ! defined( 'DOING_AJAX' ) && ( empty( $request['action'] ) || ! is_string( $request['action'] ) || ! preg_match( '/^[\w\-]+$/', $request['action'] ) ) ) {
 			if ( empty( $_SERVER['REQUEST_METHOD'] ) || $_SERVER['REQUEST_METHOD'] !== 'GET' || isset( $_GET['_method'] ) || isset( $_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'] ) ) {
 				return;
 			}
