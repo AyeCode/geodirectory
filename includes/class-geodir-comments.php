@@ -216,11 +216,15 @@ class GeoDir_Comments {
 			array( '%d' )
 		);
 
-		// delete post rating cache
-		wp_cache_delete( 'gd_post_review_count_total_' . $post_id );
+		// Delete post rating cache
+		wp_cache_delete( 'gd_post_review_count_total_' . $post_id, 'gd_post_review_count_total' );
+		wp_cache_delete( 'gd_post_review_rating_counts_' . $post_id, 'gd_post_review_rating_counts' );
 
 		// Clear the post cache
 		wp_cache_delete( 'gd_post_' . $post_id, 'gd_post' );
+
+		// Clear the listings cache, it contains the rating & review count.
+		geodir_cache_flush_group( 'widget_listings_' . $post_type );
 
 		// Clear transients.
 		delete_transient( 'gd_avg_num_votes_' . $detail_table );

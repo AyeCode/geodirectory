@@ -3066,7 +3066,6 @@ function geodir_cache_expire( $expire, $group = '', $key = '' ) {
  * Checks whether cache groups should be flushed natively by the active object cache.
  *
  * @since 2.8.212
- * @since 2.8.213 Added the geodir_cache_supports_flush_group filter.
  *
  * @return bool True to use wp_cache_flush_group(), false to use group salts.
  */
@@ -3078,26 +3077,34 @@ function geodir_cache_supports_flush_group() {
 		return false;
 	}
 
+	/*
+	 * Some persistent object cache drop-ins report flush_group support but don't flush the
+	 * group, and others scan the whole Redis keyspace to do it. The return value can't be
+	 * trusted to detect a failure either, so only use it when chosen under
+	 * GeoDirectory > Settings > General > Developer.
+	 */
+	$use_native = geodir_get_option( 'object_cache_flush' ) === 'native';
+
 	/**
 	 * Filters whether to use the native group flush of the object cache.
 	 *
-	 * Return false to invalidate groups by changing a group salt instead, e.g. when the
-	 * native flush scans the whole Redis keyspace. The value must be the same for every
-	 * request (web, cron, CLI), so add the filter from a must-use plugin. Clear the object
-	 * cache when switching back to the native flush.
+	 * When false, groups are invalidated by changing a group salt instead. Return true to use
+	 * the native flush with a persistent object cache that is known to flush groups reliably.
+	 * The value must be the same for every request (web, cron, CLI), so add the filter from a
+	 * must-use plugin. Clear the object cache when switching back to the native flush.
 	 *
 	 * @since 2.8.213
 	 *
-	 * @param bool $supported Whether to use the native group flush. Default true.
+	 * @param bool $use_native Whether to use the native group flush. True when the
+	 *                         object_cache_flush setting is native. Default false.
 	 */
-	return (bool) apply_filters( 'geodir_cache_supports_flush_group', $supported );
+	return (bool) apply_filters( 'geodir_cache_supports_flush_group', $use_native );
 }
 
 /**
  * Gets the current version salt for a cache group.
  *
- * Used when the object cache cannot flush a group natively (e.g. LiteSpeed
- * Memcached/Redis etc), or when the native flush is disabled by filter.
+ * Used unless the native flush is enabled by the object_cache_flush setting or filter.
  *
  * @since 2.8.212
  *
@@ -3186,8 +3193,8 @@ function geodir_cache_flush() {
 /**
  * Removes all cache items in a group.
  *
- * Uses the native group flush when the object cache supports it, otherwise
- * invalidates the group by changing its cache salt.
+ * Uses the native group flush when enabled and supported by the object cache,
+ * otherwise invalidates the group by changing its cache salt.
  *
  * @since 2.3.5
  * @since 2.8.212 Uses a group salt instead of a shared key registry when flush_group is not supported.
@@ -3200,7 +3207,7 @@ function geodir_cache_flush_group( $group ) {
 		return wp_cache_flush_group( $group );
 	}
 
-	// Native group flush is not available or disabled, so invalidate it by changing the group salt.
+	// Native group flush is not available or not used, so invalidate it by changing the group salt.
 	geodir_cache_group_salt( $group, true );
 
 	// Remove the legacy (pre 2.8.212) key registry, it is no longer used.

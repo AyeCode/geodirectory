@@ -97,8 +97,15 @@ class GeoDir_Settings_General extends GeoDir_Settings_Page {
 	public function save() {
 		global $current_section, $geodir_fajax_error;
 
+		$object_cache_flush = geodir_get_option( 'object_cache_flush' ) === 'native';
+
 		$settings = $this->get_settings( $current_section );
 		GeoDir_Admin_Settings::save_fields( $settings );
+
+		// Clear the object cache when the flush method is changed, so data saved by the other method is never shown.
+		if ( $current_section == 'developer' && $object_cache_flush !== ( geodir_get_option( 'object_cache_flush' ) === 'native' ) ) {
+			geodir_cache_flush();
+		}
 
 		// Check & copy / remove Fast AJAX mu-plugin.
 		if ( $current_section == 'developer' && isset( $_REQUEST['fast_ajax'] ) ) {
@@ -200,6 +207,20 @@ class GeoDir_Settings_General extends GeoDir_Settings_Page {
 					'desc' => __( 'Scripts on call feature loads JavaScript files(ex: map) only when required on the pages on frontend. Tick to disable if any JavaScript error on the page.', 'geodirectory' ),
 					'id' => 'disable_scripts_on_call',
 					'type' => 'checkbox',
+				),
+
+				array(
+					'id'       => 'object_cache_flush',
+					'name'     => __( 'Object Cache Flush Method', 'geodirectory' ),
+					'desc'     => __( 'Select how GeoDirectory flushes its object cache (Redis, Memcached etc.) when a listing data changes. Native flush uses the group flush of your object cache plugin, which can be slow on large sites or leave old data showing with some object cache plugins. Has no effect without a persistent object cache.', 'geodirectory' ),
+					'type'     => 'select',
+					'options'  => array(
+						'auto'   => __( 'GeoDirectory flush (default)', 'geodirectory' ),
+						'native' => __( 'Native persistent object cache flush', 'geodirectory' ),
+					),
+					'class'    => 'geodir-select',
+					'desc_tip' => false,
+					'default'  => 'auto',
 				),
 
 				// @todo to be move to own design section
